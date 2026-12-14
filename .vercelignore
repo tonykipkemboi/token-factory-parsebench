@@ -1,0 +1,5 @@
+web/
+qa/
+README.md
+.gitignore
+.env*

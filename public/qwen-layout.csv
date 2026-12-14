@@ -1,0 +1,6 @@
+page,model,boxes_reformatted,original_boxes_parsed,diagnostic_boxes_parsed,original_layout_score,unofficial_layout_score,original_sha256
+layout-01,Qwen/Qwen3.8-27B,15,0,15,0.0,88.39,b2c38468dbe9a721a169d16dd94eed77f7aa9ddfc667633867f0cf566961d543
+layout-02,Qwen/Qwen3.8-27B,23,0,23,0.0,63.26,24c94a05aba507455cef7aba94c65e37cba22d97ff287accee126b51b1bc93df
+layout-03,Qwen/Qwen3.8-27B,7,0,7,0.0,95.41,a0fbdb513fd3e8a87c4e12b0273e08929f7262614de50b612f46860e0118d7d9
+layout-04,Qwen/Qwen3.8-27B,0,30,30,96.25,96.25,3274e14f3e558bb4495acf520deb9a7229b8c1c3e1170283caa8c9f51e7901b7
+layout-05,Qwen/Qwen3.8-27B,15,0,15,0.0,99.36,6a427baf5c2d16f0b6d3752f2e7791df0653d61512636d57d6aef1fde1b56f99

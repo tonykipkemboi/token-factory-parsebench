@@ -1,0 +1,601 @@
+pipeline,spending_function,period,reference,observed,status
+MiniMaxAI/MiniMax-M3,Economic affairs,2019,10.1,10.1,exact
+MiniMaxAI/MiniMax-M3,Economic affairs,2020,12.3,12.3,exact
+MiniMaxAI/MiniMax-M3,Economic affairs,2021,12.7,12.7,exact
+MiniMaxAI/MiniMax-M3,Economic affairs,2022,12.1,12.1,exact
+MiniMaxAI/MiniMax-M3,Economic affairs,2023,11.8,11.8,exact
+MiniMaxAI/MiniMax-M3,Economic affairs,2019-2023,1.7,1.7,exact
+MiniMaxAI/MiniMax-M3,Housing and community amenities,2019,1.2,1.2,exact
+MiniMaxAI/MiniMax-M3,Housing and community amenities,2020,1.2,1.2,exact
+MiniMaxAI/MiniMax-M3,Housing and community amenities,2021,1.7,1.7,exact
+MiniMaxAI/MiniMax-M3,Housing and community amenities,2022,2.0,2.0,exact
+MiniMaxAI/MiniMax-M3,Housing and community amenities,2023,2.4,2.4,exact
+MiniMaxAI/MiniMax-M3,Housing and community amenities,2019-2023,1.2,1.2,exact
+MiniMaxAI/MiniMax-M3,Defence,2019,2.6,2.6,exact
+MiniMaxAI/MiniMax-M3,Defence,2020,2.5,2.5,exact
+MiniMaxAI/MiniMax-M3,Defence,2021,2.4,2.4,exact
+MiniMaxAI/MiniMax-M3,Defence,2022,2.5,2.5,exact
+MiniMaxAI/MiniMax-M3,Defence,2023,2.7,2.7,exact
+MiniMaxAI/MiniMax-M3,Defence,2019-2023,0.1,0.1,exact
+MiniMaxAI/MiniMax-M3,Environmental protection,2019,1.7,1.7,exact
+MiniMaxAI/MiniMax-M3,Environmental protection,2020,1.6,1.6,exact
+MiniMaxAI/MiniMax-M3,Environmental protection,2021,1.5,1.5,exact
+MiniMaxAI/MiniMax-M3,Environmental protection,2022,1.6,1.6,exact
+MiniMaxAI/MiniMax-M3,Environmental protection,2023,1.7,1.7,exact
+MiniMaxAI/MiniMax-M3,Environmental protection,2019-2023,0.0,0.0,exact
+MiniMaxAI/MiniMax-M3,Health,2019,14.9,14.9,exact
+MiniMaxAI/MiniMax-M3,Health,2020,15.0,15.0,exact
+MiniMaxAI/MiniMax-M3,Health,2021,15.7,15.7,exact
+MiniMaxAI/MiniMax-M3,Health,2022,15.4,15.4,exact
+MiniMaxAI/MiniMax-M3,Health,2023,14.8,14.8,exact
+MiniMaxAI/MiniMax-M3,Health,2019-2023,-0.1,-0.1,exact
+MiniMaxAI/MiniMax-M3,Public order and safety,2019,3.6,3.6,exact
+MiniMaxAI/MiniMax-M3,Public order and safety,2020,3.4,3.4,exact
+MiniMaxAI/MiniMax-M3,Public order and safety,2021,3.3,3.3,exact
+MiniMaxAI/MiniMax-M3,Public order and safety,2022,3.4,3.4,exact
+MiniMaxAI/MiniMax-M3,Public order and safety,2023,3.5,3.5,exact
+MiniMaxAI/MiniMax-M3,Public order and safety,2019-2023,-0.1,-0.1,exact
+MiniMaxAI/MiniMax-M3,"Recreation, culture and religion",2019,2.5,2.5,exact
+MiniMaxAI/MiniMax-M3,"Recreation, culture and religion",2020,2.3,2.3,exact
+MiniMaxAI/MiniMax-M3,"Recreation, culture and religion",2021,2.3,2.3,exact
+MiniMaxAI/MiniMax-M3,"Recreation, culture and religion",2022,2.3,2.3,exact
+MiniMaxAI/MiniMax-M3,"Recreation, culture and religion",2023,2.4,2.4,exact
+MiniMaxAI/MiniMax-M3,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+MiniMaxAI/MiniMax-M3,General public services,2019,12.3,12.3,exact
+MiniMaxAI/MiniMax-M3,General public services,2020,11.4,11.4,exact
+MiniMaxAI/MiniMax-M3,General public services,2021,11.4,11.4,exact
+MiniMaxAI/MiniMax-M3,General public services,2022,11.9,11.9,exact
+MiniMaxAI/MiniMax-M3,General public services,2023,12.0,12.0,exact
+MiniMaxAI/MiniMax-M3,General public services,2019-2023,-0.3,-0.3,exact
+MiniMaxAI/MiniMax-M3,Education,2019,10.0,10.0,exact
+MiniMaxAI/MiniMax-M3,Education,2020,9.3,9.3,exact
+MiniMaxAI/MiniMax-M3,Education,2021,9.3,9.3,exact
+MiniMaxAI/MiniMax-M3,Education,2022,9.4,9.4,exact
+MiniMaxAI/MiniMax-M3,Education,2023,9.6,9.6,exact
+MiniMaxAI/MiniMax-M3,Education,2019-2023,-0.4,-0.4,exact
+MiniMaxAI/MiniMax-M3,Social protection,2019,41.2,41.2,exact
+MiniMaxAI/MiniMax-M3,Social protection,2020,41.1,41.1,exact
+MiniMaxAI/MiniMax-M3,Social protection,2021,39.6,39.6,exact
+MiniMaxAI/MiniMax-M3,Social protection,2022,39.3,39.3,exact
+MiniMaxAI/MiniMax-M3,Social protection,2023,39.3,39.3,exact
+MiniMaxAI/MiniMax-M3,Social protection,2019-2023,-1.9,-1.9,exact
+Qwen/Qwen3.8-27B,Economic affairs,2019,10.1,10.1,exact
+Qwen/Qwen3.8-27B,Economic affairs,2020,12.3,12.3,exact
+Qwen/Qwen3.8-27B,Economic affairs,2021,12.7,12.7,exact
+Qwen/Qwen3.8-27B,Economic affairs,2022,12.1,12.1,exact
+Qwen/Qwen3.8-27B,Economic affairs,2023,11.8,11.8,exact
+Qwen/Qwen3.8-27B,Economic affairs,2019-2023,1.7,1.7,exact
+Qwen/Qwen3.8-27B,Housing and community amenities,2019,1.2,1.2,exact
+Qwen/Qwen3.8-27B,Housing and community amenities,2020,1.2,1.2,exact
+Qwen/Qwen3.8-27B,Housing and community amenities,2021,1.7,1.7,exact
+Qwen/Qwen3.8-27B,Housing and community amenities,2022,2.0,2.0,exact
+Qwen/Qwen3.8-27B,Housing and community amenities,2023,2.4,2.4,exact
+Qwen/Qwen3.8-27B,Housing and community amenities,2019-2023,1.2,1.2,exact
+Qwen/Qwen3.8-27B,Defence,2019,2.6,2.6,exact
+Qwen/Qwen3.8-27B,Defence,2020,2.5,2.5,exact
+Qwen/Qwen3.8-27B,Defence,2021,2.4,2.4,exact
+Qwen/Qwen3.8-27B,Defence,2022,2.5,2.5,exact
+Qwen/Qwen3.8-27B,Defence,2023,2.7,2.7,exact
+Qwen/Qwen3.8-27B,Defence,2019-2023,0.1,0.1,exact
+Qwen/Qwen3.8-27B,Environmental protection,2019,1.7,1.7,exact
+Qwen/Qwen3.8-27B,Environmental protection,2020,1.6,1.6,exact
+Qwen/Qwen3.8-27B,Environmental protection,2021,1.5,1.5,exact
+Qwen/Qwen3.8-27B,Environmental protection,2022,1.6,1.6,exact
+Qwen/Qwen3.8-27B,Environmental protection,2023,1.7,1.7,exact
+Qwen/Qwen3.8-27B,Environmental protection,2019-2023,0.0,0.0,exact
+Qwen/Qwen3.8-27B,Health,2019,14.9,14.9,exact
+Qwen/Qwen3.8-27B,Health,2020,15.0,15.0,exact
+Qwen/Qwen3.8-27B,Health,2021,15.7,15.7,exact
+Qwen/Qwen3.8-27B,Health,2022,15.4,15.4,exact
+Qwen/Qwen3.8-27B,Health,2023,14.8,14.8,exact
+Qwen/Qwen3.8-27B,Health,2019-2023,-0.1,-0.1,exact
+Qwen/Qwen3.8-27B,Public order and safety,2019,3.6,3.6,exact
+Qwen/Qwen3.8-27B,Public order and safety,2020,3.4,3.4,exact
+Qwen/Qwen3.8-27B,Public order and safety,2021,3.3,3.3,exact
+Qwen/Qwen3.8-27B,Public order and safety,2022,3.4,3.4,exact
+Qwen/Qwen3.8-27B,Public order and safety,2023,3.5,3.5,exact
+Qwen/Qwen3.8-27B,Public order and safety,2019-2023,-0.1,-0.1,exact
+Qwen/Qwen3.8-27B,"Recreation, culture and religion",2019,2.5,2.5,exact
+Qwen/Qwen3.8-27B,"Recreation, culture and religion",2020,2.3,2.3,exact
+Qwen/Qwen3.8-27B,"Recreation, culture and religion",2021,2.3,2.3,exact
+Qwen/Qwen3.8-27B,"Recreation, culture and religion",2022,2.3,2.3,exact
+Qwen/Qwen3.8-27B,"Recreation, culture and religion",2023,2.4,2.4,exact
+Qwen/Qwen3.8-27B,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+Qwen/Qwen3.8-27B,General public services,2019,12.3,12.3,exact
+Qwen/Qwen3.8-27B,General public services,2020,11.4,11.4,exact
+Qwen/Qwen3.8-27B,General public services,2021,11.4,11.4,exact
+Qwen/Qwen3.8-27B,General public services,2022,11.9,11.9,exact
+Qwen/Qwen3.8-27B,General public services,2023,12.0,12.0,exact
+Qwen/Qwen3.8-27B,General public services,2019-2023,-0.3,-0.3,exact
+Qwen/Qwen3.8-27B,Education,2019,10.0,10.0,exact
+Qwen/Qwen3.8-27B,Education,2020,9.3,9.3,exact
+Qwen/Qwen3.8-27B,Education,2021,9.3,9.3,exact
+Qwen/Qwen3.8-27B,Education,2022,9.4,9.4,exact
+Qwen/Qwen3.8-27B,Education,2023,9.6,9.6,exact
+Qwen/Qwen3.8-27B,Education,2019-2023,-0.4,-0.4,exact
+Qwen/Qwen3.8-27B,Social protection,2019,41.2,41.2,exact
+Qwen/Qwen3.8-27B,Social protection,2020,41.1,41.1,exact
+Qwen/Qwen3.8-27B,Social protection,2021,39.6,39.6,exact
+Qwen/Qwen3.8-27B,Social protection,2022,39.3,39.3,exact
+Qwen/Qwen3.8-27B,Social protection,2023,39.3,39.3,exact
+Qwen/Qwen3.8-27B,Social protection,2019-2023,-1.9,-1.9,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Economic affairs,2019,10.1,10.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Economic affairs,2020,12.3,12.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Economic affairs,2021,12.7,12.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Economic affairs,2022,12.1,12.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Economic affairs,2023,11.8,11.8,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Economic affairs,2019-2023,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Housing and community amenities,2019,1.2,1.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Housing and community amenities,2020,1.2,1.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Housing and community amenities,2021,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Housing and community amenities,2022,2.0,2.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Housing and community amenities,2023,2.4,2.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Housing and community amenities,2019-2023,1.2,1.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Defence,2019,2.6,2.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Defence,2020,2.5,2.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Defence,2021,2.4,2.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Defence,2022,2.5,2.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Defence,2023,2.7,2.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Defence,2019-2023,0.1,0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Environmental protection,2019,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Environmental protection,2020,1.6,1.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Environmental protection,2021,1.5,1.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Environmental protection,2022,1.6,1.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Environmental protection,2023,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Environmental protection,2019-2023,0.0,0.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Health,2019,14.9,14.9,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Health,2020,15.0,15.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Health,2021,15.7,15.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Health,2022,15.4,15.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Health,2023,14.8,14.8,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Health,2019-2023,-0.1,-0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Public order and safety,2019,3.6,3.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Public order and safety,2020,3.4,3.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Public order and safety,2021,3.3,3.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Public order and safety,2022,3.4,3.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Public order and safety,2023,3.5,3.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Public order and safety,2019-2023,-0.1,-0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,"Recreation, culture and religion",2019,2.5,2.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,"Recreation, culture and religion",2020,2.3,2.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,"Recreation, culture and religion",2021,2.3,2.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,"Recreation, culture and religion",2022,2.3,2.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,"Recreation, culture and religion",2023,2.4,2.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,General public services,2019,12.3,12.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,General public services,2020,11.4,11.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,General public services,2021,11.4,11.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,General public services,2022,11.9,11.9,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,General public services,2023,12.0,12.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,General public services,2019-2023,-0.3,-0.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Education,2019,10.0,10.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Education,2020,9.3,9.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Education,2021,9.3,9.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Education,2022,9.4,9.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Education,2023,9.6,9.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Education,2019-2023,-0.4,-0.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Social protection,2019,41.2,41.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Social protection,2020,41.1,41.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Social protection,2021,39.6,39.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Social protection,2022,39.3,39.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Social protection,2023,39.3,39.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017,Social protection,2019-2023,-1.9,-1.9,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Economic affairs,2019,10.1,10.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Economic affairs,2020,12.3,12.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Economic affairs,2021,12.7,12.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Economic affairs,2022,12.1,12.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Economic affairs,2023,11.8,11.8,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Economic affairs,2019-2023,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Housing and community amenities,2019,1.2,1.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Housing and community amenities,2020,1.2,1.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Housing and community amenities,2021,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Housing and community amenities,2022,2.0,2.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Housing and community amenities,2023,2.4,2.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Housing and community amenities,2019-2023,1.2,1.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Defence,2019,2.6,2.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Defence,2020,2.5,2.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Defence,2021,2.4,2.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Defence,2022,2.5,2.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Defence,2023,2.7,2.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Defence,2019-2023,0.1,0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Environmental protection,2019,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Environmental protection,2020,1.6,1.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Environmental protection,2021,1.5,1.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Environmental protection,2022,1.6,1.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Environmental protection,2023,1.7,1.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Environmental protection,2019-2023,0.0,0.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Health,2019,14.9,14.9,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Health,2020,15.0,15.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Health,2021,15.7,15.7,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Health,2022,15.4,15.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Health,2023,14.8,14.8,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Health,2019-2023,-0.1,-0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Public order and safety,2019,3.6,3.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Public order and safety,2020,3.4,3.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Public order and safety,2021,3.3,3.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Public order and safety,2022,3.4,3.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Public order and safety,2023,3.5,3.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Public order and safety,2019-2023,-0.1,-0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,"Recreation, culture and religion",2019,2.5,2.5,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,"Recreation, culture and religion",2020,2.3,2.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,"Recreation, culture and religion",2021,2.3,2.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,"Recreation, culture and religion",2022,2.3,2.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,"Recreation, culture and religion",2023,2.4,2.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,General public services,2019,12.3,12.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,General public services,2020,11.4,11.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,General public services,2021,11.4,11.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,General public services,2022,11.9,11.9,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,General public services,2023,12.0,12.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,General public services,2019-2023,-0.3,-0.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Education,2019,10.0,10.0,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Education,2020,9.3,9.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Education,2021,9.3,9.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Education,2022,9.4,9.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Education,2023,9.6,9.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Education,2019-2023,-0.4,-0.4,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Social protection,2019,41.2,41.2,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Social protection,2020,41.1,41.1,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Social protection,2021,39.6,39.6,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Social protection,2022,39.3,39.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Social protection,2023,39.3,39.3,exact
+deepseek-ai/DeepSeek-V4.1-Flash-1017-fast,Social protection,2019-2023,-1.9,-1.9,exact
+google/gemma-3-27b-it,Economic affairs,2019,10.1,10.1,exact
+google/gemma-3-27b-it,Economic affairs,2020,12.3,12.5,wrong
+google/gemma-3-27b-it,Economic affairs,2021,12.7,12.7,exact
+google/gemma-3-27b-it,Economic affairs,2022,12.1,12.1,exact
+google/gemma-3-27b-it,Economic affairs,2023,11.8,11.8,exact
+google/gemma-3-27b-it,Economic affairs,2019-2023,1.7,1.7,exact
+google/gemma-3-27b-it,Housing and community amenities,2019,1.2,1.2,exact
+google/gemma-3-27b-it,Housing and community amenities,2020,1.2,1.7,wrong
+google/gemma-3-27b-it,Housing and community amenities,2021,1.7,1.7,exact
+google/gemma-3-27b-it,Housing and community amenities,2022,2.0,2.0,exact
+google/gemma-3-27b-it,Housing and community amenities,2023,2.4,2.4,exact
+google/gemma-3-27b-it,Housing and community amenities,2019-2023,1.2,1.2,exact
+google/gemma-3-27b-it,Defence,2019,2.6,2.6,exact
+google/gemma-3-27b-it,Defence,2020,2.5,2.4,wrong
+google/gemma-3-27b-it,Defence,2021,2.4,2.4,exact
+google/gemma-3-27b-it,Defence,2022,2.5,2.5,exact
+google/gemma-3-27b-it,Defence,2023,2.7,2.7,exact
+google/gemma-3-27b-it,Defence,2019-2023,0.1,0.1,exact
+google/gemma-3-27b-it,Environmental protection,2019,1.7,1.7,exact
+google/gemma-3-27b-it,Environmental protection,2020,1.6,1.6,exact
+google/gemma-3-27b-it,Environmental protection,2021,1.5,1.5,exact
+google/gemma-3-27b-it,Environmental protection,2022,1.6,1.6,exact
+google/gemma-3-27b-it,Environmental protection,2023,1.7,1.7,exact
+google/gemma-3-27b-it,Environmental protection,2019-2023,0.0,0.0,exact
+google/gemma-3-27b-it,Health,2019,14.9,14.9,exact
+google/gemma-3-27b-it,Health,2020,15.0,15.0,exact
+google/gemma-3-27b-it,Health,2021,15.7,15.7,exact
+google/gemma-3-27b-it,Health,2022,15.4,15.4,exact
+google/gemma-3-27b-it,Health,2023,14.8,14.8,exact
+google/gemma-3-27b-it,Health,2019-2023,-0.1,-0.1,exact
+google/gemma-3-27b-it,Public order and safety,2019,3.6,3.6,exact
+google/gemma-3-27b-it,Public order and safety,2020,3.4,3.4,exact
+google/gemma-3-27b-it,Public order and safety,2021,3.3,3.5,wrong
+google/gemma-3-27b-it,Public order and safety,2022,3.4,3.4,exact
+google/gemma-3-27b-it,Public order and safety,2023,3.5,3.5,exact
+google/gemma-3-27b-it,Public order and safety,2019-2023,-0.1,-0.1,exact
+google/gemma-3-27b-it,"Recreation, culture and religion",2019,2.5,2.5,exact
+google/gemma-3-27b-it,"Recreation, culture and religion",2020,2.3,2.3,exact
+google/gemma-3-27b-it,"Recreation, culture and religion",2021,2.3,2.3,exact
+google/gemma-3-27b-it,"Recreation, culture and religion",2022,2.3,2.3,exact
+google/gemma-3-27b-it,"Recreation, culture and religion",2023,2.4,2.4,exact
+google/gemma-3-27b-it,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+google/gemma-3-27b-it,General public services,2019,12.3,12.3,exact
+google/gemma-3-27b-it,General public services,2020,11.4,11.4,exact
+google/gemma-3-27b-it,General public services,2021,11.4,11.4,exact
+google/gemma-3-27b-it,General public services,2022,11.9,11.9,exact
+google/gemma-3-27b-it,General public services,2023,12.0,12.0,exact
+google/gemma-3-27b-it,General public services,2019-2023,-0.3,-0.3,exact
+google/gemma-3-27b-it,Education,2019,10.0,41.0,wrong
+google/gemma-3-27b-it,Education,2020,9.3,41.1,wrong
+google/gemma-3-27b-it,Education,2021,9.3,39.6,wrong
+google/gemma-3-27b-it,Education,2022,9.4,39.5,wrong
+google/gemma-3-27b-it,Education,2023,9.6,39.3,wrong
+google/gemma-3-27b-it,Education,2019-2023,-0.4,-0.4,exact
+google/gemma-3-27b-it,Social protection,2019,41.2,10.2,wrong
+google/gemma-3-27b-it,Social protection,2020,41.1,9.3,wrong
+google/gemma-3-27b-it,Social protection,2021,39.6,9.3,wrong
+google/gemma-3-27b-it,Social protection,2022,39.3,9.4,wrong
+google/gemma-3-27b-it,Social protection,2023,39.3,9.6,wrong
+google/gemma-3-27b-it,Social protection,2019-2023,-1.9,-1.9,exact
+meta-models/muse-spark-open,Economic affairs,2019,10.1,10.1,exact
+meta-models/muse-spark-open,Economic affairs,2020,12.3,12.3,exact
+meta-models/muse-spark-open,Economic affairs,2021,12.7,12.7,exact
+meta-models/muse-spark-open,Economic affairs,2022,12.1,12.1,exact
+meta-models/muse-spark-open,Economic affairs,2023,11.8,11.8,exact
+meta-models/muse-spark-open,Economic affairs,2019-2023,1.7,1.7,exact
+meta-models/muse-spark-open,Housing and community amenities,2019,1.2,1.2,exact
+meta-models/muse-spark-open,Housing and community amenities,2020,1.2,1.2,exact
+meta-models/muse-spark-open,Housing and community amenities,2021,1.7,1.7,exact
+meta-models/muse-spark-open,Housing and community amenities,2022,2.0,2.0,exact
+meta-models/muse-spark-open,Housing and community amenities,2023,2.4,2.4,exact
+meta-models/muse-spark-open,Housing and community amenities,2019-2023,1.2,1.2,exact
+meta-models/muse-spark-open,Defence,2019,2.6,2.6,exact
+meta-models/muse-spark-open,Defence,2020,2.5,2.5,exact
+meta-models/muse-spark-open,Defence,2021,2.4,2.4,exact
+meta-models/muse-spark-open,Defence,2022,2.5,2.5,exact
+meta-models/muse-spark-open,Defence,2023,2.7,2.7,exact
+meta-models/muse-spark-open,Defence,2019-2023,0.1,0.1,exact
+meta-models/muse-spark-open,Environmental protection,2019,1.7,1.7,exact
+meta-models/muse-spark-open,Environmental protection,2020,1.6,1.6,exact
+meta-models/muse-spark-open,Environmental protection,2021,1.5,1.5,exact
+meta-models/muse-spark-open,Environmental protection,2022,1.6,1.6,exact
+meta-models/muse-spark-open,Environmental protection,2023,1.7,1.7,exact
+meta-models/muse-spark-open,Environmental protection,2019-2023,0.0,0.0,exact
+meta-models/muse-spark-open,Health,2019,14.9,14.9,exact
+meta-models/muse-spark-open,Health,2020,15.0,15.0,exact
+meta-models/muse-spark-open,Health,2021,15.7,15.7,exact
+meta-models/muse-spark-open,Health,2022,15.4,15.4,exact
+meta-models/muse-spark-open,Health,2023,14.8,14.8,exact
+meta-models/muse-spark-open,Health,2019-2023,-0.1,-0.1,exact
+meta-models/muse-spark-open,Public order and safety,2019,3.6,3.6,exact
+meta-models/muse-spark-open,Public order and safety,2020,3.4,3.4,exact
+meta-models/muse-spark-open,Public order and safety,2021,3.3,3.3,exact
+meta-models/muse-spark-open,Public order and safety,2022,3.4,3.4,exact
+meta-models/muse-spark-open,Public order and safety,2023,3.5,3.5,exact
+meta-models/muse-spark-open,Public order and safety,2019-2023,-0.1,-0.1,exact
+meta-models/muse-spark-open,"Recreation, culture and religion",2019,2.5,2.5,exact
+meta-models/muse-spark-open,"Recreation, culture and religion",2020,2.3,2.3,exact
+meta-models/muse-spark-open,"Recreation, culture and religion",2021,2.3,2.3,exact
+meta-models/muse-spark-open,"Recreation, culture and religion",2022,2.3,2.3,exact
+meta-models/muse-spark-open,"Recreation, culture and religion",2023,2.4,2.4,exact
+meta-models/muse-spark-open,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+meta-models/muse-spark-open,General public services,2019,12.3,12.3,exact
+meta-models/muse-spark-open,General public services,2020,11.4,11.4,exact
+meta-models/muse-spark-open,General public services,2021,11.4,11.4,exact
+meta-models/muse-spark-open,General public services,2022,11.9,11.9,exact
+meta-models/muse-spark-open,General public services,2023,12.0,12.0,exact
+meta-models/muse-spark-open,General public services,2019-2023,-0.3,-0.3,exact
+meta-models/muse-spark-open,Education,2019,10.0,10.0,exact
+meta-models/muse-spark-open,Education,2020,9.3,9.3,exact
+meta-models/muse-spark-open,Education,2021,9.3,9.3,exact
+meta-models/muse-spark-open,Education,2022,9.4,9.4,exact
+meta-models/muse-spark-open,Education,2023,9.6,9.6,exact
+meta-models/muse-spark-open,Education,2019-2023,-0.4,-0.4,exact
+meta-models/muse-spark-open,Social protection,2019,41.2,41.2,exact
+meta-models/muse-spark-open,Social protection,2020,41.1,41.1,exact
+meta-models/muse-spark-open,Social protection,2021,39.6,39.6,exact
+meta-models/muse-spark-open,Social protection,2022,39.3,39.3,exact
+meta-models/muse-spark-open,Social protection,2023,39.3,39.3,exact
+meta-models/muse-spark-open,Social protection,2019-2023,-1.9,-1.9,exact
+moonshotai/Kimi-K3,Economic affairs,2019,10.1,10.1,exact
+moonshotai/Kimi-K3,Economic affairs,2020,12.3,12.3,exact
+moonshotai/Kimi-K3,Economic affairs,2021,12.7,12.7,exact
+moonshotai/Kimi-K3,Economic affairs,2022,12.1,12.1,exact
+moonshotai/Kimi-K3,Economic affairs,2023,11.8,11.8,exact
+moonshotai/Kimi-K3,Economic affairs,2019-2023,1.7,1.7,exact
+moonshotai/Kimi-K3,Housing and community amenities,2019,1.2,1.2,exact
+moonshotai/Kimi-K3,Housing and community amenities,2020,1.2,1.2,exact
+moonshotai/Kimi-K3,Housing and community amenities,2021,1.7,1.7,exact
+moonshotai/Kimi-K3,Housing and community amenities,2022,2.0,2.0,exact
+moonshotai/Kimi-K3,Housing and community amenities,2023,2.4,2.4,exact
+moonshotai/Kimi-K3,Housing and community amenities,2019-2023,1.2,1.2,exact
+moonshotai/Kimi-K3,Defence,2019,2.6,2.6,exact
+moonshotai/Kimi-K3,Defence,2020,2.5,2.5,exact
+moonshotai/Kimi-K3,Defence,2021,2.4,2.4,exact
+moonshotai/Kimi-K3,Defence,2022,2.5,2.5,exact
+moonshotai/Kimi-K3,Defence,2023,2.7,2.7,exact
+moonshotai/Kimi-K3,Defence,2019-2023,0.1,0.1,exact
+moonshotai/Kimi-K3,Environmental protection,2019,1.7,1.7,exact
+moonshotai/Kimi-K3,Environmental protection,2020,1.6,1.6,exact
+moonshotai/Kimi-K3,Environmental protection,2021,1.5,1.5,exact
+moonshotai/Kimi-K3,Environmental protection,2022,1.6,1.6,exact
+moonshotai/Kimi-K3,Environmental protection,2023,1.7,1.7,exact
+moonshotai/Kimi-K3,Environmental protection,2019-2023,0.0,0.0,exact
+moonshotai/Kimi-K3,Health,2019,14.9,14.9,exact
+moonshotai/Kimi-K3,Health,2020,15.0,15.0,exact
+moonshotai/Kimi-K3,Health,2021,15.7,15.7,exact
+moonshotai/Kimi-K3,Health,2022,15.4,15.4,exact
+moonshotai/Kimi-K3,Health,2023,14.8,14.8,exact
+moonshotai/Kimi-K3,Health,2019-2023,-0.1,-0.1,exact
+moonshotai/Kimi-K3,Public order and safety,2019,3.6,3.6,exact
+moonshotai/Kimi-K3,Public order and safety,2020,3.4,3.4,exact
+moonshotai/Kimi-K3,Public order and safety,2021,3.3,3.3,exact
+moonshotai/Kimi-K3,Public order and safety,2022,3.4,3.4,exact
+moonshotai/Kimi-K3,Public order and safety,2023,3.5,3.5,exact
+moonshotai/Kimi-K3,Public order and safety,2019-2023,-0.1,-0.1,exact
+moonshotai/Kimi-K3,"Recreation, culture and religion",2019,2.5,2.5,exact
+moonshotai/Kimi-K3,"Recreation, culture and religion",2020,2.3,2.3,exact
+moonshotai/Kimi-K3,"Recreation, culture and religion",2021,2.3,2.3,exact
+moonshotai/Kimi-K3,"Recreation, culture and religion",2022,2.3,2.3,exact
+moonshotai/Kimi-K3,"Recreation, culture and religion",2023,2.4,2.4,exact
+moonshotai/Kimi-K3,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+moonshotai/Kimi-K3,General public services,2019,12.3,12.3,exact
+moonshotai/Kimi-K3,General public services,2020,11.4,11.4,exact
+moonshotai/Kimi-K3,General public services,2021,11.4,11.4,exact
+moonshotai/Kimi-K3,General public services,2022,11.9,11.9,exact
+moonshotai/Kimi-K3,General public services,2023,12.0,12.0,exact
+moonshotai/Kimi-K3,General public services,2019-2023,-0.3,-0.3,exact
+moonshotai/Kimi-K3,Education,2019,10.0,10.0,exact
+moonshotai/Kimi-K3,Education,2020,9.3,9.3,exact
+moonshotai/Kimi-K3,Education,2021,9.3,9.3,exact
+moonshotai/Kimi-K3,Education,2022,9.4,9.4,exact
+moonshotai/Kimi-K3,Education,2023,9.6,9.6,exact
+moonshotai/Kimi-K3,Education,2019-2023,-0.4,-0.4,exact
+moonshotai/Kimi-K3,Social protection,2019,41.2,41.2,exact
+moonshotai/Kimi-K3,Social protection,2020,41.1,41.1,exact
+moonshotai/Kimi-K3,Social protection,2021,39.6,39.6,exact
+moonshotai/Kimi-K3,Social protection,2022,39.3,39.3,exact
+moonshotai/Kimi-K3,Social protection,2023,39.3,39.3,exact
+moonshotai/Kimi-K3,Social protection,2019-2023,-1.9,-1.9,exact
+nvidia/Nemotron-3.5-Super-VL,Economic affairs,2019,10.1,10.1,exact
+nvidia/Nemotron-3.5-Super-VL,Economic affairs,2020,12.3,12.3,exact
+nvidia/Nemotron-3.5-Super-VL,Economic affairs,2021,12.7,12.7,exact
+nvidia/Nemotron-3.5-Super-VL,Economic affairs,2022,12.1,12.1,exact
+nvidia/Nemotron-3.5-Super-VL,Economic affairs,2023,11.8,11.8,exact
+nvidia/Nemotron-3.5-Super-VL,Economic affairs,2019-2023,1.7,1.7,exact
+nvidia/Nemotron-3.5-Super-VL,Housing and community amenities,2019,1.2,1.2,exact
+nvidia/Nemotron-3.5-Super-VL,Housing and community amenities,2020,1.2,1.2,exact
+nvidia/Nemotron-3.5-Super-VL,Housing and community amenities,2021,1.7,1.7,exact
+nvidia/Nemotron-3.5-Super-VL,Housing and community amenities,2022,2.0,2.0,exact
+nvidia/Nemotron-3.5-Super-VL,Housing and community amenities,2023,2.4,2.4,exact
+nvidia/Nemotron-3.5-Super-VL,Housing and community amenities,2019-2023,1.2,1.2,exact
+nvidia/Nemotron-3.5-Super-VL,Defence,2019,2.6,2.6,exact
+nvidia/Nemotron-3.5-Super-VL,Defence,2020,2.5,2.5,exact
+nvidia/Nemotron-3.5-Super-VL,Defence,2021,2.4,2.4,exact
+nvidia/Nemotron-3.5-Super-VL,Defence,2022,2.5,2.5,exact
+nvidia/Nemotron-3.5-Super-VL,Defence,2023,2.7,2.7,exact
+nvidia/Nemotron-3.5-Super-VL,Defence,2019-2023,0.1,0.1,exact
+nvidia/Nemotron-3.5-Super-VL,Environmental protection,2019,1.7,1.7,exact
+nvidia/Nemotron-3.5-Super-VL,Environmental protection,2020,1.6,1.6,exact
+nvidia/Nemotron-3.5-Super-VL,Environmental protection,2021,1.5,1.5,exact
+nvidia/Nemotron-3.5-Super-VL,Environmental protection,2022,1.6,1.6,exact
+nvidia/Nemotron-3.5-Super-VL,Environmental protection,2023,1.7,1.7,exact
+nvidia/Nemotron-3.5-Super-VL,Environmental protection,2019-2023,0.0,0.0,exact
+nvidia/Nemotron-3.5-Super-VL,Health,2019,14.9,14.9,exact
+nvidia/Nemotron-3.5-Super-VL,Health,2020,15.0,15.0,exact
+nvidia/Nemotron-3.5-Super-VL,Health,2021,15.7,15.7,exact
+nvidia/Nemotron-3.5-Super-VL,Health,2022,15.4,15.4,exact
+nvidia/Nemotron-3.5-Super-VL,Health,2023,14.8,14.8,exact
+nvidia/Nemotron-3.5-Super-VL,Health,2019-2023,-0.1,-0.1,exact
+nvidia/Nemotron-3.5-Super-VL,Public order and safety,2019,3.6,3.6,exact
+nvidia/Nemotron-3.5-Super-VL,Public order and safety,2020,3.4,3.4,exact
+nvidia/Nemotron-3.5-Super-VL,Public order and safety,2021,3.3,3.3,exact
+nvidia/Nemotron-3.5-Super-VL,Public order and safety,2022,3.4,3.4,exact
+nvidia/Nemotron-3.5-Super-VL,Public order and safety,2023,3.5,3.5,exact
+nvidia/Nemotron-3.5-Super-VL,Public order and safety,2019-2023,-0.1,-0.1,exact
+nvidia/Nemotron-3.5-Super-VL,"Recreation, culture and religion",2019,2.5,2.5,exact
+nvidia/Nemotron-3.5-Super-VL,"Recreation, culture and religion",2020,2.3,2.3,exact
+nvidia/Nemotron-3.5-Super-VL,"Recreation, culture and religion",2021,2.3,2.3,exact
+nvidia/Nemotron-3.5-Super-VL,"Recreation, culture and religion",2022,2.3,2.3,exact
+nvidia/Nemotron-3.5-Super-VL,"Recreation, culture and religion",2023,2.4,2.4,exact
+nvidia/Nemotron-3.5-Super-VL,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+nvidia/Nemotron-3.5-Super-VL,General public services,2019,12.3,12.3,exact
+nvidia/Nemotron-3.5-Super-VL,General public services,2020,11.4,11.4,exact
+nvidia/Nemotron-3.5-Super-VL,General public services,2021,11.4,11.4,exact
+nvidia/Nemotron-3.5-Super-VL,General public services,2022,11.9,11.9,exact
+nvidia/Nemotron-3.5-Super-VL,General public services,2023,12.0,12.0,exact
+nvidia/Nemotron-3.5-Super-VL,General public services,2019-2023,-0.3,-0.3,exact
+nvidia/Nemotron-3.5-Super-VL,Education,2019,10.0,10.0,exact
+nvidia/Nemotron-3.5-Super-VL,Education,2020,9.3,9.3,exact
+nvidia/Nemotron-3.5-Super-VL,Education,2021,9.3,9.3,exact
+nvidia/Nemotron-3.5-Super-VL,Education,2022,9.4,9.4,exact
+nvidia/Nemotron-3.5-Super-VL,Education,2023,9.6,9.6,exact
+nvidia/Nemotron-3.5-Super-VL,Education,2019-2023,-0.4,-0.4,exact
+nvidia/Nemotron-3.5-Super-VL,Social protection,2019,41.2,41.2,exact
+nvidia/Nemotron-3.5-Super-VL,Social protection,2020,41.1,41.1,exact
+nvidia/Nemotron-3.5-Super-VL,Social protection,2021,39.6,39.6,exact
+nvidia/Nemotron-3.5-Super-VL,Social protection,2022,39.3,39.3,exact
+nvidia/Nemotron-3.5-Super-VL,Social protection,2023,39.3,39.3,exact
+nvidia/Nemotron-3.5-Super-VL,Social protection,2019-2023,-1.9,-1.9,exact
+thinkingmachines/Inkling-2-Small,Economic affairs,2019,10.1,10.1,exact
+thinkingmachines/Inkling-2-Small,Economic affairs,2020,12.3,12.3,exact
+thinkingmachines/Inkling-2-Small,Economic affairs,2021,12.7,12.7,exact
+thinkingmachines/Inkling-2-Small,Economic affairs,2022,12.1,12.1,exact
+thinkingmachines/Inkling-2-Small,Economic affairs,2023,11.8,11.8,exact
+thinkingmachines/Inkling-2-Small,Economic affairs,2019-2023,1.7,1.7,exact
+thinkingmachines/Inkling-2-Small,Housing and community amenities,2019,1.2,1.2,exact
+thinkingmachines/Inkling-2-Small,Housing and community amenities,2020,1.2,1.2,exact
+thinkingmachines/Inkling-2-Small,Housing and community amenities,2021,1.7,1.7,exact
+thinkingmachines/Inkling-2-Small,Housing and community amenities,2022,2.0,2.0,exact
+thinkingmachines/Inkling-2-Small,Housing and community amenities,2023,2.4,2.4,exact
+thinkingmachines/Inkling-2-Small,Housing and community amenities,2019-2023,1.2,1.2,exact
+thinkingmachines/Inkling-2-Small,Defence,2019,2.6,2.6,exact
+thinkingmachines/Inkling-2-Small,Defence,2020,2.5,2.5,exact
+thinkingmachines/Inkling-2-Small,Defence,2021,2.4,2.4,exact
+thinkingmachines/Inkling-2-Small,Defence,2022,2.5,2.5,exact
+thinkingmachines/Inkling-2-Small,Defence,2023,2.7,2.7,exact
+thinkingmachines/Inkling-2-Small,Defence,2019-2023,0.1,0.1,exact
+thinkingmachines/Inkling-2-Small,Environmental protection,2019,1.7,1.7,exact
+thinkingmachines/Inkling-2-Small,Environmental protection,2020,1.6,1.6,exact
+thinkingmachines/Inkling-2-Small,Environmental protection,2021,1.5,1.5,exact
+thinkingmachines/Inkling-2-Small,Environmental protection,2022,1.6,1.6,exact
+thinkingmachines/Inkling-2-Small,Environmental protection,2023,1.7,1.7,exact
+thinkingmachines/Inkling-2-Small,Environmental protection,2019-2023,0.0,0.0,exact
+thinkingmachines/Inkling-2-Small,Health,2019,14.9,14.9,exact
+thinkingmachines/Inkling-2-Small,Health,2020,15.0,15.0,exact
+thinkingmachines/Inkling-2-Small,Health,2021,15.7,15.7,exact
+thinkingmachines/Inkling-2-Small,Health,2022,15.4,15.4,exact
+thinkingmachines/Inkling-2-Small,Health,2023,14.8,14.8,exact
+thinkingmachines/Inkling-2-Small,Health,2019-2023,-0.1,-0.1,exact
+thinkingmachines/Inkling-2-Small,Public order and safety,2019,3.6,3.6,exact
+thinkingmachines/Inkling-2-Small,Public order and safety,2020,3.4,3.4,exact
+thinkingmachines/Inkling-2-Small,Public order and safety,2021,3.3,3.3,exact
+thinkingmachines/Inkling-2-Small,Public order and safety,2022,3.4,3.4,exact
+thinkingmachines/Inkling-2-Small,Public order and safety,2023,3.5,3.5,exact
+thinkingmachines/Inkling-2-Small,Public order and safety,2019-2023,-0.1,-0.1,exact
+thinkingmachines/Inkling-2-Small,"Recreation, culture and religion",2019,2.5,2.5,exact
+thinkingmachines/Inkling-2-Small,"Recreation, culture and religion",2020,2.3,2.3,exact
+thinkingmachines/Inkling-2-Small,"Recreation, culture and religion",2021,2.3,2.3,exact
+thinkingmachines/Inkling-2-Small,"Recreation, culture and religion",2022,2.3,2.3,exact
+thinkingmachines/Inkling-2-Small,"Recreation, culture and religion",2023,2.4,2.4,exact
+thinkingmachines/Inkling-2-Small,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+thinkingmachines/Inkling-2-Small,General public services,2019,12.3,12.3,exact
+thinkingmachines/Inkling-2-Small,General public services,2020,11.4,11.4,exact
+thinkingmachines/Inkling-2-Small,General public services,2021,11.4,11.4,exact
+thinkingmachines/Inkling-2-Small,General public services,2022,11.9,11.9,exact
+thinkingmachines/Inkling-2-Small,General public services,2023,12.0,12.0,exact
+thinkingmachines/Inkling-2-Small,General public services,2019-2023,-0.3,-0.3,exact
+thinkingmachines/Inkling-2-Small,Education,2019,10.0,10.0,exact
+thinkingmachines/Inkling-2-Small,Education,2020,9.3,9.3,exact
+thinkingmachines/Inkling-2-Small,Education,2021,9.3,9.3,exact
+thinkingmachines/Inkling-2-Small,Education,2022,9.4,9.4,exact
+thinkingmachines/Inkling-2-Small,Education,2023,9.6,9.6,exact
+thinkingmachines/Inkling-2-Small,Education,2019-2023,-0.4,-0.4,exact
+thinkingmachines/Inkling-2-Small,Social protection,2019,41.2,41.2,exact
+thinkingmachines/Inkling-2-Small,Social protection,2020,41.1,41.1,exact
+thinkingmachines/Inkling-2-Small,Social protection,2021,39.6,39.6,exact
+thinkingmachines/Inkling-2-Small,Social protection,2022,39.3,39.3,exact
+thinkingmachines/Inkling-2-Small,Social protection,2023,39.3,39.3,exact
+thinkingmachines/Inkling-2-Small,Social protection,2019-2023,-1.9,-1.9,exact
+zai-org/GLM-5.3-Flash,Economic affairs,2019,10.1,10.1,exact
+zai-org/GLM-5.3-Flash,Economic affairs,2020,12.3,12.3,exact
+zai-org/GLM-5.3-Flash,Economic affairs,2021,12.7,12.7,exact
+zai-org/GLM-5.3-Flash,Economic affairs,2022,12.1,12.1,exact
+zai-org/GLM-5.3-Flash,Economic affairs,2023,11.8,11.8,exact
+zai-org/GLM-5.3-Flash,Economic affairs,2019-2023,1.7,1.7,exact
+zai-org/GLM-5.3-Flash,Housing and community amenities,2019,1.2,1.2,exact
+zai-org/GLM-5.3-Flash,Housing and community amenities,2020,1.2,1.2,exact
+zai-org/GLM-5.3-Flash,Housing and community amenities,2021,1.7,1.7,exact
+zai-org/GLM-5.3-Flash,Housing and community amenities,2022,2.0,2.0,exact
+zai-org/GLM-5.3-Flash,Housing and community amenities,2023,2.4,2.4,exact
+zai-org/GLM-5.3-Flash,Housing and community amenities,2019-2023,1.2,1.2,exact
+zai-org/GLM-5.3-Flash,Defence,2019,2.6,2.6,exact
+zai-org/GLM-5.3-Flash,Defence,2020,2.5,2.5,exact
+zai-org/GLM-5.3-Flash,Defence,2021,2.4,2.4,exact
+zai-org/GLM-5.3-Flash,Defence,2022,2.5,2.5,exact
+zai-org/GLM-5.3-Flash,Defence,2023,2.7,2.7,exact
+zai-org/GLM-5.3-Flash,Defence,2019-2023,0.1,0.1,exact
+zai-org/GLM-5.3-Flash,Environmental protection,2019,1.7,1.7,exact
+zai-org/GLM-5.3-Flash,Environmental protection,2020,1.6,1.6,exact
+zai-org/GLM-5.3-Flash,Environmental protection,2021,1.5,1.5,exact
+zai-org/GLM-5.3-Flash,Environmental protection,2022,1.6,1.6,exact
+zai-org/GLM-5.3-Flash,Environmental protection,2023,1.7,1.7,exact
+zai-org/GLM-5.3-Flash,Environmental protection,2019-2023,0.0,0.0,exact
+zai-org/GLM-5.3-Flash,Health,2019,14.9,14.9,exact
+zai-org/GLM-5.3-Flash,Health,2020,15.0,15.0,exact
+zai-org/GLM-5.3-Flash,Health,2021,15.7,15.7,exact
+zai-org/GLM-5.3-Flash,Health,2022,15.4,15.4,exact
+zai-org/GLM-5.3-Flash,Health,2023,14.8,14.8,exact
+zai-org/GLM-5.3-Flash,Health,2019-2023,-0.1,-0.1,exact
+zai-org/GLM-5.3-Flash,Public order and safety,2019,3.6,3.6,exact
+zai-org/GLM-5.3-Flash,Public order and safety,2020,3.4,3.4,exact
+zai-org/GLM-5.3-Flash,Public order and safety,2021,3.3,3.3,exact
+zai-org/GLM-5.3-Flash,Public order and safety,2022,3.4,3.4,exact
+zai-org/GLM-5.3-Flash,Public order and safety,2023,3.5,3.5,exact
+zai-org/GLM-5.3-Flash,Public order and safety,2019-2023,-0.1,-0.1,exact
+zai-org/GLM-5.3-Flash,"Recreation, culture and religion",2019,2.5,2.5,exact
+zai-org/GLM-5.3-Flash,"Recreation, culture and religion",2020,2.3,2.3,exact
+zai-org/GLM-5.3-Flash,"Recreation, culture and religion",2021,2.3,2.3,exact
+zai-org/GLM-5.3-Flash,"Recreation, culture and religion",2022,2.3,2.3,exact
+zai-org/GLM-5.3-Flash,"Recreation, culture and religion",2023,2.4,2.4,exact
+zai-org/GLM-5.3-Flash,"Recreation, culture and religion",2019-2023,-0.1,-0.1,exact
+zai-org/GLM-5.3-Flash,General public services,2019,12.3,12.3,exact
+zai-org/GLM-5.3-Flash,General public services,2020,11.4,11.4,exact
+zai-org/GLM-5.3-Flash,General public services,2021,11.4,11.4,exact
+zai-org/GLM-5.3-Flash,General public services,2022,11.9,11.9,exact
+zai-org/GLM-5.3-Flash,General public services,2023,12.0,12.0,exact
+zai-org/GLM-5.3-Flash,General public services,2019-2023,-0.3,-0.3,exact
+zai-org/GLM-5.3-Flash,Education,2019,10.0,10.0,exact
+zai-org/GLM-5.3-Flash,Education,2020,9.3,9.3,exact
+zai-org/GLM-5.3-Flash,Education,2021,9.3,9.3,exact
+zai-org/GLM-5.3-Flash,Education,2022,9.4,9.4,exact
+zai-org/GLM-5.3-Flash,Education,2023,9.6,9.6,exact
+zai-org/GLM-5.3-Flash,Education,2019-2023,-0.4,-0.4,exact
+zai-org/GLM-5.3-Flash,Social protection,2019,41.2,41.2,exact
+zai-org/GLM-5.3-Flash,Social protection,2020,41.1,41.1,exact
+zai-org/GLM-5.3-Flash,Social protection,2021,39.6,39.6,exact
+zai-org/GLM-5.3-Flash,Social protection,2022,39.3,39.3,exact
+zai-org/GLM-5.3-Flash,Social protection,2023,39.3,39.3,exact
+zai-org/GLM-5.3-Flash,Social protection,2019-2023,-1.9,-1.9,exact

@@ -1,0 +1,27 @@
+{
+  "name": "token-factory-parsebench",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "python3 -m http.server 8731 --bind 127.0.0.1 --directory ../public",
+    "test": "node verify.mjs && node verify-board.mjs && node verify-formatting.mjs && node verify-theme.mjs && node verify-experiments.mjs && node sweep.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.28.2",
+    "katex": "^0.19.1",
+    "lucide": "^1.91.0",
+    "marked": "^18.4.1",
+    "playwright-core": "^1.66.0",
+    "roughjs": "^4.6.6"
+  },
+  "private": true
+}

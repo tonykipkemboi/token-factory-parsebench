@@ -1,0 +1,32 @@
+/* A palette only. All fonts, sizing and spacing come from the shared bundle. */
+:root{
+ --nb-ink:#052B42;--nb-white:#fff;--nb-lemon:#E0FF4F;--nb-blue:#3277FF;
+ --nb-deep:#3860BE;--nb-cyan:#CDF0FD;--nb-surface:#F5F7F8;
+ --nb-edge:rgba(5,43,66,.12);--nb-text:rgba(5,43,66,.69);
+}
+body{color:var(--nb-ink);--edge:var(--nb-edge);--gray:var(--nb-text);--blue:var(--nb-deep)}
+#leader{--ink:var(--nb-ink);--muted:var(--nb-text);--rule:var(--nb-edge);--highlight:var(--nb-deep)}
+header{background-color:var(--nb-ink);border-color:var(--nb-ink);color:var(--nb-white)}
+header nav,header .dataset,header .served-by{color:var(--nb-cyan)}
+header .divider{color:rgba(255,255,255,.42)}
+header .served-by{border-color:rgba(255,255,255,.25)}
+header nav a.on,header nav a:hover{color:var(--nb-white);border-color:var(--nb-cyan)}
+header #run{background:var(--nb-cyan);color:var(--nb-ink);border-color:var(--nb-cyan)}
+header #run:hover{background:var(--nb-white)}
+.field-guide{background-color:rgba(205,240,253,.41);background-image:radial-gradient(var(--nb-edge) .72px,transparent .85px)}
+.field-guide b,.method-example h2,.lb-head button[aria-pressed=true],.lb-head button:hover,.method-list h2,.lb-item .lb-cost,.lb-item .lb-done,.lb-metric button,.tabs .active,.ex-tabs button,.ex-method,.mini-cells b{color:var(--nb-ink)}
+.field-guide span,.methods p,.lb-head,.lb-head button,.lb-line>.lucide,.lb-search input::placeholder,.details>div>span,.stories small,.ex-note,.ex-foot,.ex-meta,.ex-stat,.mini-head>span{color:var(--nb-text)}
+.lb-metric button[aria-pressed=true],.black,.ex-tabs button[aria-pressed=true],#toast:not(:empty){color:var(--nb-white);background:var(--nb-ink);border-color:var(--nb-ink)}
+.black:hover{background:var(--nb-deep);border-color:var(--nb-deep)}
+.lb-head,.mobile-summary .mini-head,.methods pre,.tabs,.ex-scroll thead,.ex-stat,th{background-color:var(--nb-surface)}
+.lead .lb-name,.lead .lb-score b,.details p button,.stories button.focus small,.ex-action{color:var(--nb-deep)}
+.lb-pick:checked,.lb-pick:checked:after{background-color:var(--nb-blue)}
+.lb-pick:checked{border-color:var(--nb-blue)}
+.lb-pick:not(:checked),.lb-search input,.btn:not(.black),button:not(.black):not([aria-pressed]):not(.active),select,.lb-row,.example-coords,.method-example,#pick-tray{border-color:rgba(5,43,66,.15)}
+.lb-pick:checked+details,.pick-names button,.details p,.markdown mark,.stories button.focus,.lb-metric button:hover{background-color:var(--nb-cyan);color:var(--nb-ink)}
+.lb-metric button[aria-pressed=true]:hover{background:var(--nb-deep);color:white}
+.lb-item summary:hover,.lb-item[open],.method-example,.stories button:hover,.mini-bar:hover{background-color:rgba(205,240,253,.36)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline-color:var(--nb-blue)}
+.stories button.focus{border-color:var(--nb-blue)}
+.pager .sel,.lb-links a,.lb-caption a,.methods a:not(.btn){color:var(--nb-deep)}
+
