@@ -1,6 +1,7 @@
 import "./style.css";
 import { strokeBar } from "./sketch";
-import { leaderboard } from "./leaderboard";
+import { leaderboard, shortlist } from "./leaderboard";
+import { agentBox, connectAgentBox } from "./agent";
 import { experimentView, leaveExperiments } from "./experiments";
 import "./polish.css";
 import { formattingView } from "./formatting";
@@ -686,7 +687,8 @@ function results(overview) {
 function method() {
   const upstream="https://github.com/run-llama/ParseBench/blob/c343c2e2cddd4226c9093053a9070a44cdc213ca";
   main.innerHTML = `<article class="methods">
-    <h1>How we scored the pages</h1>
+    ${agentBox(icon)}
+    <h2>How we scored the pages</h2>
     <p>We measured how well each model turned PDF pages into usable data on Token Factory. The score depends on the prompt, the token limit and how our code reads the answer.</p>
     <div class="method-example">
       <h2>When the model sees it and the parser misses it</h2>
@@ -723,6 +725,7 @@ function method() {
     ${prompts.map((v, i) => `<details><summary>${i ? "Layout prompt" : "Markdown prompt"}</summary><pre>${esc(v.SYSTEM_PROMPT + "\n\n" + v.USER_PROMPT)}</pre></details>`).join("")}
     <div class="method-links"><a class="btn" download href="page-scores.csv">${icon("download")} Pages</a><a class="btn" download href="subset-scores.csv">${icon("download")} Subsets</a><a class="btn" download href="charts-02-table-check.csv">${icon("download")} Figure 7</a></div>
   </article>`;
+  connectAgentBox(main, shortlist(models), toast);
 }
 let aborter;
 dialog.onclose = () => {

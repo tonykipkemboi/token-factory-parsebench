@@ -11,7 +11,7 @@ try{
  for(const width of [1440,1280,1024,820,768,690,550,390,360,320]){
     const p=await browser.newPage({viewport:{width,height:width>980?920:865}});
     p.setDefaultTimeout(4000);
-    const base=width===390||width===1280?pathToFileURL(resolve('../public/index.html')).href:'http://127.0.0.1:8731/';
+    const base=width===390||width===1280?pathToFileURL(resolve('../public/index.html')).href:(process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/");
     await p.route('https://**',r=>{issues.push([width,r.request().url().slice(0,140)]);return r.abort()});
     p.on('pageerror',e=>{issues.push([width,e.message])});
     p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes("ABORTED"))issues.push([width,r.url()])});

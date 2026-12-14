@@ -6,7 +6,7 @@ try {
   for (const width of [320,390,550,768,960,981,1024,1070,1100,1200,1280,1440,1680]){
     const tab=await browser.newPage({viewport:{width,height:900}});
     tab.setDefaultTimeout(5000);
-    const base=width===390||width===1280?new URL('../public/nebius.html',import.meta.url).href:'http://127.0.0.1:8731/';
+    const base=width===390||width===1280?new URL('../public/nebius.html',import.meta.url).href:(process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/");
     await tab.goto(base+'#method/formatting');
     await tab.evaluate(()=>document.fonts.ready);
     if([320,1280].includes(width))await tab.screenshot({path:fileURLToPath(new URL('../qa/audit-'+width+'.png',import.meta.url)),fullPage:width===320});

@@ -5,7 +5,7 @@ try {
   const t = await b.newPage();
   let errors = [];
   t.on("pageerror", (e) => errors.push(e.message));
-  await t.goto("http://127.0.0.1:8731/");
+  await t.goto((process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/"));
   console.log(
     await t.evaluate(async () => {
       let checked = 0,

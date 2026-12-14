@@ -4,3 +4,10 @@ node_modules/
 .DS_Store
 qa/
 *.log
+/runs/
+/private/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/

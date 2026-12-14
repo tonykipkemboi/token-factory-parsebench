@@ -7,7 +7,7 @@ const b = await chromium.launch({ channel: "chrome" });
 try {
   for (const url of [
     "file://" + resolve("../public/index.html"),
-    "http://127.0.0.1:8731/",
+    (process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/"),
   ]) {
     const t = await b.newPage();
     const errs = [];

@@ -22,6 +22,7 @@ function sheet(rows,metric){
  ...Array.from({length:10},(_,i)=>rows.map(r=>[i+1,"","",fields[metric],"",r.model,"","","","",""])).flat()]);
 }
 const chosen=new Set();
+export const shortlist = models => [...chosen].map(index => models[index]);
 export function leaderboard({main,models,esc,icon,icons,name}){
  const rows=window.localScores.study.map(r=>({...r,index:models.indexOf(r.model),label:name(models.indexOf(r.model))}));
  const get=s=>main.querySelector(s);

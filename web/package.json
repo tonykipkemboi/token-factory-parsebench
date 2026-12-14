@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "python3 -m http.server 8731 --bind 127.0.0.1 --directory ../public",
-    "test": "node verify.mjs && node verify-board.mjs && node verify-formatting.mjs && node verify-theme.mjs && node verify-experiments.mjs && node sweep.mjs"
+    "test": "node verify-agent.mjs && node verify.mjs && node verify-board.mjs && node verify-formatting.mjs && node verify-theme.mjs && node verify-experiments.mjs && node sweep.mjs"
   },
   "keywords": [],
   "author": "",

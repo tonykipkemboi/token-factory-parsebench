@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 
 const build = new URL("../public/", import.meta.url);
 const qa = new URL("../qa/", import.meta.url);
-const http = "http://127.0.0.1:8731/";
+const http = (process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/");
 const themes = { original: "index.html", nebius: "nebius.html" };
 const views = {
   leaderboard: ".lb-row .lb-score b",

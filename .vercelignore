@@ -3,3 +3,12 @@ qa/
 README.md
 .gitignore
 .env*
+AGENTS.md
+benchmark/
+runs/
+private/
+.venv*/
+**/__pycache__/
+*.log
+.ruff_cache/
+.pytest_cache/
