@@ -2,7 +2,7 @@ import {loadPage, showSource, canRender, warmRenderer} from "./source.js";
 import "./style.css";
 import { strokeBar } from "./sketch";
 import { leaderboard, shortlist } from "./leaderboard";
-import { agentBox, connectAgentBox } from "./agent";
+import { agentBox, connectAgentBox, recipe } from "./agent";
 import { experimentView, leaveExperiments } from "./experiments";
 import "./polish.css";
 import { formattingView } from "./formatting";
@@ -701,7 +701,7 @@ function method() {
       <p>We chose the examples after scoring. The Figure 7 download covers completed responses only. Its 60-cell check is separate from the chart score.</p>
     </details>
     <details><summary>Dataset and credit</summary>
-      <p>LlamaIndex created ParseBench. Our 65-page sample uses its data and scoring code (parse-bench 2.2.4). The <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">official leaderboard</a> reports full benchmark results. We saved sample outputs separately and used the published scoring weights.</p><p>Previews load the original PDF from Hugging Face on demand. Your browser verifies and caches it locally. Live requests use the PDF.js preview at the study dimensions. For exact PyMuPDF rendering, follow the <a href="https://github.com/tonykipkemboi/token-factory-parsebench/tree/main/benchmark/parsebench">local replay instructions</a>.</p>
+      <p>LlamaIndex created ParseBench. Our 65-page sample uses its data and scoring code (parse-bench 2.2.4). The <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">official leaderboard</a> reports full benchmark results. We saved sample outputs separately and used the published scoring weights.</p><p>Previews load the original PDF from Hugging Face on demand. Your browser verifies and caches it locally. Live requests use the PDF.js preview at the study dimensions. For exact PyMuPDF rendering, follow the <a href="${recipe}#requirements-and-setup">local setup instructions</a>.</p>
       <p><a href="https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement">Dataset terms</a> · <a href="parsebench-LICENSE">Apache 2.0 license</a> · <a href="${upstream}/README.md">ParseBench repository</a></p>
     </details>
     ${prompts.map((v, i) => `<details><summary>${i ? "Layout prompt" : "Markdown prompt"}</summary><pre>${esc(v.SYSTEM_PROMPT + "\n\n" + v.USER_PROMPT)}</pre></details>`).join("")}

@@ -3,7 +3,8 @@ import {chromium} from "playwright-core";
 import {mkdir} from "node:fs/promises";
 
 const root = process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/";
-const end = "https://raw.githubusercontent.com/tonykipkemboi/token-factory-parsebench/main/AGENTS.md";
+const recipe = "https://github.com/nebius/token-factory-cookbook/tree/main/evaluations/benchmark-vision-models";
+const end = "https://raw.githubusercontent.com/nebius/token-factory-cookbook/main/evaluations/benchmark-vision-models/AGENTS.md";
 await mkdir("../qa", {recursive:true});
 const browser = await chromium.launch({channel:"chrome"});
 try {
@@ -26,13 +27,16 @@ try {
     const prompt = tab.locator("#agent-text");
     await prompt.waitFor();
     await tab.evaluate(()=>document.fonts.ready);
-    assert(await tab.locator('.agent-note a').getAttribute('href')==="https://github.com/tonykipkemboi/token-factory-parsebench/blob/main/AGENTS.md");
+    assert.equal(await tab.locator('.agent-box p a').getAttribute('href'),recipe);
+    assert.equal(await tab.locator('.agent-note a').getAttribute('href'),"https://github.com/nebius/token-factory-cookbook/blob/main/evaluations/benchmark-vision-models/AGENTS.md");
+    assert.equal(await tab.locator('details a[href$="#requirements-and-setup"]').getAttribute('href'),recipe+"#requirements-and-setup");
     await tab.screenshot({path:"../qa/agent-"+width+".png"});
     for(const plan of ["custom","study"]){
       await tab.click('[data-plan="'+plan+'"]');
       await tab.click("#agent-copy");
       const rendered=await prompt.innerText();
       assert.equal(await tab.evaluate(()=>window.copied),rendered);
+      assert(rendered.includes("evaluations/benchmark-vision-models/ in nebius/token-factory-cookbook"));
       assert(rendered.endsWith(end) && rendered.includes(plan==="study"?"65-page":"my task"));
       assert.equal(await tab.locator('#toast').textContent(),"Prompt copied");
       assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

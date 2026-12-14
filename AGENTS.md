@@ -23,11 +23,18 @@ For a custom task, ask only for missing details. Start with “What does your ap
 
 ## 2. Prepare the workspace
 
-If you received only a link, get [the repository](https://github.com/tonykipkemboi/token-factory-parsebench) into a fresh local directory. Reuse an existing checkout if possible. Inspect local modifications, preserve the developer's files and record the commit. Run all examples from the repository root. The website and Node.js are optional.
+If you received only a link, start with the [Nebius Token Factory cookbook](https://github.com/nebius/token-factory-cookbook/tree/main/evaluations/benchmark-vision-models). Reuse an existing checkout if possible. Otherwise clone it into a fresh directory.
 
 ```sh
-git clone --depth 1 https://github.com/tonykipkemboi/token-factory-parsebench.git
-cd token-factory-parsebench
+git clone --depth 1 https://github.com/nebius/token-factory-cookbook.git
+cd token-factory-cookbook/evaluations/benchmark-vision-models
+```
+
+In the cookbook, follow [the recipe’s AGENTS.md](https://github.com/nebius/token-factory-cookbook/blob/main/evaluations/benchmark-vision-models/AGENTS.md) from that folder. It has its own commands and file layout.
+
+Continue below only for the original runners in [the explorer repository](https://github.com/tonykipkemboi/token-factory-parsebench). Inspect local modifications, preserve the developer's files and record the commit. Run all remaining examples from the explorer repository root. The website and Node.js are optional.
+
+```sh
 git rev-parse HEAD
 python3 --version
 ```

@@ -4,13 +4,24 @@ The explorer compares 11 endpoints serving 10 open-weight models on 65 pages sam
 
 ## Run a benchmark with your coding agent
 
-[Copy a prompt from the Method page](https://token-factory-parsebench.vercel.app/#method) or paste this into a coding agent with terminal access.
+Open [Benchmark vision models on PDFs](https://github.com/nebius/token-factory-cookbook/tree/main/evaluations/benchmark-vision-models) in the Nebius Token Factory cookbook. To work with a coding agent, [copy a prompt from the Method page](https://token-factory-parsebench.vercel.app/#method) or paste this into an agent with terminal access.
 
 ```text
-Help me benchmark models on Nebius Token Factory. Check my setup, ask what counts as a correct result, then show me a small pilot and its cost before making any paid calls. Follow the instructions in https://raw.githubusercontent.com/tonykipkemboi/token-factory-parsebench/main/AGENTS.md
+Help me benchmark models on Nebius Token Factory. Check my setup, ask what counts as a correct result, then show me a small pilot and its cost before making any paid calls. Work from evaluations/benchmark-vision-models/ in nebius/token-factory-cookbook. Follow the instructions in https://raw.githubusercontent.com/nebius/token-factory-cookbook/main/evaluations/benchmark-vision-models/AGENTS.md
 ```
 
-[AGENTS.md](AGENTS.md) walks through account setup, model availability, cost estimates, scoring, error analysis and reporting. If you arrived here from a fork, point your agent at the revision you want to use.
+The cookbook’s [AGENTS.md](https://github.com/nebius/token-factory-cookbook/blob/main/evaluations/benchmark-vision-models/AGENTS.md) walks through setup, model availability, cost estimates and scoring. To try it yourself, replay the recorded scores and run the invoice demo with Python 3.12. Both work offline after cloning and need no API key.
+
+```sh
+git clone --depth 1 https://github.com/nebius/token-factory-cookbook.git
+cd token-factory-cookbook/evaluations/benchmark-vision-models
+python3.12 bench.py replay
+python3.12 custom/run.py --demo
+```
+
+## Work with the explorer’s original runners
+
+Run these commands from the root of [the explorer repository](https://github.com/tonykipkemboi/token-factory-parsebench). Its [local agent guide](AGENTS.md) covers these runners and the archived replies.
 
 | To get started | First local check |
 | --- | --- |
@@ -32,7 +43,7 @@ You can replay all 715 archived outcomes without an API key. For fresh inference
 
 The leaderboard and saved outputs load independently. Opening an original page fetches its PDF directly from [LlamaIndex’s ParseBench 2 dataset](https://huggingface.co/datasets/llamaindex/ParseBench-2/tree/66b3830444683607d68ac247b4b0295e101dcc4c). The browser checks the PDF against the recorded SHA-256 digest before rendering it. A local browser cache holds verified PDFs for this dataset revision when storage is available. Only the eight most recent previews stay in memory. Clearing site data removes the local PDF cache.
 
-The browser uses PDF.js at the original study dimensions. Fonts, form widgets and antialiasing can differ from the PyMuPDF images used to measure the published scores. For exact inputs, follow the [local renderer instructions](benchmark/parsebench/README.md). The sample and scores are independent of LlamaIndex’s full leaderboard. See [dataset terms](https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement) and the [bundled license](public/parsebench-LICENSE).
+The browser uses PDF.js at the original study dimensions. Fonts, form widgets and antialiasing can differ from the PyMuPDF images used to measure the published scores. For exact inputs, follow the [cookbook’s renderer instructions](https://github.com/nebius/token-factory-cookbook/tree/main/evaluations/benchmark-vision-models#requirements-and-setup). The sample and scores are independent of LlamaIndex’s full leaderboard. See [dataset terms](https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement) and the [bundled license](public/parsebench-LICENSE).
 
 The optional **Run page** action sends the browser-rendered PNG directly to the Token Factory API using the visitor’s key. The key is never sent to Hugging Face or the site server. Normal inference fees may apply. The site has no server-side key. Live results are temporary and do not affect the study.
 
