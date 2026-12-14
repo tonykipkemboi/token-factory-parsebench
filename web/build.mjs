@@ -31,7 +31,7 @@ await build({
   minify: true,
   loader: {".woff2":"dataurl",".woff":"dataurl",".ttf":"dataurl"}
 });
-for(const name of ["index.html","token-factory-light.svg","token-factory-dark.svg","nebius.css"]) {
+for(const name of ["index.html","favicon.svg","favicon.ico","token-factory-light.svg","token-factory-dark.svg","nebius.css"]) {
   await copyFile(name,output+name);
 }
 const template=await readFile("index.html","utf8");
