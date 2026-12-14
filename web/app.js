@@ -413,7 +413,7 @@ function panel(key, j) {
     info.innerHTML = `<div><strong>${r === live ? "Live · unscored" : r.score == null ? esc(r.state) : number(r.score) + " <span>/ 100</span>"}</strong><span>${r.cost != null ? "≈ $" + r.cost.toFixed(4) : "Token Factory"}</span>${r.finish === "length" ? "<b>Output limit</b>" : ""}<a href="#method" aria-label="Scoring method">${icon("info")}</a></div>${r.finish === "length" && r.tokens ? `<p>${r.tokens.toLocaleString("en-US")} completion tokens${r.reasoning != null ? ", including " + r.reasoning.toLocaleString("en-US") + " reasoning tokens" : ""}. Incomplete output counts as zero overall.</p>` : ""}${story && r !== live ? `<p>${story[3]}</p>` : ""}`;
     if(layout && r!==live && j===qwen && r.score===0 && boxes(r).length && !r.text.includes('data-bbox="[')){
       const warning=document.createElement('p');
-      warning.textContent="The viewer can draw the boxes. The scorer missed them because the coordinates lacked brackets and commas. See Raw.";
+      warning.textContent="The viewer can draw these boxes. The scorer skipped them because the coordinates lacked square brackets. Select Raw to see the original.";
       info.append(warning);
     }
     view.append(info);
