@@ -1,3 +1,4 @@
+import { routeSources, waitForSource } from "./test-sources.mjs";
 import { chromium } from "playwright-core";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -29,13 +30,7 @@ try {
         });
     };
     page.on("pageerror", (e) => issues.push(e.message));
-    page.on("request", (r) => {
-      if (
-        !["file:", "data:", server, "blob:"].some((x) => r.url().startsWith(x))
-      )
-        issues.push(r.url().slice(0, 90));
-    });
-    await page.route("https://**", (r) => r.abort());
+    const sources = await routeSources(page, base, issues);
     page.setDefaultTimeout(6000);
     await page.goto(base + "#results/overview");
     await page.locator("a[href='#results/settings']").first().click();
@@ -103,13 +98,16 @@ try {
       assert.equal(await page.inputValue("#ex-select"), "Qwen/Qwen3.8-27B");
     }
     await tableFit();
+    assert.deepEqual(sources, [], "Settings tables should not prefetch source PDFs");
     await medium.locator(".ex-action").click();
-    await page.waitForSelector("#ex-img img");
+    await waitForSource(page, "#ex-img");
+    assert.deepEqual(sources, base === local ? [] : [await page.inputValue("#ex-page")]);
     await page.waitForSelector("#ex-out > *");
     await fit();
     assert.match(await page.inputValue("#ex-page"), /^charts-/);
     await page.selectOption("#ex-which", "zai-org/GLM-5.3-Flash");
     await page.waitForSelector("#ex-out > .markdown");
+    await waitForSource(page, "#ex-img");
     await screen("compare");
     await page.locator("#ex-raw").click();
     await page.waitForSelector("#ex-out > pre");
@@ -118,6 +116,7 @@ try {
     const deep = page.url();
     await page.reload();
     await page.waitForSelector("#ex-out > .markdown");
+    await waitForSource(page, "#ex-img");
     assert.equal(page.url(), deep);
     await page.selectOption(
       "#ex-which",
@@ -138,6 +137,7 @@ try {
     await fit();
     await page.locator("nav a[href='#explore']").click();
     await page.waitForSelector("#run:visible");
+    assert.equal(await page.isDisabled("#run"), base === local);
     assert.deepEqual(issues, []);
     console.log(base, "PASS", width);
     await page.close();

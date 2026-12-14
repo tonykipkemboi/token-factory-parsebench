@@ -1,4 +1,4 @@
-"""Re-run the Token Factory baseline or re-score its archived replies."""
+"""Replay archived scores offline, regrade replies or run a new benchmark."""
 
 import argparse
 import base64
@@ -6,6 +6,7 @@ import csv
 import json
 import os
 import re
+import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -39,13 +40,50 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def output_hash(record):
+    return digest(record["text"].encode()) if record["text"] else ""
+
+
 def read_png(slug):
-    raw = (PUBLIC / f"{slug}.js").read_text(encoding="ascii").strip()
-    header = f'window.pngs["{slug}"]="data:image/png;base64,'
-    png = base64.b64decode(raw.removeprefix(header).removesuffix('";'), validate=True)
+    path = CACHE / f"{slug}.png"
+    if not path.is_file():
+        raise SystemExit(f"Missing input. Run prepare --page {slug} first.")
+    png = path.read_bytes()
     if digest(png) != HASHES[slug]["image"]:
-        raise SystemExit(f"Image hash mismatch for {slug}")
+        raise SystemExit(
+            f"Image hash mismatch for {slug}. Check renderer versions, "
+            f"move {path} aside and re-run prepare."
+        )
     return png
+
+
+def render_inputs(pages):
+    # Render serially. PyMuPDF cannot safely share a process across threads.
+    sys.path.insert(0, str(HERE.parent / "custom"))
+    try:
+        from render_page import render
+    finally:
+        sys.path.pop(0)
+    for slug in pages:
+        path = CACHE / f"{slug}.png"
+        if not path.exists():
+            render(CACHE / f"{slug}.pdf", 1, path)
+        read_png(slug)
+    # Both prompt variants are pinned against actual request hashes.
+    for model, slug, expected in (
+        (
+            "moonshotai/Kimi-K3.1-Pro",
+            "forms-05",
+            "05a0d6d6d3f2f19c092a4362771452b238118b0aafa80114a716a5a3120da682",
+        ),
+        (
+            "Qwen/Qwen3.8-27B",
+            "layout-01",
+            "0708ffd8943326cff3893ab43788e92042144361ff5ecdd9532c74ae9e849204",
+        ),
+    ):
+        if slug in pages and digest(payload(model, slug)) != expected:
+            raise SystemExit(f"Request hash mismatch for {slug}")
 
 
 def prepare(slug, fetch):
@@ -94,7 +132,7 @@ def payload(model, slug):
     return json.dumps(data, separators=(",", ":")).encode()
 
 
-def check():
+def archived_scores():
     if (
         set(PAGES) != set(HASHES)
         or len(PAGES) != 65
@@ -102,35 +140,36 @@ def check():
         or set(Counter(p["subset"] for p in PAGES.values()).values()) != {5}
     ):
         raise SystemExit("Unexpected snapshot dimensions")
-    for slug in PAGES:
-        read_png(slug)
-    # Both prompt variants are pinned against actual request hashes.
-    for model, slug, expected in (
-        (
-            "moonshotai/Kimi-K3.1-Pro",
-            "forms-05",
-            "05a0d6d6d3f2f19c092a4362771452b238118b0aafa80114a716a5a3120da682",
-        ),
-        (
-            "Qwen/Qwen3.8-27B",
-            "layout-01",
-            "0708ffd8943326cff3893ab43788e92042144361ff5ecdd9532c74ae9e849204",
-        ),
+    manifest = json.dumps([HASHES, STUDY["prompts"]], sort_keys=True).encode()
+    if (
+        digest(manifest)
+        != "44a87b5eb6603c85766f826c76c0e472534f0c980e5ee7a13891230ef4c6564d"
     ):
-        if digest(payload(model, slug)) != expected:
-            raise SystemExit(f"Request hash mismatch for {slug}")
+        raise SystemExit("Unexpected image or reference hashes, dimensions or prompts")
     with (PUBLIC / "page-scores.csv").open(encoding="utf-8", newline="") as f:
         frozen = list(csv.DictReader(f))
-    if len(frozen) != 715:
+    scores = {(r["model"], r["id"]): r for r in frozen}
+    if len(frozen) != 715 or set(scores) != {(m, p) for m in MODELS for p in PAGES}:
         raise SystemExit("Incomplete snapshot")
-    for row in frozen:
-        run = PAGES[row["id"]]["runs"][MODELS.index(row["model"])]
-        expected = row["output_sha256"]
-        if row["completion"] != run["state"] or (
-            expected and digest(run["text"].encode()) != expected
+    for (model, slug), row in scores.items():
+        page = PAGES[slug]
+        run = page["runs"][MODELS.index(model)]
+        if (
+            any(row[k] != page[k] for k in ("subset", "source_id", "metric"))
+            or row["completion"] != run["state"]
+            or output_hash(run) != row["output_sha256"]
+            or run["score"]
+            != (float(row["score_0_100"]) if row["score_0_100"] else None)
         ):
-            raise SystemExit(f"Snapshot mismatch for {row['model']} {row['id']}")
-    print("Checked 65 PNGs, 13 subsets, 715 recorded outcomes. Historical endpoints:")
+            raise SystemExit(f"Snapshot mismatch for {model} {slug}")
+    return scores
+
+
+def check():
+    archived_scores()
+    print(
+        "Checked 65 page records, 13 subsets and 715 recorded outcomes offline. Historical endpoints:"
+    )
     print(*MODELS, sep="\n")
 
 
@@ -176,10 +215,25 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def score(folder):
-    from metric import grade
+def load_grader():
+    try:
+        if __package__:
+            from .metric import grade
+        else:
+            from metric import grade
+    except ImportError as exc:
+        raise SystemExit(
+            "Install scoring dependencies with python -m pip install -r "
+            "benchmark/parsebench/requirements.txt"
+        ) from exc
+    return grade
 
+
+def score(folder, *, recorded=False):
     plan = json.loads((folder / "plan.json").read_bytes())
+    reference = archived_scores() if plan["mode"] == "replay" else {}
+    if not recorded:
+        grade = load_grader()
     results, summaries = [], []
     for i, model in enumerate(plan["models"]):
         rows = []
@@ -196,7 +250,16 @@ def score(folder):
                 )
             page = PAGES[slug]
             score_value, secondary = None, None
-            if r["state"] == "ok":
+            if reference and output_hash(r) != reference[model, slug]["output_sha256"]:
+                raise SystemExit(f"Archived reply mismatch for {model} {slug}")
+            if recorded:
+                saved = reference[model, slug]
+                score_value = (
+                    float(saved["score_0_100"]) if saved["score_0_100"] else None
+                )
+                value = saved["secondary_formatting_0_100"]
+                secondary = float(value) if value else None
+            elif r["state"] == "ok":
                 prepare(slug, False)
                 score_value, secondary = grade(
                     CACHE, page, HASHES[slug]["image_px"], model, r["text"]
@@ -226,8 +289,6 @@ def score(folder):
     write_csv(folder / "pages.csv", results)
     write_csv(folder / "summary.csv", summaries)
     if plan["mode"] == "replay":
-        with (PUBLIC / "page-scores.csv").open(encoding="utf-8", newline="") as f:
-            reference = {(r["model"], r["id"]): r for r in csv.DictReader(f)}
         for row in results:
             expected = reference[row["model"], row["page"]]
             for source, dest in (
@@ -239,7 +300,10 @@ def score(folder):
                     raise SystemExit(
                         f"Replay mismatch for {row['model']} {row['page']}. Inspect pages.csv."
                     )
-        print(f"Reproduced {len(results)} archived outcomes.")
+        action = (
+            "Replayed recorded scores for" if recorded else "Independently reproduced"
+        )
+        print(f"{action} {len(results)} archived outcomes.")
     print(folder)
 
 
@@ -329,8 +393,6 @@ def run(args, folder, pages, models):
         not plan_file.exists() or json.loads(plan_file.read_bytes()) != plan
     ):
         raise SystemExit("Different plan or existing folder. Choose a fresh --name.")
-    for slug in pages:
-        read_png(slug)
     jobs = [
         (model, slug, folder / f"{i}-{slug}.json")
         for i, model in enumerate(models)
@@ -355,12 +417,13 @@ def run(args, folder, pages, models):
         if not args.execute:
             print("Dry run. No requests. Add --execute only after approving the cost.")
             return
-    # Check the scoring installation and gold before any billable calls.
-    import metric  # noqa: F401
-
-    for slug in pages:
-        prepare(slug, False)
     if not replay and remaining:
+        # Validate every local input before account access or any billable call.
+        for slug in pages:
+            prepare(slug, False)
+            read_png(slug)
+        load_grader()
+
         key = os.getenv("NEBIUS_API_KEY", "").strip()
         if not re.fullmatch(r"[!-~]+", key):
             raise SystemExit(
@@ -400,7 +463,7 @@ def run(args, folder, pages, models):
                 "Stopped on a configuration, account or model error. Review the receipt."
             )
     if replay:
-        score(folder)
+        score(folder, recorded=True)
     else:
         print("Saved replies. Run score --name", args.name)
 
@@ -408,9 +471,17 @@ def run(args, folder, pages, models):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True, dest="command")
-    sub.add_parser("check", help="verify inputs and replies offline")
-    for action in ("prepare", "run", "replay", "score"):
-        cmd = sub.add_parser(action)
+    sub.add_parser("check", help="verify the manifest and recorded outcomes offline")
+    for action, description in (
+        (
+            "prepare",
+            "download pinned public references and render verified PNGs locally",
+        ),
+        ("run", "preview the plan offline or send prepared images with --execute"),
+        ("replay", "rebuild results from archived scores and replies offline"),
+        ("score", "independently grade replies using prepared local references"),
+    ):
+        cmd = sub.add_parser(action, help=description, description=description)
         if action != "prepare":
             cmd.add_argument(
                 "--name", required=True, help="local run ID, for example pilot-01"
@@ -450,7 +521,8 @@ def main():
     if args.command == "prepare":
         with ThreadPoolExecutor(4) as pool:
             list(pool.map(lambda slug: prepare(slug, True), pages))
-        print(f"Verified reference files for {len(pages)} pages.")
+        render_inputs(pages)
+        print(f"Verified reference files and PNGs for {len(pages)} pages.")
         return
     models = MODELS if args.all_original else args.model
     if len(set(models)) != len(models) or not all(

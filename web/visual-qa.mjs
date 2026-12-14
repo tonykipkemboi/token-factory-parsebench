@@ -1,16 +1,18 @@
 /**
  * Local visual regression checks. Serve ../public on 127.0.0.1:8731 first.
  * node web/visual-qa.mjs [360x800 768x1024 1280x800 ...]
- * All non-local requests and all submissions are blocked. No key is entered.
+ * Only preview assets and pinned public PDFs are allowed. No key is entered.
  * review.json lists deliberate scrollers separately from page overflow.
  */
+import { routeSources, waitForSource } from "./test-sources.mjs";
 import { chromium } from "playwright-core";
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import assert from "node:assert/strict";
 
-const origin = "http://127.0.0.1:8731";
+const origin = new URL(process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/").origin;
+assert.equal(new URL(origin).hostname, "127.0.0.1");
 const output = fileURLToPath(new URL("../qa/", import.meta.url));
 await mkdir(output, {recursive:true});
 const defaults = ["360x800", "390x844", "768x1024", "1024x768", "1280x800", "1440x900"];
@@ -113,12 +115,7 @@ async function check(size) {
   page.on("pageerror",e=>report.errors.push(e.message));
   page.on("response",r=>{if(r.status()>=400)report.errors.push(r.status()+" "+r.url().slice(0,180))});
   page.setDefaultTimeout(12000);
-  await page.route("**/*",async r=>{
-    const req=r.request();
-    if(new URL(req.url()).origin===origin && req.method()==="GET")return r.continue();
-    report.blocked.push(req.method()+" "+req.url().slice(0,120));
-    return r.abort();
-  });
+  await routeSources(page, origin, report.blocked);
   async function shot(name,fullPage=true){
     await page.evaluate(async()=>{
       window.scrollTo(0,0);
@@ -133,7 +130,7 @@ async function check(size) {
   }
   try {
     await page.goto(origin+"/#explore");
-    await page.waitForSelector(".sheet img[src]");
+    await waitForSource(page);
     await page.waitForSelector("#b .markdown");
     await shot("explorer");
     await page.click("#run");
@@ -145,9 +142,11 @@ async function check(size) {
     await page.waitForSelector("#modela");
     await page.click('[data-case="1"]');
     await page.waitForSelector("td mark");
+    await waitForSource(page);
     await shot("compare");
     await page.selectOption("#subset","layout");
     await page.waitForSelector("#modelb");
+    await waitForSource(page);
     await shot("layout");
     await page.click('nav a[href="#method"]');
     await page.waitForSelector("article h1");
@@ -171,11 +170,12 @@ async function check(size) {
     await shot("filtered");
     await page.click("[data-xtab=recovery]");
     await page.locator(".ex-action").first().click();
-    await page.waitForSelector("#ex-img img[src]");
+    await waitForSource(page, "#ex-img");
     await page.waitForSelector("#ex-out > *");
     await shot("inspector");
     await page.click("#ex-raw");
     await page.waitForSelector("#ex-out pre");
+    await waitForSource(page, "#ex-img");
     await shot("raw");
   } catch(e) {
     report.errors.push(e.message.slice(0,600));

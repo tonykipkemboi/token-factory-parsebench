@@ -1,11 +1,30 @@
-// Rebuild the UI against the frozen, public score and image files.
+// Rebuild the UI against the frozen, public responses and PDF checksums.
 import {build} from "esbuild";
-import {readFile, writeFile, copyFile} from "node:fs/promises";
+import {readFile, writeFile, copyFile, mkdir, cp, readdir} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {fileURLToPath} from "node:url";
 process.chdir(fileURLToPath(new URL(".",import.meta.url)));
 const output = "../public/";
+const hashes = JSON.parse(await readFile("../benchmark/parsebench/hashes.json","utf8"));
+const catalog = Object.fromEntries(Object.entries(hashes).map(([id,{image_px,pdf}])=>[id,{image_px,pdf}]));
+assert.equal(Object.keys(catalog).length,65);
+const oldImages = (await readdir(output)).filter(f=>/\.pdf$/i.test(f) || Object.hasOwn(catalog,f.replace(/\.(js|png|webp|jpe?g)$/i,"")));
+assert.deepEqual(oldImages,[], "Remove obsolete page-image scripts before deploying.");
+const dist = "node_modules/pdfjs-dist/";
+const version = JSON.parse(await readFile(dist+"package.json","utf8")).version;
+const vendor = "pdfjs/"+version+"/";
+await mkdir(output+vendor, {recursive:true});
+// Keep the renderer on the same origin. The viewer never executes PDF scripts.
+for (const file of ["pdf.min.mjs","pdf.worker.min.mjs","pdf.renderer.min.mjs"]) {
+  await copyFile(dist+"legacy/build/"+file,output+vendor+file);
+}
+for (const d of ["standard_fonts","cmaps","iccs","LICENSE"]) await cp(dist+d, output+vendor+d,{recursive:true});
+await mkdir(output+vendor+"wasm/",{recursive:true});
+for(const f of await readdir(dist+"wasm/")){
+  if(f.startsWith("LICENSE") || f.endsWith("_nowasm_fallback.js")) await copyFile(dist+"wasm/"+f,output+vendor+"wasm/"+f);
+}
 await build({
+  define: {PDF_ASSETS: JSON.stringify(vendor), PDF_HASHES: JSON.stringify(catalog)},
   entryPoints: ["app.js"],
   outfile: output + "app.js",
   bundle: true,

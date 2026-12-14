@@ -10,7 +10,7 @@ Read this file and the relevant runner's README before making changes. Use what 
 
 | Goal | First action | What the developer gets |
 | --- | --- | --- |
-| Understand the published scores | [Check and replay](#4-repeat-the-parsebench-study) one archived page | The same reply graded again, no API key or inference |
+| Understand the published scores | [Check and replay](#4-repeat-the-parsebench-study) one archived page | The recorded score and reply, no API key or inference |
 | Repeat the study with live models | Verify a saved score, then plan one new page per chosen endpoint | A fresh comparison on identical images and prompts |
 | Test their own work | [Run the local demo](#5-benchmark-a-specific-task) and agree on what counts as correct | Per-field errors, whole-case passes, usage and latency on their examples |
 
@@ -76,26 +76,35 @@ Repeat `--model` for additional endpoints. Use the custom runner's actual cap fo
 
 ## 4. Repeat the ParseBench study
 
-Read [the study runner instructions](benchmark/parsebench/README.md). Use Python 3.12. The first check validates the sample and archived outcomes locally. Preparing pages fetches pinned public references from Hugging Face and verifies their hashes. Replay then scores saved output locally.
+Read [the study runner instructions](benchmark/parsebench/README.md). Use Python 3.12. Check the sample and replay archived scores offline. This uses only the Python standard library. It needs no images, downloads or API key.
 
 ```sh
 python benchmark/parsebench/bench.py check
-python -m pip install -r benchmark/parsebench/requirements.txt
-python benchmark/parsebench/bench.py prepare --page forms-05
 python benchmark/parsebench/bench.py replay --name archived-pilot \
   --page forms-05 --model moonshotai/Kimi-K3.1-Pro
 ```
 
 Open `runs/parsebench/archived-pilot/pages.csv`. Expect **73.62** for the saved reply. Show how to compare [the two saved outputs](https://token-factory-parsebench.vercel.app/#explore/forms-05/9/8) against the source. Kimi returned the registration number in the adjacent cell, but the form scorer read a label marker. The score includes other fields too. Keep the standard scoring rule for the baseline.
 
-To reproduce the complete published baseline without inference, prepare all references and replay all 11 historical endpoints.
+To rebuild the complete published baseline offline, replay the recorded scores for all 11 historical endpoints.
 
 ```sh
-python benchmark/parsebench/bench.py prepare
 python benchmark/parsebench/bench.py replay --name archived --all-original
 ```
 
 Check `runs/parsebench/archived/pages.csv` against `public/page-scores.csv` and `summary.csv` against `public/overview.csv` by exact endpoint ID. Expect 65 pages, 13 subsets, 11 endpoints representing 10 models, and 715 planned outcomes. The saved study has 637 completed responses. The other 78 receive zero credit. The published score weights six categories equally with weights inside each category. A one-page pilot has no overall score.
+
+### Independent grading and input preparation
+
+Use this step for independent grading or fresh inference. Explain that `prepare` downloads missing PDFs and reference files from the pinned Hugging Face dataset. It verifies the files, renders the inputs locally and checks the PNG hashes against the original study. Keep these files in the ignored `runs/parsebench/_reference/` directory. No Token Factory key is needed.
+
+```sh
+python -m pip install -r benchmark/parsebench/requirements.txt
+python benchmark/parsebench/bench.py prepare --page forms-05
+python benchmark/parsebench/bench.py score --name archived-pilot
+```
+
+The last command independently grades the saved reply and checks it against the frozen score. To regrade the full replay, run `python benchmark/parsebench/bench.py prepare` followed by `python benchmark/parsebench/bench.py score --name archived`. Stop on any hash or scoring mismatch.
 
 ### Fresh inference on the same pages
 
@@ -106,7 +115,7 @@ python benchmark/parsebench/bench.py run --name pilot \
   --page forms-05 --model moonshotai/Kimi-K3.1-Pro
 ```
 
-Once approved, repeat the run command with `--execute` and run `python benchmark/parsebench/bench.py score --name pilot`. Read the saved output and finish status before expanding. Use a new name for each changed plan. For a larger run, prepare its pages, repeat `--page` for selected pages or omit it for all 65, and repeat `--model` for the approved endpoints. Use `--all-original` for live runs only if all 11 endpoints remain available and the developer requested and authorized that scope.
+Once approved, prepare the selected pages as above, repeat the run command with `--execute` and run `python benchmark/parsebench/bench.py score --name pilot`. Read the saved output and finish status before expanding. Use a new name for each changed plan. For a larger run, prepare its pages, repeat `--page` for selected pages or omit it for all 65, and repeat `--model` for the approved endpoints. Use `--all-original` for live runs only if all 11 endpoints remain available and the developer requested and authorized that scope.
 
 Keep the 300 DPI page images, original Markdown and layout prompts, temperature 0, default reasoning, 12,288 completion tokens and 290-second timeout for a matched run. The runner can retry explicit 429 or 529 responses, up to three attempts per pair in total. Never blindly repeat a timed-out or interrupted call. Live outputs, prices, availability and timing can change. Label fresh runs by date and record differences. This reproduces the 65-page sample, one part of LlamaIndex's larger benchmark.
 

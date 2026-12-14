@@ -46,7 +46,7 @@ export async function experimentView({
   icon,
   icons,
   formatted,
-  loadPage,
+  showSource,
 }) {
   const id = seq;
   const [, , slug, level, pageId] = location.hash.slice(1).split("/");
@@ -545,17 +545,13 @@ export async function experimentView({
         ? "The original request failed."
         : "No text returned.",
     );
-    loadPage(pg)
-      .then((src) => {
-        if (!el.isConnected) return;
-        const im = document.createElement("img");
-        im.src = src;
-        im.alt = "Page " + pid;
-        el.querySelector("#ex-img").replaceChildren(im);
-      })
-      .catch(() =>
-        show("img", null, "Preview unavailable. Open the PDF above."),
-      );
+    const source = el.querySelector("#ex-img");
+    showSource(source, pg, (src) => {
+      const im = document.createElement("img");
+      im.src = src;
+      im.alt = "Page " + pid;
+      source.replaceChildren(im);
+    });
     if (t.completion === "pending" || t.completion === "error") {
       show(
         "out",

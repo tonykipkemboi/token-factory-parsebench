@@ -14,7 +14,7 @@ Help me benchmark models on Nebius Token Factory. Check my setup, ask what count
 
 | To get started | First local check |
 | --- | --- |
-| [Repeat the published study](benchmark/parsebench/README.md) | `python3.12 benchmark/parsebench/bench.py check` verifies the 65 page images and archived outcomes. |
+| [Repeat the published study](benchmark/parsebench/README.md) | `python3.12 benchmark/parsebench/bench.py check` checks the 65 page records and all 715 archived outcomes offline. |
 | [Try a task with known answers](benchmark/custom/README.md) | `python3 benchmark/custom/run.py --demo` scores three synthetic invoices offline. |
 | [Find vision models and current rates](benchmark/models.py) | `python3 benchmark/models.py --vision` reads the public catalog. |
 
@@ -24,15 +24,21 @@ You can replay all 715 archived outcomes without an API key. For fresh inference
 
 - `public/index.html` opens the default explorer. `public/nebius.html` uses the same views and data with Nebius colors.
 - `#method/formatting` shows a separate comparison of strict and flexible coordinate parsing. The leaderboard retains the original scores.
-- `public/` contains the complete offline site, including the scores, output previews, charts, CSVs, attribution and licenses. No credentials are required to browse the snapshot.
+- `public/` contains the scores, saved model responses, charts, CSVs, attribution and licenses. Source PDFs and rendered input pages are excluded. No credentials are required to browse the snapshot.
 - `web/` contains the editable frontend, reproducible dependency lock and browser checks. The public study stays fixed when you run new experiments.
 - `benchmark/` contains the two local runners, model lookup, optional PDF renderer and tests.
 
-The optional **Run page** action sends a single request from the browser directly to the Token Factory API using the visitor’s key. Normal inference fees may apply. The site has no server-side key. Live results are temporary and do not affect the study.
+## Where the pages come from
+
+The leaderboard and saved outputs load independently. Opening an original page fetches its PDF directly from [LlamaIndex’s ParseBench 2 dataset](https://huggingface.co/datasets/llamaindex/ParseBench-2/tree/66b3830444683607d68ac247b4b0295e101dcc4c). The browser checks the PDF against the recorded SHA-256 digest before rendering it. A local browser cache holds verified PDFs for this dataset revision when storage is available. Only the eight most recent previews stay in memory. Clearing site data removes the local PDF cache.
+
+The browser uses PDF.js at the original study dimensions. Fonts, form widgets and antialiasing can differ from the PyMuPDF images used to measure the published scores. For exact inputs, follow the [local renderer instructions](benchmark/parsebench/README.md). The sample and scores are independent of LlamaIndex’s full leaderboard. See [dataset terms](https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement) and the [bundled license](public/parsebench-LICENSE).
+
+The optional **Run page** action sends the browser-rendered PNG directly to the Token Factory API using the visitor’s key. The key is never sent to Hugging Face or the site server. Normal inference fees may apply. The site has no server-side key. Live results are temporary and do not affect the study.
 
 ## Edit and test
 
-Open either entry point directly from disk, or serve the directory locally. To change the UI, edit files in `web/`, then run these commands using Node.js, npm and Python 3.
+Serve the directory on localhost or HTTPS to preview PDFs and run live requests. Opening the HTML file directly still shows saved outputs. To change the UI, edit files in `web/`, then run these commands using Node.js 22.13 or newer, npm and Python 3.
 
 ```sh
 cd web
@@ -41,9 +47,9 @@ npm run build
 npm run preview
 ```
 
-Open [the local explorer](http://127.0.0.1:8731/). Run `npm test` from a second terminal in `web/` with Chrome installed. The browser tests use recorded results and mock live requests.
+Open [the local explorer](http://127.0.0.1:8731/). Run `npm test` from a second terminal in `web/` with Chrome installed. The browser tests use recorded results and mock inference. They use verified PDFs under `runs/parsebench/_reference/` or fetch missing fixtures directly from Hugging Face.
 
-The build updates both entry points, the JS and CSS bundles, the logo and the fonts for chart downloads. It preserves the published dataset. Commit the updated frontend and generated public files together.
+The build updates both entry points, the JS and CSS bundles, the logo, PDF.js viewer files and the fonts for chart downloads. It preserves the published dataset. Commit the updated frontend and generated public files together.
 
 ## Deploy
 

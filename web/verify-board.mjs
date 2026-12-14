@@ -1,3 +1,4 @@
+import { routeSources, waitForSource } from "./test-sources.mjs";
 import { chromium } from 'playwright-core';
 import { readFileSync,mkdirSync } from 'node:fs';
 import {resolve} from 'node:path';
@@ -12,7 +13,7 @@ try{
     const p=await browser.newPage({viewport:{width,height:width>980?920:865}});
     p.setDefaultTimeout(4000);
     const base=width===390||width===1280?pathToFileURL(resolve('../public/index.html')).href:(process.env.EXPERIMENT_URL || "http://127.0.0.1:8731/");
-    await p.route('https://**',r=>{issues.push([width,r.request().url().slice(0,140)]);return r.abort()});
+    const sources = await routeSources(p, base, issues);
     p.on('pageerror',e=>{issues.push([width,e.message])});
     p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes("ABORTED"))issues.push([width,r.url()])});
     const snap=async name=>{
@@ -95,8 +96,10 @@ try{
     await p.waitForSelector("#modela");
     assert.equal(await p.inputValue('#modela'),'3');
     assert.equal(await p.inputValue('#modelb'),'9');
+    assert.deepEqual(sources, [], "The leaderboard and model comparison should not request source PDFs");
     await p.click("#switch");
-    await p.waitForSelector(".sheet img");
+    await waitForSource(p);
+    assert.deepEqual(sources, base.startsWith("file:") ? [] : ["financial-tables-01"]);
     await p.click("#switch");
     await p.waitForSelector("#modela");
     assert.equal(await p.inputValue("#modela"),"3");

@@ -1,5 +1,6 @@
 // Compare the two static entry points, offline and on the loopback preview.
-// No inference, credentials, external assets or network requests beyond loopback.
+// Public source PDFs use the verified local cache when available. No inference.
+import { routeSources, waitForSource } from "./test-sources.mjs";
 import { chromium } from "playwright-core";
 import { mkdir, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -90,12 +91,7 @@ async function pair(base, width) {
   const mode = base === http ? "http" : "file";
   const viewport = {width, height:width < 700 ? 844 : 900};
   const ctx=await browser.newContext({viewport, serviceWorkers:"block", reducedMotion:"reduce"});
-  await ctx.route("**/*",r=>{
-    const req=r.request(),url=req.url();
-    if(req.method()==="GET" && (url.startsWith(base) || /^(data|blob):/.test(url)))return r.continue();
-    errors.push([mode,width,"blocked",url.split("?")[0].slice(0,96)]);
-    return r.abort();
-  });
+  await routeSources(ctx, base, errors);
   const tabs = await Promise.all(Object.keys(themes).map(async key=>{
     const p=await ctx.newPage();
     p.setDefaultTimeout(7000);
@@ -109,7 +105,7 @@ async function pair(base, width) {
       const [a,b]=await Promise.all(tabs.map(async ({p,key})=>{
         await p.goto(base + themes[key] + "#" + view);
         await p.waitForSelector(selector,{state:"attached"});
-        if (view==="explore") await p.waitForSelector(".sheet img[src]");
+        if (view==="explore") await waitForSource(p);
         const data=await p.evaluate(inspect);
         if (data.issues.length) flags.push(key+": "+data.issues.slice(0,4).join(", "));
         if (mode==="http" && previewWidths.includes(width) && view==="leaderboard")

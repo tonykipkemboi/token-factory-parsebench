@@ -1,3 +1,4 @@
+import {loadPage, showSource, canRender, warmRenderer} from "./source.js";
 import "./style.css";
 import { strokeBar } from "./sketch";
 import { leaderboard, shortlist } from "./leaderboard";
@@ -98,26 +99,6 @@ const { pages, models, prompts } = window.study,
   by = (s) => pages.filter((p) => p.subset === s),
   find = (id) => pages.find((p) => p.id === id),
   qwen = models.findIndex((m) => m.includes("Qwen"));
-window.pngs = Object.create(null);
-let pendingImages = {};
-function loadPage(page) {
-  const id = page.id;
-  if (!pendingImages[id])
-    pendingImages[id] = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = id + ".js";
-      s.onload = () => {
-        resolve(window.pngs[id]);
-        s.remove();
-      };
-      s.onerror = () => {
-        delete pendingImages[id];
-        reject(Error());
-      };
-      document.head.append(s);
-    });
-  return pendingImages[id];
-}
 let p = find("charts-02"),
   m = qwen,
   left = -1,
@@ -221,6 +202,7 @@ function render() {
   if (dialog.open) dialog.close();
   if (!["method", "results", "explore","leaderboard"].includes(tab)) tab = "leaderboard";
   $("#run").hidden=tab!=="explore";
+  $("#run").disabled=!canRender;
   const audit = tab === "method" && id === "formatting";
   const subview = trials ? "settings" : audit ? "formatting" : "default";
   if(main.dataset.tab!==tab || main.dataset.subview!==subview) window.scrollTo(0,0);
@@ -236,7 +218,7 @@ function render() {
   if(tab==="leaderboard"){
     leaderboard({main,models,esc,icon,icons,name});
   } else if (trials) {
-    experimentView({main, models, pages, esc, name, icon, icons, formatted, loadPage});
+    experimentView({main, models, pages, esc, name, icon, icons, formatted, showSource});
   } else if (tab === "results") {
     sub = sets.includes(id) ? id : p.subset;
     if (p.subset !== sub) p = by(sub)[0];
@@ -368,21 +350,21 @@ function panel(key, j) {
     icons();
   });
   if (source) {
+    const page = p;
     const paint = () => {
-      view.innerHTML = `<div style="width:${zoom * 100}%" class="sheet"><img  alt="${esc(p.source_id)}">${
-        layout && regions
-          ? boxes(live || p.runs[m])
-              .map(
-                ([x, y, w, h]) =>
-                  `<div style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%"></div>`,
-              )
-              .join("")
-          : ""
-      }</div>`;
-      const img = view.querySelector("img");
-      loadPage(p)
-        .then((url) => (img.src = url))
-        .catch(() => (img.alt = "Unable to load page. Refresh to retry."));
+      showSource(view, page, (url) => {
+        view.innerHTML = `<div style="width:${zoom * 100}%" class="sheet"><img alt="${esc(page.source_id)}">${
+          layout && regions
+            ? boxes(live || page.runs[m])
+                .map(
+                  ([x, y, w, h]) =>
+                    `<div style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%"></div>`,
+                )
+                .join("")
+            : ""
+        }</div>`;
+        view.querySelector("img").src = url;
+      });
       get("[data-tool=fit]").textContent = Math.round(zoom * 100) + "%";
     };
     paint();
@@ -719,8 +701,8 @@ function method() {
       <p>We chose the examples after scoring. The Figure 7 download covers completed responses only. Its 60-cell check is separate from the chart score.</p>
     </details>
     <details><summary>Dataset and credit</summary>
-      <p>LlamaIndex created ParseBench. Our 65-page sample uses its data and scoring code (parse-bench 2.2.4). The <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">official leaderboard</a> reports full benchmark results. We saved sample outputs separately and used the published scoring weights.</p>
-      <p><a href="${upstream}/LICENSE">Source license</a> · <a href="${upstream}/README.md">ParseBench repository</a></p>
+      <p>LlamaIndex created ParseBench. Our 65-page sample uses its data and scoring code (parse-bench 2.2.4). The <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">official leaderboard</a> reports full benchmark results. We saved sample outputs separately and used the published scoring weights.</p><p>Previews load the original PDF from Hugging Face on demand. Your browser verifies and caches it locally. Live requests use the PDF.js preview at the study dimensions. For exact PyMuPDF rendering, follow the <a href="https://github.com/tonykipkemboi/token-factory-parsebench/tree/main/benchmark/parsebench">local replay instructions</a>.</p>
+      <p><a href="https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement">Dataset terms</a> · <a href="parsebench-LICENSE">Apache 2.0 license</a> · <a href="${upstream}/README.md">ParseBench repository</a></p>
     </details>
     ${prompts.map((v, i) => `<details><summary>${i ? "Layout prompt" : "Markdown prompt"}</summary><pre>${esc(v.SYSTEM_PROMPT + "\n\n" + v.USER_PROMPT)}</pre></details>`).join("")}
     <div class="method-links"><a class="btn" download href="page-scores.csv">${icon("download")} Pages</a><a class="btn" download href="subset-scores.csv">${icon("download")} Subsets</a><a class="btn" download href="charts-02-table-check.csv">${icon("download")} Figure 7</a></div>
@@ -738,7 +720,7 @@ $("#run").onclick = () => {
     0,
     opts(ids, m, (j) => name(j)),
     "Endpoint",
-  )}<label for="key">Nebius API key</label><input id="key" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste your key"><p>One billable request, up to 12,288 completion tokens. Your browser sends the page and key directly to api.tokenfactory.nebius.com, then clears the key. Previews are temporary and unscored.</p><div role="alert"></div><button class="black" id="submit">${icon("play")} Run once</button></form>`;
+  )}<label for="key">Nebius API key</label><input id="key" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste your key"><p>One billable request, up to 12,288 completion tokens. Your browser sends the preview and key directly to api.tokenfactory.nebius.com. Browser rendering may differ slightly from the benchmark. Previews are temporary and unscored.</p><div role="alert"></div><button class="black" id="submit">${icon("play")} Run once</button></form>`;
   icons();
   dialog.showModal();
   $("#close").onclick = () => dialog.close();
@@ -754,9 +736,10 @@ $("#run").onclick = () => {
     $("#endpoint").disabled = true;
     const ctrl = (aborter = new AbortController()),
       timeout = setTimeout(() => ctrl.abort(), 300000);
-    let err = "Connection failed. Check your network and endpoint access.";
+    let err = "Couldn’t load the PDF. No inference request was sent. Retry the preview first.";
     try {
       const url = await loadPage(page);
+      if (!dialog.open || ctrl.signal.aborted || ctrl !== aborter) return;
       const prompt = prompts[+(page.subset === "layout")];
       err = "Request failed. Check your connection.";
       const response = await fetch(
@@ -838,6 +821,11 @@ $("#run").onclick = () => {
     }
   };
 };
+for (const event of ["pointerover", "focusin"]) {
+  document.addEventListener(event, e => {
+    if (e.target.closest?.('a[href^="#explore"]')) warmRenderer();
+  }, {passive: true});
+}
 window.onhashchange = render;
 window.onkeydown = (e) => {
   if (e.key === "Escape") $(".full [data-tool=expand]")?.click();

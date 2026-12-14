@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.tokenfactory.nebius.com; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; connect-src 'self' https://api.tokenfactory.nebius.com https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co; base-uri 'none'; form-action 'none'"
     />
     <link rel="icon" href="data:," />
     <title>Document parsing · ParseBench 2 study</title>
@@ -47,6 +47,11 @@
       </div>
     </header>
     <main class="wrap"></main>
+    <div class="wrap dataset-credit" role="contentinfo">
+      <span>ParseBench 2 by <a href="https://www.parsebench.ai/" target="_blank" rel="noopener noreferrer">LlamaIndex</a></span>
+      <span aria-hidden="true">·</span>
+      <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2/tree/66b3830444683607d68ac247b4b0295e101dcc4c" target="_blank" rel="noopener noreferrer">Dataset on Hugging Face</a>
+    </div>
     <dialog></dialog>
     <div id="toast" role="status"></div>
     <script src="snapshot.js"></script>

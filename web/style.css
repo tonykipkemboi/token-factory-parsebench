@@ -707,3 +707,42 @@ input {
   main:has(#overview) #sub { width: 100%; }
   main:has(#overview) .grow { display: none; }
 }
+
+/* Source loading stays inside the existing split pane. */
+.pdf-pending, .pdf-unavailable {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+  margin:0 auto;
+  padding:20px 12px;
+  min-height:min(100%, 310px);
+  color:var(--gray);
+  font-size:13px;
+  line-height:1.5;
+  text-align:center;
+}
+.pdf-pending { animation:show-pdf-status .2s step-end; }
+@keyframes show-pdf-status { from {opacity:0} to {opacity:1} }
+.pdf-unavailable a { color:var(--blue); text-decoration:underline; text-underline-offset:3px; }
+.wrap.dataset-credit {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:4px 7px;
+  color:var(--gray);
+  border-top:1px solid var(--edge);
+  padding:17px 0 26px;
+  margin-top:18px;
+  font-size:12px;
+  line-height:1.55;
+  text-align:center;
+}
+.dataset-credit a { text-underline-offset:3px; text-decoration:underline; text-decoration-color:var(--edge); }
+.dataset-credit a:hover { color:var(--blue); text-decoration-color:currentColor; }
+@media(max-width:470px) {
+  .wrap.dataset-credit { flex-direction:column; }
+  .dataset-credit [aria-hidden] { display:none; }
+}
