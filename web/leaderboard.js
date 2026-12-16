@@ -30,7 +30,7 @@ export function leaderboard({main,models,esc,icon,icons,name}){
  let search=new URLSearchParams(params).get("q")||"",metric=hash.split("/").find(s=>metrics.includes(s))||"overall";
  let order="score", reverse=false;
  main.innerHTML=`<div id="leader">
-   <div class="intro"><h1>PDF parsing on Token Factory</h1><button id="lb-download" aria-label="Download scores CSV">${icon("download")}<span>Scores CSV</span></button></div>
+   <div class="intro"><h1>PDF parsing on Token Factory</h1><div class="own-actions"><a href="#upload" class="btn black">${icon("file-text")} Try your PDF</a><button id="lb-download" aria-label="Download scores CSV">${icon("download")}<span>Scores CSV</span></button></div></div>
    <p class="lb-intro">10 open-weight models · 11 endpoints · 65 pages from <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">LlamaIndex’s ParseBench 2 ${icon("external-link")}</a></p>
    ${workflow()}
    <div class="lb-tools">

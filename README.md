@@ -2,6 +2,14 @@
 
 The explorer compares 11 endpoints serving 10 open-weight models on 65 pages sampled from [LlamaIndex ParseBench 2](https://github.com/run-llama/ParseBench). Each of the 13 subsets contributes five pages. The results apply to this sample and the settings shown in Method. See [LlamaIndex’s leaderboard](https://www.parsebench.ai/) for the full benchmark.
 
+## Try your own PDF
+
+Choose **Try your PDF** on the leaderboard or in Explorer. Selecting models on the leaderboard prefills up to two model selectors. Use a public or synthetic PDF up to 20 MB without password protection. Avoid sensitive or personal data. Preview and zoom locally without a key, then pick a page and edit the shared prompt.
+
+After you confirm and press Run, the browser sends a PNG of that page (2,200 px on the long edge), the prompt and your key directly to Token Factory. Each selected endpoint gets one billable request, temperature 0, with a 4,096-token completion cap and no automatic retries. The endpoint list comes from the study and availability may change. Stopping a request does not undo charges.
+
+The local PDF bypasses the study cache. The site does not persist your document, key or replies. Copy any output you need before switching pages, editing the prompt or leaving the view. These live comparisons are unscored and never change the published study.
+
 ## Run a benchmark with your coding agent
 
 Open [Benchmark vision models on PDFs](https://github.com/nebius/token-factory-cookbook/tree/main/evaluations/benchmark-vision-models) in the Nebius Token Factory cookbook. To work with a coding agent, [copy a prompt from the Method page](https://token-factory-parsebench.vercel.app/#method) or paste this into an agent with terminal access.

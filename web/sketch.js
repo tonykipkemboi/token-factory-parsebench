@@ -35,7 +35,7 @@ export function strokeBar(value,lead=false,seed=1){
   return result;
 }
 export const crown=`<svg class="sketch-crown" aria-hidden="true" viewBox="0 0 36 30" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-10 18 15)"><path fill="${branded?"#E0FF4F":"#ffe471"}" d="M7 21 3 6l10 7L17 3l6 10L33 6l-4 15Q16 20 7 21Z"/><path d="M8 26q10-2 19-.5"/></g></svg>`;
-function picture(i){
+export function picture(i){
   const [svg,r]=canvas(112,88);
   svg.setAttribute("class","guide-pic");
   let id=200+(i*100);
@@ -80,5 +80,5 @@ export function workflow(){
     ["Shortlist models","Compare scores for your task."],
     ["Test your PDFs","Check key fields against known answers."],
     ["Rank by accuracy","Deploy the best fit or fine-tune on your data."]
-  ].map(([heading,copy],i)=>`<li>${picture(i)}<div><b>${heading}</b><span>${copy}</span></div></li>`).join("")}</ol>${arrow}${arrow}</div>`;
+  ].map(([heading,copy],i)=>`<li>${picture(i)}<div><b>${i === 1 ? `<a href="#upload">${heading} ↗</a>` : heading}</b><span>${copy}</span></div></li>`).join("")}</ol>${arrow}${arrow}</div>`;
 }

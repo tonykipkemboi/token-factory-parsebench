@@ -1,3 +1,5 @@
+import { uploadView } from "./upload";
+import { infer } from "./inference";
 import {loadPage, showSource, canRender, warmRenderer} from "./source.js";
 import "./style.css";
 import { strokeBar } from "./sketch";
@@ -195,12 +197,15 @@ function draw(el, k) {
     for (let i = 0; i < 3; i++) line(25, 28 + 7 * i, 46, 28 + 7 * i, blue);
   }
 }
+let disposeUpload;
 function render() {
+  disposeUpload?.();
+  disposeUpload = null;
   let [tab, id, j, l] = location.hash.slice(1).split("/");
   leaveExperiments();
   const trials = tab === "results" && id === "settings";
   if (dialog.open) dialog.close();
-  if (!["method", "results", "explore","leaderboard"].includes(tab)) tab = "leaderboard";
+  if (!["method", "results", "explore","leaderboard","upload"].includes(tab)) tab = "leaderboard";
   $("#run").hidden=tab!=="explore";
   $("#run").disabled=!canRender;
   const audit = tab === "method" && id === "formatting";
@@ -215,7 +220,9 @@ function render() {
       a.classList.toggle("on",current);
       if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
-  if(tab==="leaderboard"){
+  if (tab === "upload") {
+    disposeUpload = uploadView({main, models, name, icon, icons, esc, formatted, picks: shortlist(models)});
+  } else if(tab==="leaderboard"){
     leaderboard({main,models,esc,icon,icons,name});
   } else if (trials) {
     experimentView({main, models, pages, esc, name, icon, icons, formatted, showSource});
@@ -241,7 +248,7 @@ function explore() {
   const group = by(p.subset),
     idx = group.indexOf(p),
     story = stories.find((x) => x[0] === p.id);
-  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><span>65 pages <b>·</b> 13 subsets</span></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div>${icon("arrow-up-right")}</button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
+  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><a class="btn" href="#upload">${icon("file-text")} Try your PDF</a></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div>${icon("arrow-up-right")}</button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
     "page",
     0,
     opts(
@@ -741,58 +748,11 @@ $("#run").onclick = () => {
       const url = await loadPage(page);
       if (!dialog.open || ctrl.signal.aborted || ctrl !== aborter) return;
       const prompt = prompts[+(page.subset === "layout")];
-      err = "Request failed. Check your connection.";
-      const response = await fetch(
-        "https://api.tokenfactory.nebius.com/v1/chat/completions",
-        {
-          method: "POST",
-          redirect: "error",
-          credentials: "omit",
-          cache: "no-store",
-          signal: ctrl.signal,
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + key,
-          },
-          body: JSON.stringify({
-            model: models[id],
-            temperature: 0,
-            max_tokens: 12288,
-            messages: [
-              { role: "system", content: prompt.SYSTEM_PROMPT },
-              {
-                role: "user",
-                content: [
-                  { type: "image_url", image_url: { url } },
-                  { type: "text", text: prompt.USER_PROMPT },
-                ],
-              },
-            ],
-          }),
-        },
-      );
-      if (!response.ok) {
-        err =
-          {
-            401: "Key rejected. Check your Nebius API key.",
-            403: "This key cannot access that endpoint.",
-            429: "Rate limit reached. Try again later.",
-          }[response.status] || "Endpoint returned HTTP " + response.status;
-        throw Error();
-      }
-      const choice = (await response.json()).choices?.[0];
-      if (
-        !choice?.message?.content ||
-        typeof choice.message.content !== "string"
-      ) {
-        err = "No text returned. Check the model’s output budget.";
-        throw Error();
-      }
-      if (!dialog.open || ctrl.signal.aborted) return;
-      const result = {
-        text: choice.message.content,
-        finish: choice.finish_reason,
-      };
+      const result = await infer({
+        model: models[id], key, url, system: prompt.SYSTEM_PROMPT, prompt: prompt.USER_PROMPT,
+        limit: 12288, signal: ctrl.signal,
+      }).catch(error => { err = error.message; throw error; });
+      if (!dialog.open || ctrl.signal.aborted || ctrl !== aborter) return;
       dialog.close();
       history.replaceState(null, "", `#explore/${page.id}/${id+2}/-1`);
       p = page;
