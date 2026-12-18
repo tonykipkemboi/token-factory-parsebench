@@ -15,6 +15,7 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
     "dompurify": "^3.5.1",
     "esbuild": "^0.28.2",
     "katex": "^0.19.1",
