@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; connect-src 'self' https://api.tokenfactory.nebius.com https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline' file: https://cdn.vercel-insights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self'; connect-src 'self' https://api.tokenfactory.nebius.com https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co https://vitals.vercel-insights.com; base-uri 'none'; form-action 'none'"
     />
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
@@ -60,5 +60,6 @@
     <script src="local-scores.js"></script>
     <script src="formatting-data.js"></script>
     <script src="app.js"></script>
+    <script type="module" src="analytics.js"></script>
   </body>
 </html>
