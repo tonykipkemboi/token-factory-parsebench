@@ -233,7 +233,7 @@ export function showSource(view, page, paint) {
     link.href = page.source_url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Open PDF on Hugging Face ↗";
+    link.textContent = "Open PDF on Hugging Face";
     current.textContent = canRender ? "Couldn’t load the PDF." : "Open the hosted site to preview this PDF.";
     if (canRender) {
       const retry = document.createElement("button");

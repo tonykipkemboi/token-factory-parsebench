@@ -10,9 +10,8 @@ header #run{margin-left:10px;justify-content:center}
 header .brand{white-space:nowrap;font-size:18px}
 header .dataset{white-space:nowrap;font-weight:450;color:#5c5c5c}
 main[data-tab=explore] .intro span{font-variant-numeric:tabular-nums}
-.stories>button{padding-right:28px;min-height:78px;box-shadow:none}
+.stories>button{min-height:78px;box-shadow:none}
 .stories button>div{min-width:0}
-.stories .lucide{right:10px;top:12px}
 .stories svg:first-child{width:42px}
 .stories small{letter-spacing:0;line-height:1.3}
 main .bar{gap:6px}
@@ -73,7 +72,6 @@ dialog select{padding-right:30px}
  .toolbar>.sel>select{width:100%}
  .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
  .stories>button{min-height:65px;min-width:0;padding:10px;gap:10px}
- .stories .lucide{display:none}
  .stories small{margin-bottom:3px}
  .stories svg:first-child{width:33px}
  .bar select{font-size:14px}

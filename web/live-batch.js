@@ -79,7 +79,7 @@ export function setupLiveBatch({root, esc, formatted, icon, icons}) {
       </div>
       <div class="live-auth">
         <div class="live-line"><label for="live-key">Nebius API key</label>
-          <a href="https://tokenfactory.nebius.com/project/api-keys" target="_blank" rel="noopener noreferrer">Get a key ↗</a></div>
+          <a href="https://tokenfactory.nebius.com/project/api-keys" target="_blank" rel="noopener noreferrer">Get a key</a></div>
         <input id="live-key" type="password" placeholder="Paste your project key" spellcheck="false" autocomplete="off">
         <p>Each page image, prompt and key go directly to Token Factory. The PDF stays in this tab. This site doesn’t save your key.</p>
         <label class="live-agree"><input id="live-consent" type="checkbox" autocomplete="off">I can share these pages and prompts. They contain no sensitive or personal data.</label>

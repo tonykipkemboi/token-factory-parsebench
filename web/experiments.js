@@ -77,7 +77,7 @@ export async function experimentView({
   const cell = (label, content, cls = "") =>
     `<td class="ex-number ${cls}" data-label="${label}">${content}</td>`;
   const action = (m, a) =>
-    `<button class="ex-action" data-m="${esc(m)}" data-a="${esc(a)}" aria-label="Inspect ${title(m)} ${esc(a)}">Inspect ${icon("arrow-up-right")}</button>`;
+    `<button class="ex-action" data-m="${esc(m)}" data-a="${esc(a)}" aria-label="Inspect ${title(m)} ${esc(a)}">Inspect</button>`;
   const titleArm = (a) =>
     a === "recovery" ? "Retry" : a === "default" ? "Default" : esc(a);
   const pretty = (x) =>
@@ -292,7 +292,7 @@ export async function experimentView({
                 const orig = r.plan === "baseline";
                 const value = dimension(r),
                   diff = orig || r.pending ? null : value - dimension(b);
-                const original = `<a class="ex-action" href="#explore/${pages.find((p) => p.subset === subset)?.id || "charts-01"}/${models.indexOf(r.model)+2}/-1">Original ${icon("arrow-up-right")}</a>`;
+                const original = `<a class="ex-action" href="#explore/${pages.find((p) => p.subset === subset)?.id || "charts-01"}/${models.indexOf(r.model)+2}/-1">Original</a>`;
                 const reason = `<span title="${r.reasoning_reported} reports">${thousands(r.median_reasoning_tokens)}${r.reasoning_above_completion ? " *" : ""}</span>`;
                 const count = `${r.pages - r.pending}/${r.pages}`;
                 return `<tr class="${orig ? "ex-default" : ""}">
@@ -351,7 +351,7 @@ export async function experimentView({
           ),
         )}
         <div class="ex-tools"><button id="ex-raw" aria-pressed="${state.raw}">${state.raw ? "Show rendered" : "Show raw"}</button>
-        <a class="btn" href="${esc(chosen.source_url)}" target="_blank" rel="noopener">PDF ${icon("external-link")}</a></div></div>
+        <a class="btn" href="${esc(chosen.source_url)}" target="_blank" rel="noopener">PDF</a></div></div>
         <div id="ex-compare"></div>
         <p class="ex-foot">${a === "recovery" ? "Retry" : `Requested <code>${esc(config.options)}</code>`} · ${thousands(config.max_tokens)} tokens · ${config.timeout}s read timeout. Costs are per response.</p>`;
     }

@@ -36,6 +36,11 @@ async function inspect() {
   const children = Array.from(document.body.querySelectorAll("*")).filter(e => e instanceof HTMLElement && visible(e));
   const dimensions = [];
   const colors = new Set(), issues = [];
+  for (const link of document.querySelectorAll("a, button")) {
+    if (link.closest(".markdown") || !visible(link)) continue;
+    if (link.textContent.includes("\u2197") || link.querySelector(".lucide-arrow-up-right, .lucide-external-link"))
+      issues.push("Diagonal link arrow on " + link.textContent.trim().slice(0, 50));
+  }
   if (document.documentElement.scrollWidth > innerWidth + 1) issues.push("page wider than viewport");
   for (const e of children) {
     const css = getComputedStyle(e);

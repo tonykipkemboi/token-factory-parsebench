@@ -24,7 +24,7 @@ export function agentBox(icon) {
       <div id="agent-text" aria-live="polite" tabindex="0"></div>
     </div>
     <div class="agent-note"><span>Keep your API key in your local environment.</span>
-      <a href="https://github.com/${repo}/blob/main/${folder}/AGENTS.md" target="_blank" rel="noopener noreferrer">View AGENTS.md on GitHub ${icon("arrow-up-right")}</a>
+      <a href="https://github.com/${repo}/blob/main/${folder}/AGENTS.md" target="_blank" rel="noopener noreferrer">View AGENTS.md on GitHub</a>
     </div>
   </div>`;
 }

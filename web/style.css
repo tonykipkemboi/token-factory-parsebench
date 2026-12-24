@@ -180,20 +180,12 @@ footer,
   width: 47px;
   flex-shrink: 0;
 }
-.stories .lucide {
-  color: #777;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 14px;
-}
 .stories .focus {
   border-color: #729dff;
   background: #f6f9ff;
   box-shadow: 0 0 0 1px #dce9ff;
 }
-.focus small,
-.focus .lucide {
+.focus small {
   color: var(--blue);
 }
 .toolbar {
@@ -552,9 +544,6 @@ input {
   }
   .wrap {
     width: 95%;
-  }
-  .stories .lucide {
-    display: none;
   }
   .bar {
     padding: 8px;

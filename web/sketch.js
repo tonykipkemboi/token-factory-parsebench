@@ -80,5 +80,5 @@ export function workflow(){
     ["Shortlist models","Compare scores for your task."],
     ["Test your PDFs","Check key fields against known answers."],
     ["Rank by accuracy","Deploy the best fit or fine-tune on your data."]
-  ].map(([heading,copy],i)=>`<li>${picture(i)}<div><b>${i === 1 ? `<a href="#benchmark">${heading} ↗</a>` : heading}</b><span>${copy}</span></div></li>`).join("")}</ol>${arrow}${arrow}</div>`;
+  ].map(([heading,copy],i)=>`<li>${picture(i)}<div><b>${i === 1 ? `<a href="#benchmark">${heading}</a>` : heading}</b><span>${copy}</span></div></li>`).join("")}</ol>${arrow}${arrow}</div>`;
 }

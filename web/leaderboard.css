@@ -4,8 +4,8 @@
 #leader #lb-download span{color:inherit}
 .lb-intro,.lb-caption,.lb-extra p{color:var(--muted);margin:0;line-height:1.55}
 .lb-intro a,.lb-caption a,.lb-links a,.lb-foot a{display:inline-flex;align-items:center;gap:4px}
-.lb-intro a:hover,.lb-caption a:hover,.lb-links a:hover,.lb-foot a:hover{text-decoration:underline;text-underline-offset:3px}
-.lb-intro a .lucide,.lb-caption .lucide,.lb-links .lucide,.lb-foot .lucide{width:14px;height:14px}
+.lb-intro a,.lb-caption a:hover,.lb-links a:hover,.lb-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.lb-caption .lucide,.lb-links .lucide,.lb-foot .lucide{width:14px;height:14px}
 .field-guide{position:relative;display:grid;grid-template-columns:1fr 1fr 1.04fr;align-items:center;list-style:none;margin:24px 0;padding:19px 22px;border:1px solid var(--rule);border-radius:14px;background:radial-gradient(#e8edf3 .72px,transparent .85px) 0 0/13px 13px,#fcfdff}
 .field-guide li{display:flex;align-items:center;gap:12px;position:relative;min-width:0}
 .field-guide li:not(:last-child){padding-right:21%}

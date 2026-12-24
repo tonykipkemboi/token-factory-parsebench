@@ -36,7 +36,7 @@ export function leaderboard({main,models,esc,icon,icons,name}){
  let order="score", reverse=false;
  main.innerHTML=`<div id="leader">
    <div class="lb-heading"><div class="intro"><h1>PDF parsing on Token Factory</h1><div class="own-actions"><a href="#benchmark" class="btn black">${icon("play")} Run benchmark</a><button id="lb-download" aria-label="Download scores CSV">${icon("download")}<span>Scores CSV</span></button></div></div>
-   <p class="lb-intro"><span id="lb-count"></span> · 65 pages from <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">LlamaIndex’s ParseBench 2 ${icon("external-link")}</a></p></div>
+   <p class="lb-intro"><span id="lb-count"></span> · 65 pages from <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">LlamaIndex’s ParseBench 2</a></p></div>
    ${workflow()}
    <div class="lb-scopes">
     <div class="lb-scope" role="group" aria-label="Leaderboard scope">
@@ -63,7 +63,7 @@ export function leaderboard({main,models,esc,icon,icons,name}){
    <div class="lb-foot">
     <a href="#results">View poster ${icon("arrow-right")}</a>
     <a href="#results/settings">Retries &amp; reasoning ${icon("arrow-right")}</a>
-    <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">Full LlamaIndex leaderboard ${icon("external-link")}</a>
+    <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">Full LlamaIndex leaderboard</a>
    </div>
    <div id="pick-tray" hidden></div>
  </div>`;
@@ -71,7 +71,7 @@ export function leaderboard({main,models,esc,icon,icons,name}){
  const inspect=(r,other)=>`#explore/${firstPage[metric]}/${r.index+2}/${other?other.index+2:-1}`;
  function details(r){
   return `<div class="lb-extra"><div class="lb-metrics">${metrics.slice(1).map(k=>`<div><span>${tasks[k]}</span><b>${r[k].toFixed(2)}</b></div>`).join("")}</div>
-   ${r.link?provenance(r,esc,icon):`
+   ${r.link?provenance(r,esc):`
    <p>${r.scored} of 65 pages scored · $${r.usd.toFixed(4)} estimated for 65 inputs · ${money(r.cents)} per page.${r.unpriced?' Excludes '+r.unpriced+' attempt'+(r.unpriced>1?'s':'')+' with missing usage.':''}
    ${r.retirement?'Serverless retirement scheduled for Dec 21, 2026.':''}</p>
    <div class="lb-links"><a href="${inspect(r)}">Inspect output ${icon('arrow-right')}</a><a href="#results/settings">Retries &amp; reasoning ${icon('arrow-right')}</a></div>`}

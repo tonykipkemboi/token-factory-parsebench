@@ -15,7 +15,6 @@ import rough from "roughjs";
 import {
   createIcons,
   Play,
-  ArrowUpRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -32,7 +31,6 @@ import {
   Layers,
   Info,
   X,
-  ExternalLink,
   Columns2,
   KeyRound,
   RotateCcw,
@@ -42,7 +40,6 @@ const icons = () =>
   createIcons({
     icons: {
       Play,
-      ArrowUpRight,
       ChevronDown,
       ChevronLeft,
       ChevronRight,
@@ -59,7 +56,6 @@ const icons = () =>
       Layers,
       Info,
       X,
-      ExternalLink,
       Columns2,
       KeyRound,
       RotateCcw,
@@ -255,7 +251,7 @@ function explore() {
   const group = by(p.subset),
     idx = group.indexOf(p),
     story = stories.find((x) => x[0] === p.id);
-  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><a class="btn" href="#upload">${icon("file-text")} Try your PDF</a></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div>${icon("arrow-up-right")}</button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
+  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><a class="btn" href="#upload">${icon("file-text")} Try your PDF</a></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div></button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
     "page",
     0,
     opts(
@@ -264,7 +260,7 @@ function explore() {
       (v) => (group.indexOf(find(v)) + 1) + " of 5",
     ),
     "Page",
-  )}<button id="next" aria-label="Next page">${icon("chevron-right")}</button></div><span class="grow"></span><button id="switch">${icon(left < 0 ? "columns-2" : "file-text")}${left < 0 ? "Compare models" : "Show original"}</button><a class="btn" href="#results/${p.subset}">${icon("layers")} Scores</a></div><div class="panes"><section id="a"></section><section id="b"></section></div><footer><a target="_blank" rel="noreferrer" href="${esc(p.source_url)}">${esc(p.source_id)} ${icon("external-link")}</a><a href="#method">Scoring details ${icon("arrow-right")}</a></footer>`;
+  )}<button id="next" aria-label="Next page">${icon("chevron-right")}</button></div><span class="grow"></span><button id="switch">${icon(left < 0 ? "columns-2" : "file-text")}${left < 0 ? "Compare models" : "Show original"}</button><a class="btn" href="#results/${p.subset}">${icon("layers")} Scores</a></div><div class="panes"><section id="a"></section><section id="b"></section></div><footer><a target="_blank" rel="noreferrer" href="${esc(p.source_url)}">${esc(p.source_id)}</a><a href="#method">Scoring details ${icon("arrow-right")}</a></footer>`;
   document.querySelectorAll("[data-case]").forEach((e, i) => {
     draw(e.querySelector("svg"), i);
     e.setAttribute("aria-pressed",String(stories[i][0]===p.id && stories[i][1]===m));
@@ -498,7 +494,7 @@ function results(overview) {
     </div>
     <div class="result-links"><a href="#results/settings" class="trial-link">Retries &amp; reasoning ${icon("arrow-right")}</a><a href="#leaderboard" class="trial-link">Shortlist models ${icon("arrow-right")}</a></div>
     ${compactOverview()}<div class="scroll plot" id="overview"><a href="${poster}.png" title="Open poster at full resolution" target="_blank" rel="noopener"><img src="${poster}.svg" width="1600" height="1260" alt="65-page sample: Kimi K3.1 Pro led hosted endpoints at 84.5. Muse Spark Open led on text, tables and charts. Download Scores for every value."></a></div>
-    <p><span class="wide-only">Select the poster to enlarge it.</span><span class="narrow-only"> <a href="${poster}.png" target="_blank" rel="noopener">Open poster ↗</a> · </span> <a href="#method">Scoring rules →</a></p>`;
+    <p><span class="wide-only">Select the poster to enlarge it.</span><span class="narrow-only"> <a href="${poster}.png" target="_blank" rel="noopener">Open poster</a> · </span> <a href="#method">Scoring rules →</a></p>`;
     if(location.protocol==="file:"){
       for(const a of main.querySelectorAll("a[download]")){
         const file=a.getAttribute("href");

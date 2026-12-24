@@ -22,12 +22,12 @@ export function exportComparison(rows, metrics, download) {
   ]);
 }
 
-export function provenance(row, esc, icon) {
+export function provenance(row, esc) {
   const local=row.source==="Local";
   const text=local ? "LiteParse ran locally on the same page images and used its own layout blocks."
     : "We rescored published outputs for these page IDs. The original prompts, page preparation and output limits may differ.";
   return `<p>${row.scored} of 65 pages scored. ${text} No comparable cost data.</p>
-    <div class="lb-links"><a href="${esc(row.link)}" target="_blank" rel="noreferrer">${local?"LiteParse project":"Published outputs"} ${icon("external-link")}</a></div>`;
+    <div class="lb-links"><a href="${esc(row.link)}" target="_blank" rel="noreferrer">${local?"LiteParse project":"Published outputs"}</a></div>`;
 }
 
 export function pageScores(main, rows, tasks, metric, esc) {
