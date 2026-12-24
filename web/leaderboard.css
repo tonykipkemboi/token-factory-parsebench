@@ -19,10 +19,11 @@
 .lb-tools,.lb-metric,.lb-links,.lb-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .lb-tools{justify-content:space-between;gap:10px;margin:14px 0}
 .lb-metric{gap:3px}
-.lb-metric button{justify-content:center;border:none;border-radius:8px;background:white;color:#54565a;padding:0 13px;box-shadow:none;min-height:34px}
+.lb-metric button{justify-content:center;border:none;border-radius:8px;background:white;color:#54565a;padding:0 13px;box-shadow:none;min-height:35px}
 .lb-metric button:hover{background:#f4f5f8}
 .lb-metric button[aria-pressed=true]{color:white;background:#171717}
-.lb-search{position:relative;width:208px;}
+.lb-search{position:relative}
+.lb-search,#lb-kind{width:208px}
 .lb-search svg{position:absolute;left:10px;top:calc(50% - 8.5px);color:#747474;pointer-events:none}
 .lb-search input{padding-left:34px;font-size:13px;width:100%;cursor:text}
 .lb-search input::placeholder{color:#747474}
@@ -81,7 +82,6 @@
  .lb-grid{--gap:11px;--pad:13px}
  .lb-line{grid-template-columns:var(--check) minmax(179px,1.1fr) minmax(155px,1.48fr) 77px 90px 16px}
  .lb-metric button{padding:0 10px}
- .lb-search{width:175px}
 }
 @media(max-width:960px){
  .field-guide li{flex-direction:column;text-align:center}
@@ -90,7 +90,6 @@
  .field-guide .guide-arrow:last-child{left:62%}
  .field-guide li span{max-width:189px}
  .lb-head .lb-done{font-size:11px;white-space:nowrap}
- .lb-search{width:145px}
  .lb-metric button{padding:0 8px;font-size:12px}
  .lb-score{gap:8px}
  .lb-name{font-size:13px;gap:4px}
@@ -112,7 +111,7 @@
  .field-guide .guide-arrow{top:32%}
  .lb-tools{gap:6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
  .lb-metric{display:contents}
- .lb-metric button{padding:0 2px;min-height:32px;border:1px solid #ebedf0}
+ .lb-metric button{padding:0 2px;min-height:35px;border:1px solid #ebedf0}
  .lb-search{width:100%;grid-column:2/4;grid-row:1}
  .lb-item .lb-cost,.lb-head,.lb-head button{font-size:12px}
  .lb-grid{--gap:7px;--pad:10px;--row:65px}
@@ -168,18 +167,18 @@
  #leader .intro #lb-download{padding:0 8px}
  .lb-head button{gap:0}
 }
-@media(min-width:701px) and (max-width:760px){.lb-metric button{padding-inline:6px}.lb-search{width:136px}}
+@media(min-width:701px) and (max-width:760px){.lb-metric button{padding-inline:6px}}
 
 .pick-names>span,.pair-choices span{font-size:13px;color:var(--muted)}
 .pair-choices{display:flex;align-items:center;gap:6px;flex:1 1 335px;min-width:0}
-.pair-choices select{flex:1;min-width:0;padding:0 6px;text-overflow:ellipsis}
+.pair-choices select{flex:1;min-width:0}
 @media(max-width:910px){.pair-choices{order:3;flex-basis:100%}}
 @media(max-width:590px){
   #pick-tray{gap:7px;bottom:6px;padding:7px}
   .pick-actions,.pair-choices{width:100%}
   .pick-actions>*{padding-inline:5px;flex:1;justify-content:center;white-space:nowrap}
   .pair-choices{order:0}
-  .pair-choices select{font-size:12px;padding:0 2px}
+  .pair-choices select{font-size:12px}
   .pick-names>span{font-size:12px}
 }
 @media(max-width:360px){.pick-actions>*{font-size:11.5px;gap:4px}}

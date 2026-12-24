@@ -1,14 +1,17 @@
 .live-batch .live-body {margin:24px 0;min-width:0}
 .live-batch fieldset,.live-batch #live-cards {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,54px);
+  display:grid;grid-template-columns:var(--form-columns);gap:var(--form-gap);
   padding:0;min-width:0;border:0;margin:17px 0 0;
 }
 .live-batch label,.live-batch #live-check summary {font-size:13px;font-weight:550}
+.live-batch .live-task>label {display:block}
+.live-batch .live-task>label,.live-batch .live-auth>.live-line {line-height:18px}
 .live-batch textarea,.live-batch #live-key {
   font:400 14px/1.5 Geist,sans-serif;color:inherit;display:block;width:100%;padding:9px 12px;
   border:1px solid var(--edge);border-radius:8px;resize:vertical;margin:7px 0;cursor:text;
 }
 .live-batch textarea:focus-visible {outline:2px solid var(--blue);outline-offset:2px}
+.live-batch #live-prompt {field-sizing:content;min-height:calc(4lh + 20px);max-height:calc(12lh + 20px)}
 .live-batch #live-key {height:40px}
 .live-batch #live-check {padding:4px 0;border:none}
 .live-batch #live-check summary,.live-batch .live-auth a {color:var(--blue);font-size:13px}
@@ -40,7 +43,6 @@
 .live-batch .live-card>pre,.live-batch .live-card>.markdown {padding:12px 0 0;border-top:1px solid var(--edge);margin:12px 0 0;max-height:52vh;overflow:auto}
 .live-batch .live-error,.live-batch #live-validation:not(:empty) {color:#a53823;font-size:13px;margin:5px 0 0}
 @media(max-width:740px) {
-  .live-batch fieldset,.live-batch #live-cards {grid-template-columns:minmax(0,1fr)}
   .live-batch .live-action {flex-direction:column;align-items:stretch}
   .live-batch textarea,.live-batch #live-answers,.live-batch #live-key {font-size:16px}
   .live-batch #live-export {padding-inline:8px;font-size:12px}

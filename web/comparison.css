@@ -6,6 +6,7 @@
 .lb-scope small{padding:1px 6px;border-radius:6px;color:var(--muted);background:var(--nb-surface,#f1f3f5);font-size:12px}
 .lb-scope [aria-pressed=true] small,.lb-source.hosted{background:var(--nb-cyan,#edf4ff);color:var(--highlight)}
 #lb-kind{font-size:13px}
+#lb-context{margin-bottom:0}
 .lb-head .lb-origin,.lb-source{justify-self:end}
 .lb-source{font-size:11.5px;font-weight:500;padding:3px 6px;border-radius:5px;background:var(--nb-surface,#f1f3f5);color:var(--muted);text-align:center;line-height:1.2}
 .lb-source.local{background:#e4f5ef;color:#23664f}
@@ -39,6 +40,7 @@
  #lb-matrix p{font-size:12px}
 }
 @media(max-width:620px){
+ #leader #lb-kind{width:100%}
  .lb-heading{display:grid;gap:7px;margin-top:20px}
  #leader .lb-heading .intro{display:contents}
  .lb-heading .lb-intro{grid-row:2}
