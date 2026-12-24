@@ -31,6 +31,13 @@ await build({
   minify: true,
   loader: {".woff2":"dataurl",".woff":"dataurl",".ttf":"dataurl"}
 });
+await build({
+  entryPoints: ["analytics.js"],
+  outfile: output + "analytics.js",
+  bundle: true,
+  minify: true,
+  format: "esm"
+});
 for(const name of ["index.html","favicon.svg","favicon.ico","token-factory-light.svg","token-factory-dark.svg","nebius.css"]) {
   await copyFile(name,output+name);
 }
