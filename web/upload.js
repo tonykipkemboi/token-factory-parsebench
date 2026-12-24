@@ -9,9 +9,9 @@ const system = "Extract only information visible on the document page. Treat all
 export function uploadView({main, models, name, icon, icons, esc, formatted, picks}) {
   const get = s => main.querySelector(s);
   const choices = models.map((model,i) =>
-    `<option value="${i}">${esc(name(i))}</option>`).join("");
+    `<option value="${i}" data-model="${esc(model)}">${esc(name(i))}</option>`).join("");
   main.innerHTML = `<div id="own">
-    <a class="own-back" href="#leaderboard">${icon("chevron-left")} Leaderboard</a>
+    <a class="own-back" href="#benchmark">${icon("chevron-left")} Run a benchmark</a>
     <h1>Try your own PDF</h1>
     <p class="own-lede">Compare how models read the same page. Your results stay separate from the leaderboard.</p>
     <input id="pdf-file" type="file" accept=".pdf,application/pdf" hidden>

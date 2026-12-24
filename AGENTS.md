@@ -1,6 +1,6 @@
 # Benchmark models on Nebius Token Factory
 
-Use this guide when a developer asks you to benchmark a task or repeat the [65-page ParseBench study](https://token-factory-parsebench.vercel.app/#method). Run the setup, experiments and checks for them when you have terminal access. Explain one decision at a time. The deliverable is a reproducible comparison they can use to choose a model.
+Use this guide when a developer asks you to benchmark a task or repeat the [65-page ParseBench study](https://nebius-parsebench.vercel.app/#method). Run the setup, experiments and checks for them when you have terminal access. Explain one decision at a time. The deliverable is a reproducible comparison they can use to choose a model.
 
 If you are here for an unrelated code change, skip the benchmark workflow. Keep private inputs, credentials and run outputs out of Git and the static site.
 
@@ -91,7 +91,7 @@ python benchmark/parsebench/bench.py replay --name archived-pilot \
   --page forms-05 --model moonshotai/Kimi-K3.1-Pro
 ```
 
-Open `runs/parsebench/archived-pilot/pages.csv`. Expect **73.62** for the saved reply. Show how to compare [the two saved outputs](https://token-factory-parsebench.vercel.app/#explore/forms-05/9/8) against the source. Kimi returned the registration number in the adjacent cell, but the form scorer read a label marker. The score includes other fields too. Keep the standard scoring rule for the baseline.
+Open `runs/parsebench/archived-pilot/pages.csv`. Expect **73.62** for the saved reply. Show how to compare [the two saved outputs](https://nebius-parsebench.vercel.app/#explore/forms-05/9/8) against the source. Kimi returned the registration number in the adjacent cell, but the form scorer read a label marker. The score includes other fields too. Keep the standard scoring rule for the baseline.
 
 To rebuild the complete published baseline offline, replay the recorded scores for all 11 historical endpoints.
 

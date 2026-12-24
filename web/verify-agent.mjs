@@ -27,7 +27,7 @@ try {
     const prompt = tab.locator("#agent-text");
     await prompt.waitFor();
     await tab.evaluate(()=>document.fonts.ready);
-    assert.equal(await tab.locator('.agent-box p a').getAttribute('href'),recipe);
+    assert.equal(await tab.locator('.agent-box p a[target=_blank]').getAttribute('href'),recipe);
     assert.equal(await tab.locator('.agent-note a').getAttribute('href'),"https://github.com/nebius/token-factory-cookbook/blob/main/evaluations/benchmark-vision-models/AGENTS.md");
     assert.equal(await tab.locator('details a[href$="#requirements-and-setup"]').getAttribute('href'),recipe+"#requirements-and-setup");
     await tab.screenshot({path:"../qa/agent-"+width+".png"});

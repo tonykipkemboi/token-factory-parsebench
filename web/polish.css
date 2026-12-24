@@ -244,3 +244,13 @@ dialog select{padding-right:30px}
 }
 @media(max-width:400px){.served-by img{width:129px}.served-by{font-size:10px}}
 @media(max-width:347px){.served-by img{width:113px}header .brand{gap:5px;font-size:15px}}
+@media(min-width:821px) and (max-width:1150px) {
+ header .wrap {gap:10px}
+ header .divider,header .dataset{display:none}
+ header nav {gap:14px;font-size:13px}
+ header:has(#run:not([hidden])) .served-by {display:none}
+}
+@media(max-width:425px) {
+ header nav {gap:4px}
+ header nav a {font-size:clamp(11px,3.24vw,13px);letter-spacing:-.025em;white-space:nowrap}
+}

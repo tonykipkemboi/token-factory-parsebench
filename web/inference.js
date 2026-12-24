@@ -26,18 +26,22 @@ export async function infer({model, key, url, system, prompt, limit, signal}) {
     throw Error("Request failed. Check your connection.");
   }
   if (!response.ok) {
-    throw Error({
+    const error = Error({
       401: "Key rejected. Check your Nebius API key.",
       402: "Insufficient credits. Check your project balance.",
       403: "This key cannot access that endpoint.",
       404: "Endpoint unavailable. Try another model.",
       429: "Rate limit reached. Try again later.",
     }[response.status] || "Endpoint returned HTTP " + response.status);
+    error.status = response.status;
+    throw error;
   }
   const data = await response.json().catch(() => null);
   const choice = data?.choices?.[0];
   const text = choice?.message?.content;
   if (typeof text !== "string" || !text.trim())
     throw Error("No text returned. Check the model’s output budget.");
-  return {text, finish: choice.finish_reason};
+  const input = data.usage?.prompt_tokens, output = data.usage?.completion_tokens;
+  const usage = [input, output].every(n => Number.isSafeInteger(n) && n >= 0) ? {input, output} : null;
+  return {text, finish: choice.finish_reason, usage};
 }

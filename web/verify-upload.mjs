@@ -78,7 +78,7 @@ try {
     assert(await tab.isDisabled("#own-next"));
     await checkWidth(tab);
     const models = await tab.evaluate(() => ["#own-first", "#own-second"].map(id =>
-      window.study.models[Number(document.querySelector(id).value)]));
+      document.querySelector(id).selectedOptions[0].dataset.model));
     assert(models.every(Boolean) && models[0] !== models[1]);
     await tab.fill("#own-prompt", prompt);
     await tab.fill("#own-key", key);
@@ -127,7 +127,8 @@ try {
     assert.equal(calls.length, 3, "One request, no retries");
     assert.equal(await tab.inputValue("#own-key"), "");
     await tab.click('nav a[href="#leaderboard"]');
-    await tab.click('.field-guide a[href="#upload"]');
+    await tab.click('.field-guide a[href="#benchmark"]');
+    await tab.click('.batch-heading a[href="#upload"]');
     await tab.locator("#own-choose").waitFor();
     assert.equal(await tab.locator(".own-reply, .own-preview img").count(), 0);
     assert.equal(await tab.inputValue("#own-key"), "");

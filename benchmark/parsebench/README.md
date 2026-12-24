@@ -16,7 +16,7 @@ python benchmark/parsebench/bench.py replay --name archived-pilot --model moonsh
 
 These steps use the Python standard library. They require no network, API key or source documents. `check` verifies the manifest of 65 pages, the prompts, recorded scores, completion states and available output hashes. It lists the 11 original endpoint IDs. Two DeepSeek routes share a model.
 
-`replay` rebuilds results using the archived scores. Open `runs/parsebench/archived-pilot/pages.csv`. The original Kimi answer on `forms-05` scored **73.62**. Compare the [page and reply](https://token-factory-parsebench.vercel.app/#explore/forms-05/9/8) with the fields your app needs.
+`replay` rebuilds results using the archived scores. Open `runs/parsebench/archived-pilot/pages.csv`. The original Kimi answer on `forms-05` scored **73.62**. Compare the [page and reply](https://nebius-parsebench.vercel.app/#explore/forms-05/9/8) with the fields your app needs.
 
 To replay all 715 outcomes and recompute endpoint summaries, run
 

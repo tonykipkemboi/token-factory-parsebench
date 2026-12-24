@@ -1,3 +1,4 @@
+import { renderBatch, liveCatalog } from "./batch";
 import { uploadView } from "./upload";
 import { infer } from "./inference";
 import {loadPage, showSource, canRender, warmRenderer} from "./source.js";
@@ -205,7 +206,7 @@ function render() {
   leaveExperiments();
   const trials = tab === "results" && id === "settings";
   if (dialog.open) dialog.close();
-  if (!["method", "results", "explore","leaderboard","upload"].includes(tab)) tab = "leaderboard";
+  if (!["method", "results", "explore","leaderboard","upload","benchmark"].includes(tab)) tab = "leaderboard";
   $("#run").hidden=tab!=="explore";
   $("#run").disabled=!canRender;
   const audit = tab === "method" && id === "formatting";
@@ -216,12 +217,18 @@ function render() {
   document
     .querySelectorAll("nav a")
     .forEach((a) => {
-      const current=a.hash==="#"+tab;
+      const current=a.hash==="#"+(tab==="upload" ? "benchmark" : tab);
       a.classList.toggle("on",current);
       if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
-  if (tab === "upload") {
-    disposeUpload = uploadView({main, models, name, icon, icons, esc, formatted, picks: shortlist(models)});
+  if (tab === "benchmark" || tab === "upload") {
+    const rows = liveCatalog(models, name);
+    const picks = shortlist(models);
+    if (tab === "benchmark") {
+      disposeUpload = renderBatch({root:main, rows, selected:new Set(picks), esc, formatted, icon, icons});
+    } else {
+      disposeUpload = uploadView({main, models: rows.map(r=>r.id), name:i=>rows[i].label, icon, icons, esc, formatted, picks});
+    }
   } else if(tab==="leaderboard"){
     leaderboard({main,models,esc,icon,icons,name});
   } else if (trials) {
@@ -688,7 +695,14 @@ function method() {
     </div>
     <h2>How to use these results</h2>
     <p>Shortlist models for your task and run them on the same PDFs from your workflow. Start with pages where you already know the correct output. For invoices, verify totals, currency and signs. Rank by accuracy on those fields, including failed pages, then compare cost and latency.</p>
-    <p>Deploy the best fit if it meets your requirements. If you fine-tune, train on a separate set and retest on unseen PDFs.</p><p><a href="#leaderboard">Shortlist models</a> to download a test sheet. Run your own PDFs separately. The explorer runs individual benchmark pages only.</p>
+    <p>Deploy the best fit if it meets your requirements. If you fine-tune, train on a separate set and retest on unseen PDFs.</p><p><a href="#benchmark/sample">Try two sample forms</a> or <a href="#benchmark">run your own PDFs</a>. For field checks, give one flat JSON object per page in order. We compare values and types exactly. A wrong value, a missing field or a failed reply gets no credit. Without an answer key you can inspect the output, latency and estimated cost.</p>
+    <details><summary>How live benchmarks differ from the leaderboard</summary>
+      <p>The live runner uses one page image per request, temperature 0 and a 4,096-token output limit. It processes requests in order without retries. It sends field names to Token Factory when you supply an answer key. The expected values stay in your browser. Use only public or synthetic files.</p>
+      <p>Live field matches measure your task. The historical study uses ParseBench metrics. Incomplete runs report only attempted pages and include errors. Latency measures time spent waiting for a request. Estimates use reported input and output token counts at standard rates from the <a href="https://tokenfactory.nebius.com/api/public/models_info" target="_blank" rel="noreferrer">December 24 catalog</a>. Actual charges can differ.</p>
+    </details>
+    <details><summary>What’s included in All configurations?</summary>
+      <p>The <a href="#leaderboard/all">wider comparison</a> uses the same 65 page IDs. We rescored published replies from <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2-results" target="_blank" rel="noreferrer">LlamaIndex</a> and ran LiteParse with OCRia-nano locally. Prompts, preprocessing, output budgets and stop information can differ. Compare these as complete parsing setups. Only the Token Factory study used the same prompts and serving settings across all its endpoints.</p>
+    </details>
     <div class="method-list">
       <div><h2>Sample</h2><p>We sampled 65 of 4,317 cases, five per subset, from <a target="_blank" rel="noreferrer" href="https://www.parsebench.ai/">LlamaIndex’s ParseBench 2</a>. Each endpoint saw the same images. One chart page can move the overall score by 3.33 points.</p></div>
       <div><h2>Score</h2><p>We averaged six equally weighted scores for text, formatting, tables, charts, layout and forms.</p></div>
@@ -722,14 +736,18 @@ dialog.onclose = () => {
   dialog.replaceChildren();
 };
 $("#run").onclick = () => {
+  const active = new Set(liveCatalog(models, name).map(r=>r.id));
+  const available = ids.filter(i=>active.has(models[i]));
+  const unavailable = !available.includes(m);
   dialog.innerHTML = `<form autocomplete="off"><div class="line"><h2>Run this page</h2><span class="grow"></span><button type="button" id="close" aria-label="Close">${icon("x")}</button></div><p>${title(p.subset)} · Page ${by(p.subset).indexOf(p) + 1} of 5</p><label for="endpoint">Token Factory endpoint</label>${select(
     "endpoint",
     0,
-    opts(ids, m, (j) => name(j)),
+    (unavailable ? '<option selected disabled value="">Choose an active study endpoint</option>' : "") + opts(available, m, (j) => name(j)),
     "Endpoint",
   )}<label for="key">Nebius API key</label><input id="key" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste your key"><p>One billable request, up to 12,288 completion tokens. Your browser sends the preview and key directly to api.tokenfactory.nebius.com. Browser rendering may differ slightly from the benchmark. Previews are temporary and unscored.</p><div role="alert"></div><button class="black" id="submit">${icon("play")} Run once</button></form>`;
   icons();
   dialog.showModal();
+  $("#endpoint").required = true;
   $("#close").onclick = () => dialog.close();
   $("form").onsubmit = async (e) => {
     e.preventDefault();
