@@ -5,7 +5,6 @@ body{--gray:#616161}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #2861d7;outline-offset:2px}
 header .wrap{min-height:66px}
 header nav{margin-right:0}
-header #run{margin-left:10px;justify-content:center}
 .brand svg{width:24px}
 header .brand{white-space:nowrap;font-size:18px}
 header .dataset{white-space:nowrap;font-weight:450;color:#5c5c5c}
@@ -68,7 +67,6 @@ dialog select{padding-right:30px}
  header .wrap{display:grid;grid-template-columns:1fr auto;grid-template-rows:40px 44px;gap:4px 8px;padding-top:8px}
  header .brand{font-size:17px}
  header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;height:100%;gap:26px;order:unset}
- header #run{grid-column:2;grid-row:1;margin:0;min-height:33px;font-size:12px;padding:0 11px}
  .toolbar>.sel>select{width:100%}
  .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
  .stories>button{min-height:65px;min-width:0;padding:10px;gap:10px}
@@ -113,7 +111,6 @@ dialog select{padding-right:30px}
  .method-list h2{margin-bottom:4px}
  .result-links .trial-link{gap:2px}
  .result-links{gap:6px}
- .intro h1{font-size:23px}
  .trial-link svg{max-width:13px}
  main .intro .btn{font-size:12px;padding:0 9px}
 }
@@ -222,7 +219,6 @@ dialog select{padding-right:30px}
 .served-by{display:flex;gap:9px;align-items:center;flex:none;padding-left:18px;border-left:1px solid var(--edge);font:450 12px/1.25 Geist,Arial,sans-serif;color:var(--gray);white-space:nowrap}
 .served-by img{display:block;width:154px;height:auto}
 @media(max-width:1270px){
- header:has(#run:not([hidden])) :is(.divider,.dataset){display:none}
  .served-by{flex-direction:column;gap:4px;align-items:flex-start;font-size:10.5px}
  .served-by img{width:145px}
 }
@@ -230,14 +226,9 @@ dialog select{padding-right:30px}
  header .wrap{gap:12px}
  nav{gap:18px}
  .served-by{padding-left:12px}
- header:has(#run:not([hidden])) #run{margin:0;padding:0 8px}
-}
-@media(min-width:821px) and (max-width:920px){
- header:has(#run:not([hidden])) .served-by {display:none}
 }
 @media(max-width:820px){
  .served-by{grid-column:2;grid-row:1;justify-self:end;align-items:flex-end;padding:0;border:none;gap:2px}
- header:has(#run:not([hidden])) .served-by{display:none}
  .served-by img{width:142px}
 }
 @media(max-width:400px){.served-by img{width:129px}.served-by{font-size:10px}}
@@ -246,7 +237,6 @@ dialog select{padding-right:30px}
  header .wrap {gap:10px}
  header .divider,header .dataset{display:none}
  header nav {gap:14px;font-size:13px}
- header:has(#run:not([hidden])) .served-by {display:none}
 }
 @media(max-width:425px) {
  header nav {gap:4px}

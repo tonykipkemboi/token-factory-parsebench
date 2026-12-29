@@ -585,9 +585,6 @@ input {
     height: 38px;
     font-size: 13px;
   }
-  #run {
-    margin-left: auto;
-  }
   .wrap {
     width: 93%;
   }
@@ -703,7 +700,6 @@ input {
 }
 #overview + p a { color: var(--blue); }
 @media (max-width: 520px) {
-  main:has(#overview) .intro h1 { font-size: 21px; }
   main:has(#overview) .toolbar { gap: 5px; flex-wrap: nowrap; }
   main:has(#overview) .toolbar > .sel:has(#sub) { min-width: 0; flex: 1; }
   main:has(#overview) #sub { width: 100%; }

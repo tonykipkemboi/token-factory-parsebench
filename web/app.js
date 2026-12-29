@@ -207,8 +207,6 @@ function render() {
   const trials = tab === "results" && id === "settings";
   if (dialog.open) dialog.close();
   if (!["method", "results", "explore","leaderboard","upload","benchmark"].includes(tab)) tab = "leaderboard";
-  $("#run").hidden=tab!=="explore";
-  $("#run").disabled=!canRender;
   const audit = tab === "method" && id === "formatting";
   const subview = trials ? "settings" : audit ? "formatting" : "default";
   if(main.dataset.tab!==tab || main.dataset.subview!==subview) window.scrollTo(0,0);
@@ -264,7 +262,11 @@ function explore() {
   const group = by(p.subset),
     idx = group.indexOf(p),
     story = stories.find((x) => x[0] === p.id);
-  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><a class="btn" href="#upload">${icon("file-text")} Try your PDF</a></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div></button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
+  main.innerHTML = `<div class="intro"><h1>Document explorer</h1>
+    <div class="explore-actions">
+      <a class="btn" href="#upload">${icon("file-text")} Try your PDF</a>
+      <button id="run" class="black">${icon("play")} Run page</button>
+    </div></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div></button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
     "page",
     0,
     opts(
@@ -274,6 +276,8 @@ function explore() {
     ),
     "Page",
   )}<button id="next" aria-label="Next page">${icon("chevron-right")}</button></div><span class="grow"></span><button id="switch">${icon(left < 0 ? "columns-2" : "file-text")}${left < 0 ? "Compare models" : "Show original"}</button><a class="btn" href="#results/${p.subset}">${icon("layers")} Scores</a></div><div class="panes"><section id="a"></section><section id="b"></section></div><footer><a target="_blank" rel="noreferrer" href="${esc(p.source_url)}">${esc(p.source_id)}</a><a href="#method">Scoring details ${icon("arrow-right")}</a></footer>`;
+  $("#run").disabled = !canRender;
+  $("#run").onclick = runPage;
   document.querySelectorAll("[data-case]").forEach((e, i) => {
     draw(e.querySelector("svg"), i);
     e.setAttribute("aria-pressed",String(stories[i][0]===p.id && stories[i][1]===m));
@@ -692,50 +696,54 @@ function results(overview) {
 function method() {
   const upstream="https://github.com/run-llama/ParseBench/blob/c343c2e2cddd4226c9093053a9070a44cdc213ca";
   main.innerHTML = `<article class="methods">
-    ${agentBox(icon)}
-    <h2>How we scored the pages</h2>
-    <p>We measured how well each model turned PDF pages into usable data on Token Factory. The score depends on the prompt, the token limit and how our code reads the answer.</p>
-    <div class="method-example">
-      <h2>When the model sees it and the parser misses it</h2>
-      <p>Qwen found a box on the page. Our parser reads the model’s reply and turns it into coordinates. It expected brackets and commas.</p>
-      <div class="example-coords"><div><small>Model returned</small><code>235 15 760 42</code></div>${icon("arrow-right")}<div><small>Parser expected</small><code>[235,15,760,42]</code></div></div>
-      <p>The parser missed boxes on four of five pages. In a separate check, we changed only the punctuation. The layout score went from <b>19.25</b> to <b>88.53</b>. We kept 19.25 on the leaderboard.</p>
-      <a href="#explore/layout-01/${qwen+2}/-1">See Qwen’s output ${icon("arrow-right")}</a> <a href="#method/formatting">Compare all 11 endpoints ${icon("arrow-right")}</a>
+    <div class="method-start">
+      ${agentBox(icon)}
+      <h2>How to use these results</h2>
+      <p>Shortlist models for your task and run them on the same PDFs from your workflow. Start with pages where you already know the correct output. For invoices, verify totals, currency and signs. Rank by accuracy on those fields, including failed pages, then compare cost and latency.</p>
+      <p>Deploy the best fit if it meets your requirements. If you fine-tune, train on a separate set and retest on unseen PDFs.</p><p><a href="#benchmark/sample">Try two sample forms</a> or <a href="#benchmark">run your own PDFs</a>. For field checks, give one flat JSON object per page in order. We compare values and types exactly. A wrong value, a missing field or a failed reply gets no credit. Without an answer key you can inspect the output, latency and estimated cost.</p>
+      <details><summary>How live benchmarks differ from the leaderboard</summary>
+        <p>The live runner uses one page image per request, temperature 0 and a 4,096-token output limit. It sends each page to up to four endpoints at once, then moves to the next page. There are no retries. It sends field names to Token Factory when you supply an answer key. The expected values stay in your browser. Use only public or synthetic files.</p>
+        <p>Live field matches measure your task. The historical study uses ParseBench metrics. Incomplete runs report only attempted pages and include errors. Latency measures time spent waiting for a request. Estimates use reported input and output token counts at standard rates from the <a href="https://tokenfactory.nebius.com/api/public/models_info" target="_blank" rel="noreferrer">December 24 catalog</a>. Actual charges can differ.</p>
+      </details>
+      <details><summary>What’s included in All configurations?</summary>
+        <p>The <a href="#leaderboard/all">wider comparison</a> uses the same 65 page IDs. We rescored published replies from <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2-results" target="_blank" rel="noreferrer">LlamaIndex</a> and ran LiteParse with OCRia-nano locally. Prompts, preprocessing, output budgets and stop information can differ. Compare these as complete parsing setups. Only the Token Factory study used the same prompts and serving settings across all its endpoints.</p>
+      </details>
     </div>
-    <h2>How to use these results</h2>
-    <p>Shortlist models for your task and run them on the same PDFs from your workflow. Start with pages where you already know the correct output. For invoices, verify totals, currency and signs. Rank by accuracy on those fields, including failed pages, then compare cost and latency.</p>
-    <p>Deploy the best fit if it meets your requirements. If you fine-tune, train on a separate set and retest on unseen PDFs.</p><p><a href="#benchmark/sample">Try two sample forms</a> or <a href="#benchmark">run your own PDFs</a>. For field checks, give one flat JSON object per page in order. We compare values and types exactly. A wrong value, a missing field or a failed reply gets no credit. Without an answer key you can inspect the output, latency and estimated cost.</p>
-    <details><summary>How live benchmarks differ from the leaderboard</summary>
-      <p>The live runner uses one page image per request, temperature 0 and a 4,096-token output limit. It sends each page to up to four endpoints at once, then moves to the next page. There are no retries. It sends field names to Token Factory when you supply an answer key. The expected values stay in your browser. Use only public or synthetic files.</p>
-      <p>Live field matches measure your task. The historical study uses ParseBench metrics. Incomplete runs report only attempted pages and include errors. Latency measures time spent waiting for a request. Estimates use reported input and output token counts at standard rates from the <a href="https://tokenfactory.nebius.com/api/public/models_info" target="_blank" rel="noreferrer">December 24 catalog</a>. Actual charges can differ.</p>
-    </details>
-    <details><summary>What’s included in All configurations?</summary>
-      <p>The <a href="#leaderboard/all">wider comparison</a> uses the same 65 page IDs. We rescored published replies from <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2-results" target="_blank" rel="noreferrer">LlamaIndex</a> and ran LiteParse with OCRia-nano locally. Prompts, preprocessing, output budgets and stop information can differ. Compare these as complete parsing setups. Only the Token Factory study used the same prompts and serving settings across all its endpoints.</p>
-    </details>
-    <div class="method-list">
-      <div><h2>Sample</h2><p>We sampled 65 of 4,317 cases, five per subset, from <a target="_blank" rel="noreferrer" href="https://www.parsebench.ai/">LlamaIndex’s ParseBench 2</a>. Each endpoint saw the same images. One chart page can move the overall score by 3.33 points.</p></div>
-      <div><h2>Score</h2><p>We averaged six equally weighted scores for text, formatting, tables, charts, layout and forms.</p></div>
-      <div><h2>Missing output</h2><p>Truncated, blank and failed responses count as zero overall. They appear as dashes on individual pages.</p></div>
-      <div><h2>Cost</h2><p>We divided estimated Token Factory spend by 65 inputs, including incomplete responses with usage data. Each run used the December 14 catalog prices and reported cache hits.</p></div>
+    <div class="method-study">
+      <h2>How we scored the pages</h2>
+      <p>We measured how well each model turned PDF pages into usable data on Token Factory. The score depends on the prompt, the token limit and how our code reads the answer.</p>
+      <div class="method-example">
+        <h2>When the model sees it and the parser misses it</h2>
+        <p>Qwen found a box on the page. Our parser reads the model’s reply and turns it into coordinates. It expected brackets and commas.</p>
+        <div class="example-coords"><div><small>Model returned</small><code>235 15 760 42</code></div>${icon("arrow-right")}<div><small>Parser expected</small><code>[235,15,760,42]</code></div></div>
+        <p>The parser missed boxes on four of five pages. In a separate check, we changed only the punctuation. The layout score went from <b>19.25</b> to <b>88.53</b>. We kept 19.25 on the leaderboard.</p>
+        <a href="#explore/layout-01/${qwen+2}/-1">See Qwen’s output ${icon("arrow-right")}</a> <a href="#method/formatting">Compare all 11 endpoints ${icon("arrow-right")}</a>
+      </div>
+      <div class="method-list">
+        <div><h2>Sample</h2><p>We sampled 65 of 4,317 cases, five per subset, from <a target="_blank" rel="noreferrer" href="https://www.parsebench.ai/">LlamaIndex’s ParseBench 2</a>. Each endpoint saw the same images. One chart page can move the overall score by 3.33 points.</p></div>
+        <div><h2>Score</h2><p>We averaged six equally weighted scores for text, formatting, tables, charts, layout and forms.</p></div>
+        <div><h2>Missing output</h2><p>Truncated, blank and failed responses count as zero overall. They appear as dashes on individual pages.</p></div>
+        <div><h2>Cost</h2><p>We divided estimated Token Factory spend by 65 inputs, including incomplete responses with usage data. Each run used the December 14 catalog prices and reported cache hits.</p></div>
+      </div>
+      <details><summary>Page selection</summary>
+        <p>We excluded six pilot pages and 21 image-only layout cases from <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2/tree/66b3830444683607d68ac247b4b0295e101dcc4c">ParseBench 2 v2.12</a>. We sorted PDF paths in each subset by SHA-256 of <code>20261214:subset/filename.pdf</code> and took the first five. Some pages share a source document.</p></details>
+      <details><summary>Models and settings</summary><p>We compared 11 Token Factory endpoints for 10 models with published weights. Both DeepSeek endpoints serve the same model. Gemma 3 27B IT and MiniMax M3 are scheduled to leave serverless on December 21, 2026.</p>
+        <p>We rendered pages at 300 DPI, capped near 4.1 megapixels. The hosted baseline used temperature zero, default reasoning, a 12,288-token completion limit including reasoning, and a 290-second read timeout.</p>
+        <p>We kept the <a href="#results/settings">longer retries and reasoning tests</a> separate from the original scores.</p>
+      </details>
+      <details><summary>Scoring rules</summary>
+        <p>The <a href="${upstream}/README.md#L44-L55">ParseBench 2 weights</a> combine 13 subsets. Text pages also contribute to formatting. Layout corresponds to visual grounding.</p>
+        <p>A measured zero counts as a scored page. We recorded hosted page scores to two decimals. Subset charts show a mean only if all five pages have scores. The overall comparison includes all 65.</p>
+        <p>For example, Kimi K3.1 Pro earned 99, 100 and 100 on three charts and hit the cap twice. Its chart score was 299 ÷ 5 = 59.8.</p>
+        <p>We chose the examples after scoring. The Figure 7 download covers completed responses only. Its 60-cell check is separate from the chart score.</p>
+      </details>
+      <details><summary>Dataset and credit</summary>
+        <p>LlamaIndex created ParseBench. Our 65-page sample uses its data and scoring code (parse-bench 2.2.4). The <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">official leaderboard</a> reports full benchmark results. We saved sample outputs separately and used the published scoring weights.</p><p>Previews load the original PDF from Hugging Face on demand. Your browser verifies and caches it locally. Live requests use the PDF.js preview at the study dimensions. For exact PyMuPDF rendering, follow the <a href="${recipe}#requirements-and-setup">local setup instructions</a>.</p>
+        <p><a href="https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement">Dataset terms</a> · <a href="parsebench-LICENSE">Apache 2.0 license</a> · <a href="${upstream}/README.md">ParseBench repository</a></p>
+      </details>
+      ${prompts.map((v, i) => `<details><summary>${i ? "Layout prompt" : "Markdown prompt"}</summary><pre>${esc(v.SYSTEM_PROMPT + "\n\n" + v.USER_PROMPT)}</pre></details>`).join("")}
+      <div class="method-links"><a class="btn" download href="page-scores.csv">${icon("download")} Pages</a><a class="btn" download href="subset-scores.csv">${icon("download")} Subsets</a><a class="btn" download href="charts-02-table-check.csv">${icon("download")} Figure 7</a></div>
     </div>
-    <details><summary>Page selection</summary>
-      <p>We excluded six pilot pages and 21 image-only layout cases from <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2/tree/66b3830444683607d68ac247b4b0295e101dcc4c">ParseBench 2 v2.12</a>. We sorted PDF paths in each subset by SHA-256 of <code>20261214:subset/filename.pdf</code> and took the first five. Some pages share a source document.</p></details>
-    <details><summary>Models and settings</summary><p>We compared 11 Token Factory endpoints for 10 models with published weights. Both DeepSeek endpoints serve the same model. Gemma 3 27B IT and MiniMax M3 are scheduled to leave serverless on December 21, 2026.</p>
-      <p>We rendered pages at 300 DPI, capped near 4.1 megapixels. The hosted baseline used temperature zero, default reasoning, a 12,288-token completion limit including reasoning, and a 290-second read timeout.</p>
-      <p>We kept the <a href="#results/settings">longer retries and reasoning tests</a> separate from the original scores.</p>
-    </details>
-    <details><summary>Scoring rules</summary>
-      <p>The <a href="${upstream}/README.md#L44-L55">ParseBench 2 weights</a> combine 13 subsets. Text pages also contribute to formatting. Layout corresponds to visual grounding.</p>
-      <p>A measured zero counts as a scored page. We recorded hosted page scores to two decimals. Subset charts show a mean only if all five pages have scores. The overall comparison includes all 65.</p>
-      <p>For example, Kimi K3.1 Pro earned 99, 100 and 100 on three charts and hit the cap twice. Its chart score was 299 ÷ 5 = 59.8.</p>
-      <p>We chose the examples after scoring. The Figure 7 download covers completed responses only. Its 60-cell check is separate from the chart score.</p>
-    </details>
-    <details><summary>Dataset and credit</summary>
-      <p>LlamaIndex created ParseBench. Our 65-page sample uses its data and scoring code (parse-bench 2.2.4). The <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">official leaderboard</a> reports full benchmark results. We saved sample outputs separately and used the published scoring weights.</p><p>Previews load the original PDF from Hugging Face on demand. Your browser verifies and caches it locally. Live requests use the PDF.js preview at the study dimensions. For exact PyMuPDF rendering, follow the <a href="${recipe}#requirements-and-setup">local setup instructions</a>.</p>
-      <p><a href="https://huggingface.co/datasets/llamaindex/ParseBench-2#copyright-statement">Dataset terms</a> · <a href="parsebench-LICENSE">Apache 2.0 license</a> · <a href="${upstream}/README.md">ParseBench repository</a></p>
-    </details>
-    ${prompts.map((v, i) => `<details><summary>${i ? "Layout prompt" : "Markdown prompt"}</summary><pre>${esc(v.SYSTEM_PROMPT + "\n\n" + v.USER_PROMPT)}</pre></details>`).join("")}
-    <div class="method-links"><a class="btn" download href="page-scores.csv">${icon("download")} Pages</a><a class="btn" download href="subset-scores.csv">${icon("download")} Subsets</a><a class="btn" download href="charts-02-table-check.csv">${icon("download")} Figure 7</a></div>
   </article>`;
   connectAgentBox(main, shortlist(models), toast);
 }
@@ -744,7 +752,7 @@ dialog.onclose = () => {
   aborter?.abort();
   dialog.replaceChildren();
 };
-$("#run").onclick = () => {
+function runPage() {
   const active = new Set(liveCatalog(models, name).map(r=>r.id));
   const available = ids.filter(i=>active.has(models[i]));
   const unavailable = !available.includes(m);
@@ -807,7 +815,7 @@ $("#run").onclick = () => {
       clearTimeout(timeout);
     }
   };
-};
+}
 for (const event of ["pointerover", "focusin"]) {
   document.addEventListener(event, e => {
     if (e.target.closest?.('a[href^="#explore"]')) warmRenderer();
