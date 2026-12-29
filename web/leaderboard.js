@@ -33,9 +33,14 @@ export function leaderboard({main,models,esc,icon,icons,name}){
  let search=paramsObj.get("q")||"",metric=hash.split("/").find(s=>metrics.includes(s))||"overall";
  let all=hash.split("/").includes("all"), kind=paramsObj.get("kind");
  if(!all || !Object.hasOwn(kinds,kind))kind="any";
- let order="score", reverse=false;
+ let order=history.state?.sort==="cost"&&!all?"cost":"score", reverse=!!history.state?.reverse;
  main.innerHTML=`<div id="leader">
-   <div class="lb-heading"><div class="intro"><h1>PDF parsing on Token Factory</h1><div class="own-actions"><a href="#benchmark" class="btn black">${icon("play")} Run benchmark</a><button id="lb-download" aria-label="Download scores CSV">${icon("download")}<span>Scores CSV</span></button></div></div>
+   <div class="lb-heading"><div class="intro"><h1>PDF parsing on Token Factory</h1>
+     <div class="own-actions">
+       <a href="#benchmark" class="btn black">${icon("flask-conical")} Run benchmark</a>
+       <a href="#benchmark/replay" id="lb-replay" class="btn" aria-label="Watch terminal replay" title="Watch four models on 65 pages. No API key needed.">${icon("play")} Watch replay</a>
+       <button id="lb-download" title="Download scores CSV" aria-label="Download scores CSV">${icon("download")}<span>Scores CSV</span></button>
+     </div></div>
    <p class="lb-intro"><span id="lb-count"></span> · 65 pages from <a href="https://www.parsebench.ai/" target="_blank" rel="noreferrer">LlamaIndex’s ParseBench 2</a></p></div>
    ${workflow()}
    <div class="lb-scopes">
@@ -157,7 +162,7 @@ export function leaderboard({main,models,esc,icon,icons,name}){
  }
  function update(){
    const query=[search?"q="+encodeURIComponent(search):"",all&&kind!=="any"?"kind="+kind:""].filter(Boolean).join("&");
-   history.replaceState(null,"","#leaderboard"+(all?"/all":"")+(metric==="overall"?"":"/"+metric)+(query?"?"+query:""));
+   history.replaceState({sort:order,reverse},"","#leaderboard"+(all?"/all":"")+(metric==="overall"?"":"/"+metric)+(query?"?"+query:""));
    display();
  }
  get("#lb-kind").onchange=e=>{kind=e.target.value;update()};
@@ -169,6 +174,6 @@ export function leaderboard({main,models,esc,icon,icons,name}){
  get("#lb-query").value=search;
  get("#lb-query").oninput=e=>{search=e.target.value;update()};
  for(const b of main.querySelectorAll("[data-metric]"))b.onclick=()=>{metric=b.dataset.metric;order="score";reverse=false;update()};
- for(const b of main.querySelectorAll("[data-sort]"))b.onclick=()=>{reverse=(order===b.dataset.sort)&&!reverse;order=b.dataset.sort;display()};
+ for(const b of main.querySelectorAll("[data-sort]"))b.onclick=()=>{reverse=(order===b.dataset.sort)&&!reverse;order=b.dataset.sort;update()};
  display();
 }
