@@ -9,11 +9,69 @@ body > header, .wrap.dataset-credit { flex: none; }
 main.wrap { flex: 1 0 auto; min-width: 0; margin-block: 0; }
 .wrap.dataset-credit { margin-bottom: 0; }
 
-/* Keep the form together. Share spare height above and below on tall screens. */
+/* Keep navigation, tools and data on one rail when switching tabs. */
+main.wrap {
+  --top: 30px;
+  --title: clamp(25px, 2.3vw, 34px);
+  --action: calc(13 * var(--unit));
+  --label: calc(12 * var(--unit));
+  --copy: calc(14 * var(--unit));
+}
+body { --unit: 1px; --space: 1px; }
+@media (max-width: 820px) {
+  main.wrap { --top: 20px; }
+}
+@media (max-width: 700px) { main.wrap { --title: 23px; } }
+@media (max-width: 445px) { main.wrap { --title: 22px; } }
+@media (max-width: 363px) { main.wrap { --title: 19px; } }
+main.wrap > .intro, #leader .intro, #batch:not([data-arena]), article.methods, #own {
+  margin-top: var(--top);
+}
+main.wrap :is(.intro, .batch-heading, .agent-box) h1, #own > h1 {
+  font-size: var(--title);
+}
+main article.methods, #batch:not([data-arena]), #own, #own:has(#own-work[hidden]), #own-drop { max-width: 100%; }
+@media (min-width: 821px) {
+  #own-drop { min-height: clamp(340px, 53dvh, 62em); align-content: center; }
+  main[data-tab=explore] { display:flex; flex-direction:column; }
+  /* The document and output scroll independently, even for a long response. */
+  .panes { flex: 1 0 0px; min-height: clamp(430px, 52dvh, 640px); grid-template-rows: minmax(0, 1fr); }
+  .panes section:not(.full) { height: auto; min-height: 0; }
+  .panes .view { min-height: 0; }
+  main[data-tab=explore] footer { margin-bottom: 0; }
+}
+.explore-actions { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 560px) {
+  .explore-actions { margin-top: 12px; gap: 6px; }
+  .method-start > h2, .method-study > h2 { font-size: 19px; }
+  .explore-actions > * { flex: 1; justify-content: center; min-height: 38px; }
+  #run { font-size: 12px; }
+}
+@media (min-width: 1120px) {
+  article.methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 4vw, 4.5em);
+    align-items: start;
+  }
+  .audit > :not(.audit-column) { grid-column: 1 / -1; justify-self: start; }
+  .audit > p { max-width: 75ch; }
+  .audit-column { min-width: 0; }
+  .methods.audit .audit-column > h2:first-child { margin-top: 0; }
+  .method-study > h2:first-child { letter-spacing: -.05em; font-weight: 590; margin: 0; line-height: 1.18; font-size: var(--title); }
+  .method-study > p:first-of-type { margin-top: .65em; }
+  .method-start, .method-study { min-width: 0; }
+  .method-list > div { grid-template-columns: 8em minmax(0, 1fr); }
+  .method-list { margin-top: 1.5em; }
+}
+.method-start > p, .method-study > p, .audit-column > p { margin: .85em 0 1.35em; }
+.method-study .method-example a { margin-top: .35em; }
+.method-study details pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
 main[data-tab=benchmark] { display: flex; flex-direction: column; }
 #batch { width: 100%; }
 @media (min-width: 741px) and (min-height: 900px) {
-  #batch:not([data-arena=running]) {
+  #batch[data-arena=review] {
     margin-block: auto;
     padding-block: clamp(28px, 3vh, 72px) clamp(56px, 7vh, 168px);
   }
@@ -38,7 +96,7 @@ main[data-tab=benchmark] { display: flex; flex-direction: column; }
     --unit: clamp(1px, min(.06667vw, .1053vh), 1.55px);
     --space: clamp(var(--unit), .106vh, calc(1.4 * var(--unit)));
   }
-  header .wrap, .wrap.dataset-credit, main.wrap:is([data-tab=benchmark], [data-tab=leaderboard]), #leader {
+  header .wrap, .wrap.dataset-credit, main.wrap, main.wrap:has(#overview), #overview, #experiments, #leader {
     max-width: calc(1280 * var(--unit));
   }
   header .wrap { height: calc(66 * var(--unit)); font-size: calc(14 * var(--unit)); }
@@ -48,15 +106,17 @@ main[data-tab=benchmark] { display: flex; flex-direction: column; }
   .served-by, .wrap.dataset-credit { font-size: calc(12 * var(--unit)); }
   .served-by img { width: 12.83em; height: auto; }
   .wrap.dataset-credit { padding-block: 1.4em 2em; }
-  #leader, #batch { font-size: calc(14 * var(--unit)); }
-  #leader .intro h1, #batch .batch-heading h1 { font-size: calc(34 * var(--unit)); }
+  main.wrap { --top: calc(30 * var(--space)); --title: calc(34 * var(--unit)); font-size: var(--copy); }
+  #experiments h1, .audit h1 { font-size: var(--title); }
   #leader .own-actions > *, #batch .batch-heading :is(button, .btn),
   #batch #batch-pages, #batch .batch-sets button, #batch #batch-choose, #batch-download,
   #batch .ar-heading button {
     font-size: calc(13 * var(--unit)); min-height: 2.7em; padding-inline: 1em;
   }
+  #batch #batch-pages { padding-inline-end: 34px; }
   #leader .own-actions svg, #batch .batch-heading svg, #batch-sample svg { width: 1.15em; height: 1.15em; }
-  #batch, #batch[data-arena=review] { max-width: calc(1110 * var(--unit)); --form-gap: calc(54 * var(--unit)); }
+  #batch { --form-gap: calc(54 * var(--unit)); }
+  #batch[data-arena=review] { max-width: calc(1110 * var(--unit)); }
   #batch h2 { font-size: calc(19 * var(--unit)); }
   #batch p, #batch-math, #batch .extra-endpoint, #batch-choices label,
   #batch #batch-sample, #batch #batch-none, #batch .batch-doc { font-size: calc(13 * var(--unit)); }
@@ -88,7 +148,7 @@ main[data-tab=benchmark] { display: flex; flex-direction: column; }
   #batch .ar-case { margin-block: 2em 1em; }
   #batch .ar-inspect a { padding: 1.25em; gap: 1em; }
   #batch .ar-inspect strong { font-size: 1.8em; }
-  #leader .intro { margin-top: calc(30 * var(--space)); }
+
   #leader .field-guide { margin-block: calc(24 * var(--space)); padding: 1.35em 1.6em; }
   #leader .guide-pic { width: 7.35em; }
   #leader .field-guide b { font-size: 2em; }
@@ -109,16 +169,74 @@ main[data-tab=benchmark] { display: flex; flex-direction: column; }
   #leader .lb-head, #leader .lb-head button { font-size: calc(12 * var(--unit)); }
 }
 
+/* Keep the type hierarchy intact in supporting views at the desktop scale. */
+@media (min-width: 1500px) and (min-height: 950px) {
+  main :is(.intro, .toolbar, .agent-box, .method-links, .ex-head, .ex-controls, .audit-tools, #own) :is(.btn, button, select) {
+    font-size: var(--action); min-height: 2.7em;
+  }
+  main :is(.intro, .toolbar, .method-links, .ex-head) :is(.btn, button) { padding-inline: 1em; }
+  main :is(.intro, .toolbar, .method-links, .ex-head, .agent-actions) :is(button, .btn) .lucide { width: 1.2em; height: 1.2em; }
+  main.wrap > .intro { margin-bottom: 1.35em; }
+  .toolbar { margin-block: 1.7em 1em; gap: .7em; }
+  .stories { gap: .9em; }
+  .stories > button { font-size: var(--copy); gap: .9em; padding: 1em; min-height: 5.6em; }
+  .stories > button svg:first-child { width: 3em; }
+  .stories small, .bar .tabs button, .details > div > span, .details b { font-size: var(--label); }
+  main .bar { min-height: 4em; padding: .65em .9em; gap: .4em; }
+  .bar, .bar select, .bar button, .details strong, .view pre { font-size: var(--copy); }
+  .bar .tabs button { min-height: 2.1em; }
+  .bar svg, .details .lucide { width: 1.15em; height: 1.15em; }
+  .bar .sel svg { width: 16px; height: 16px; }
+  .markdown { font-size: calc(15 * var(--unit)); padding: 1.2em 1.6em; }
+  .markdown table, .plot + p { font-size: var(--action); }
+  .markdown :is(td, th) { padding: .54em .77em; }
+  .markdown h1 { font-size: 1.6em; }
+  .markdown h2 { font-size: 1.33em; }
+  .details { padding: .9em 1.65em; }
+  .details p, .details p button, footer { font-size: var(--action); }
+  .paper { padding: 1.55em; }
+  .result-links, main:has(#overview) .toolbar { margin-block: 1.1em; }
+  .result-links .trial-link, .ex-over, .ex-stat span, .ex-scroll table, .ex-foot { font-size: var(--action); }
+  .ex-stat > div { padding: 1.2em 1.4em; }
+  .ex-stat b { font-size: 1.8em; }
+  .ex-tabs button { font-size: var(--copy); padding-block: 1em; }
+  #experiments h2 { font-size: 1.5em; }
+  .ex-scroll :is(td, th) { padding: .8em 1.05em; }
+  .ex-scroll :is(button, a), .ex-scroll thead th { font-size: var(--label); }
+  article.methods { font-size: calc(15 * var(--unit)); }
+  article.methods h2 { margin-top: 1.6em; }
+  article.methods .method-study > h2:first-child, .methods .method-example h2 { margin-top: 0; }
+  .methods > p, .agent-box > p, .method-start > p, .method-study > p, .audit-column > p { font-size: calc(16 * var(--unit)); }
+  .agent-box { padding-bottom: 1.6em; }
+  .agent-actions { padding: .68em; }
+  #agent-text { font-size: var(--copy); padding: 1.3em; }
+  .agent-note, .methods.audit .audit-note, .audit thead th { font-size: var(--action); }
+  .methods .method-example { padding: 1.25em; }
+  .method-example h2 { font-size: 1.2em; }
+  .method-example :is(p, a), .example-coords code, .method-list :is(h2, p), .audit .backlink, .audit table { font-size: var(--copy); }
+  .example-coords { padding: .9em 1.15em; gap: 1.4em; }
+  .methods details, .method-list > div { padding-block: 1em; }
+  .methods details, .methods summary { font-size: inherit; }
+  .methods .method-list h2 { margin: 0; }
+  .audit table :is(td, th) { padding: .8em 1.2em; }
+  .audit h2, #own h2 { font-size: 1.4em; }
+  .own-back, #own-drop p, #own-local, .own-note, #own-form label { font-size: var(--action); }
+  #own-drop { gap: 1em; margin-block: 2em 1em; }
+  #own-drop .guide-pic { width: 8.5em; }
+  #own-drop h2 { font-size: 2.28em; }
+  #own .own-preview { height: clamp(500px, 60dvh, 60em); }
+  #own-form :is(input[type=password], select, textarea) { font-size: var(--copy); }
+}
+
 /* On portrait monitors use the height for the document and model sections.
    Their controls stay close to the content when files are added. */
 @media (min-width: 741px) and (min-height: 1220px) and (max-aspect-ratio: 11/10) {
   #batch {
     --form-columns: minmax(0, 1fr);
     --form-gap: clamp(20px, 2.4vh, 60px);
-    max-width: min(100%, calc(980 * var(--unit, 1px)));
   }
   #batch .batch-models { border-top: 1px solid var(--edge); padding-top: var(--form-gap); }
-  #batch .batch-inputs:not(:has(.batch-doc)) #batch-drop { min-height: clamp(220px, 20vh, 540px); }
+  #batch .batch-inputs:not(:has(.batch-doc)) #batch-drop { min-height: clamp(220px, 23dvh, 660px); }
   #batch .batch-inputs:has(.batch-doc) #batch-drop b { font-size: 1.65em; }
   #batch .ar-inspect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #batch .batch-sets { gap: .7em; }

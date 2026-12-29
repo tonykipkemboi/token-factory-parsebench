@@ -11,8 +11,6 @@ header nav,header .dataset,header .served-by{color:var(--nb-cyan)}
 header .divider{color:rgba(255,255,255,.42)}
 header .served-by{border-color:rgba(255,255,255,.25)}
 header nav a.on,header nav a:hover{color:var(--nb-white);border-color:var(--nb-cyan)}
-header #run{background:var(--nb-cyan);color:var(--nb-ink);border-color:var(--nb-cyan)}
-header #run:hover{background:var(--nb-white)}
 .field-guide{background-color:rgba(205,240,253,.41);background-image:radial-gradient(var(--nb-edge) .72px,transparent .85px)}
 .field-guide b,.method-example h2,.lb-head button[aria-pressed=true],.lb-head button:hover,.method-list h2,.lb-item .lb-cost,.lb-item .lb-done,.lb-metric button,.tabs .active,.ex-tabs button,.ex-method,.mini-cells b{color:var(--nb-ink)}
 .field-guide span,.methods p,.lb-head,.lb-head button,.lb-line>.lucide,.lb-search input::placeholder,.details>div>span,.stories small,.ex-note,.ex-foot,.ex-meta,.ex-stat,.mini-head>span{color:var(--nb-text)}

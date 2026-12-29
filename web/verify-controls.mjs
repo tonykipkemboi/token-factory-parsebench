@@ -44,8 +44,11 @@ async function check(tab, selector) {
 
 const browser = await chromium.launch({ channel: "chrome" });
 try {
-  for (const [file, width] of [["index.html", 1280], ["nebius.html", 820], ["nebius.html", 390], ["index.html", 320]]) {
-    const tab = await browser.newPage({ viewport: { width, height: 860 }, serviceWorkers: "block" });
+  for (const [file, width, height = 860, stacked = false] of [
+    ["index.html", 1920, 1080], ["nebius.html", 2545, 2770, true], ["index.html", 1280],
+    ["nebius.html", 820], ["nebius.html", 390], ["index.html", 320]
+  ]) {
+    const tab = await browser.newPage({ viewport: { width, height }, serviceWorkers: "block" });
     tab.setDefaultTimeout(10000);
     await tab.route("**/*", route => {
       const req = route.request();
@@ -68,7 +71,12 @@ try {
         assert(Math.abs(above.x - below.x) <= 1 && Math.abs(above.width - below.width) <= 1,
           "The run form should align with the setup columns");
       }
-      assert(Math.abs(task.y - key.y) <= 1, "The prompt and key should start on the same row");
+      if (stacked) {
+        assert(models.y >= drop.y + drop.height && key.y >= task.y + task.height,
+          "Tall portrait setup and run controls should stack in reading order");
+      } else {
+        assert(Math.abs(task.y - key.y) <= 1, "The prompt and key should start on the same row");
+      }
     }
     const planned = async () => parseInt(await tab.innerText("#batch-count"), 10);
     const all = await planned();

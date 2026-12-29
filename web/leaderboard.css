@@ -99,7 +99,7 @@
 }
 @media(max-width:700px){
  #leader .intro{margin-bottom:7px;flex-wrap:nowrap}
- #leader .intro h1{font-size:23px;line-height:1.12}
+ #leader .intro h1{line-height:1.12}
  #lb-download span{display:none}
  .lb-intro{font-size:13px}
  .field-guide{margin:17px 0;padding:13px 3px;align-items:start;gap:2px}
@@ -149,7 +149,6 @@
  .field-guide b{font-size:19px}
  .lb-metric button{font-size:12px}
  .lb-head{min-height:37px}
- #leader .intro h1{font-size:22px}
 }
 @media(max-width:363px){
  .lb-grid{--gap:4px;--pad:6px}
@@ -163,7 +162,6 @@
 }
 
 @media(max-width:363px){
- #leader .intro h1{font-size:19px}
  #leader .intro #lb-download{padding:0 8px}
  .lb-head button{gap:0}
 }
