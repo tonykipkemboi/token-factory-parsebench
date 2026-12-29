@@ -9,11 +9,13 @@ import { agentBox, connectAgentBox, recipe } from "./agent";
 import { experimentView, leaveExperiments } from "./experiments";
 import "./polish.css";
 import { formattingView } from "./formatting";
+import "./viewport.css";
 import { marked } from "marked";
 import clean from "dompurify";
 import rough from "roughjs";
 import {
   createIcons,
+  FlaskConical,
   Play,
   ChevronDown,
   ChevronLeft,
@@ -39,6 +41,7 @@ import {
 const icons = () =>
   createIcons({
     icons: {
+      FlaskConical,
       Play,
       ChevronDown,
       ChevronLeft,
@@ -196,6 +199,7 @@ function draw(el, k) {
 }
 let disposeUpload;
 function render() {
+  const returningToBoard = main.querySelector("#batch[data-arena]");
   disposeUpload?.();
   disposeUpload = null;
   let [tab, id, j, l] = location.hash.slice(1).split("/");
@@ -227,6 +231,15 @@ function render() {
     }
   } else if(tab==="leaderboard"){
     leaderboard({main,models,esc,icon,icons,name});
+    const watch = $("#lb-replay");
+    watch.onclick = event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      // Only this entry can safely use Back to restore the exact filtered board.
+      history.pushState({fromLeaderboard:true}, "", watch.hash);
+      render();
+    };
+    if (returningToBoard) watch.focus({preventScroll:true});
   } else if (trials) {
     experimentView({main, models, pages, esc, name, icon, icons, formatted, showSource});
   } else if (tab === "results") {

@@ -101,6 +101,14 @@ export function setupArena({batch, esc}) {
     originalFocus?.focus({preventScroll:true});
     batch.scrollIntoView({block:"start"});
   }
+  function closeButton() {
+    const label=history.state?.fromLeaderboard?"Back to leaderboard":"Back to setup";
+    return `<button class="ar-close" aria-label="${label}" title="${label}">${sym(X)}</button>`;
+  }
+  function leaveReplay() {
+    if(history.state?.fromLeaderboard) history.back();
+    else returnToSetup();
+  }
   function fullscreenUI() {
     if(!session) return;
     const active=document.fullscreenElement===stage || stage.classList.contains("theater");
@@ -137,7 +145,7 @@ export function setupArena({batch, esc}) {
       <div class="ar-actions">
         ${replay?' <button class="ar-skip">View results</button>':''}
         <button class="ar-full"></button>
-        ${study?`<button class="ar-close" aria-label="Back to setup" title="Back to setup">${sym(X)}</button>`:""}
+        ${study?closeButton():""}
       </div></div>
       <div class="ar-shell">
         <div class="ar-grid" role="group" aria-label="Endpoint comparison"></div>
@@ -161,7 +169,7 @@ export function setupArena({batch, esc}) {
     }
     find(".ar-full").onclick=fullscreen;
     fullscreenUI();
-    if(study) find(".ar-close").onclick=returnToSetup;
+    if(study) find(".ar-close").onclick=leaveReplay;
     find(".ar-pause").onclick=togglePause;
     if(replay) {
       find(".ar-skip").onclick=finish;
@@ -273,7 +281,7 @@ export function setupArena({batch, esc}) {
       const current=graded&&noResult?"No result":pct(meter);
       const details=graded?`${study?"":stat("Fields correct",m.matched+"/"+m.fields)}
         ${stat("Perfect pages",m.perfect+"/"+rows.length)}`:stat("Completed",rows.length-m.errors+"/"+rows.length);
-      const log=rows.slice(-35).map(r=>{
+      const log=rows.slice(-Math.max(35,Math.ceil(innerHeight/18))).map(r=>{
         const error=failure(r);
         const score=study?r.score:graded?r.matches/r.fields.length:null;
         const result=error||(study?pct(score):graded?r.matches+"/"+r.fields.length:"ok");
@@ -384,7 +392,7 @@ export function setupArena({batch, esc}) {
     const list=archive.models.map((m,i)=>({model:m,...metrics(archive.pages.map(p=>p.rows[i]),archive.overall[i])}));
     summary.innerHTML=`<div class="ar-heading">
       <div><h1 tabindex="-1">Replay results</h1><div class="ar-sub">65 pages · 13 ParseBench subsets · Recorded Dec 14, 2026</div></div>
-      <div class="ar-actions"><button id="ar-again">${sym(RotateCcw)} Replay</button><button class="black" id="ar-setup">Test your PDFs</button></div></div>
+      <div class="ar-actions"><button id="ar-again">${sym(RotateCcw)} Replay</button><button class="black" id="ar-setup">Test your PDFs</button>${history.state?.fromLeaderboard?closeButton():""}</div></div>
       <div class="live-scroll"><table aria-label="Recorded results"><thead><tr><th>Endpoint</th><th>Overall score</th><th>Perfect pages</th><th>p50 latency</th><th>Est. spend</th><th>$/perfect page</th></tr></thead>
       <tbody>${list.map(m=>`<tr><th>${esc(m.model.label)}</th><td>${pct(m.score)}</td><td>${m.perfect}/65</td><td>${time(m.p50)}</td><td>${money(m.cost)}</td><td>${money(m.perPage)}</td></tr>`).join("")}</tbody></table></div>
       <p>Overall scores use <a href="#method">ParseBench weights</a>. A perfect page earned full credit. Median times include network and queueing.</p>
@@ -404,6 +412,8 @@ export function setupArena({batch, esc}) {
     pick.onchange();
     summary.querySelector("#ar-setup").onclick=returnToSetup;
     summary.querySelector("#ar-again").onclick=()=>replay();
+    const back=summary.querySelector(".ar-close");
+    if(back) back.onclick=leaveReplay;
     summary.querySelector("h1").focus({preventScroll:true});
     summary.scrollIntoView({block:"nearest"});
   }

@@ -37,7 +37,48 @@ try {
   const names = () => tab.locator(".ar-model b").allTextContents();
   const scores = () => tab.locator(".ar-stat.primary b").allTextContents();
 
+  // A replay from the homepage should not lose the visitor's comparison.
+  await tab.goto(new URL("nebius.html#leaderboard", root).href);
+  await tab.click('[data-metric="tables"]');
+  await tab.fill("#lb-query","Kimi");
+  await tab.click("#lb-cost");
+  const filtered = tab.url(), first = await tab.locator(".lb-name").first().innerText();
+  await tab.click("#lb-replay");
+  await visible(".ar-lane");
+  assert.equal(await lanes.count(), 4);
+  assert.equal(await tab.getAttribute(".ar-close","aria-label"), "Back to leaderboard");
+  assert.ok(!await tab.isVisible("#batch-choose"));
+  await tab.click(".ar-close");
+  await visible("#lb-replay");
+  assert.equal(tab.url(), filtered);
+  assert.equal(await tab.inputValue("#lb-query"),"Kimi");
+  assert.equal(await tab.getAttribute("#lb-cost","aria-pressed"), "true");
+  assert.equal(await tab.locator(".lb-name").first().innerText(), first);
+  assert.ok(await tab.locator("#lb-replay").evaluate(el=>document.activeElement===el));
+  await tab.keyboard.press("Enter");
+  await tab.click(".ar-skip");
+  await tab.click("#arena-summary .ar-close");
+  await visible("#lb-replay");
+  assert.equal(tab.url(), filtered);
+
+  await tab.setViewportSize({width:2545,height:2770});
+  await tab.click('nav a[href="#benchmark"]');
+  await visible("#batch-choose");
+  await tab.evaluate(()=>document.fonts.ready);
+  assert.ok(await tab.evaluate(()=>{
+    const box=s=>document.querySelector(s).getBoundingClientRect();
+    const top=box(".batch-heading").top, bottom=box(".batch-privacy").bottom;
+    return Math.abs(box(".dataset-credit").bottom-innerHeight)<2 &&
+      top>innerHeight*.06 && bottom>innerHeight*.7 && box("#batch").width>innerWidth*.55 &&
+      document.documentElement.scrollWidth<=innerWidth;
+  }), "Tall form is balanced with credits at the bottom");
+  await tab.click("#batch-replay");
+  await visible(".ar-lane");
+  assert.ok((await tab.locator(".ar-shell").boundingBox()).height>2000);
+  await tab.setViewportSize({width:1440,height:900});
   await tab.goto(new URL("index.html#benchmark/replay", root).href);
+  await visible(".ar-close");
+  assert.equal(await tab.getAttribute(".ar-close","aria-label"), "Back to setup");
   await tab.click(".ar-pause");
   await visible('.ar-pause[aria-label="Resume"]');
   assert.deepEqual(await names(), archive.models.map(m => m.label));

@@ -25,7 +25,7 @@ try{
           if(!node.clientWidth || node instanceof SVGElement)continue;
           if(node.scrollWidth-node.clientWidth>1)g.push([node.className,node.textContent.slice(0,40),node.scrollWidth-node.clientWidth])
         }
-        for(const node of document.querySelectorAll('.lb-line,.lb-nav,nav,.lb-tools')){
+        for(const node of document.querySelectorAll('.lb-line,.lb-nav,nav,.lb-tools,.lb-heading .own-actions,.lb-heading .intro')){
           const items=[...node.children].map(el=>el.getBoundingClientRect()).filter(r=>r.width>1);
           if(items.some((a,i)=>items.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)))g.push(node.className+" collision");
         }
@@ -52,7 +52,10 @@ try{
     assert.equal(await p.locator('.lb-grid svg.handbar').count(),11);
     assert.equal(await p.locator('.lb-item.lead .lb-score b').innerText(),"84.46");
     assert.equal(await p.locator('.lb-foot a[href="https://www.parsebench.ai/"]').count(),1);
-    assert.ok(!/Claude|Gemini|GPT-|OCRia|GLM-5\.4|Replay/.test(await p.locator('body').innerText()));
+    assert.ok(!/Claude|Gemini|GPT-|OCRia|GLM-5\.4/.test(await p.locator('body').innerText()));
+    assert.ok(!/replay/i.test(await p.locator('#lb-rows').innerText()));
+    assert.ok(await p.isVisible('#lb-replay'));
+    assert.equal(await p.getAttribute('#lb-replay','href'),'#benchmark/replay');
     await snap("home");
     for(const [metric,score] of [['text','98.31'],['charts','90.21'],['formatting','93.73'],['forms','79.85'],['tables','92.72'],['layout','88.66']]){
       await p.locator(`[data-metric="${metric}"]`).click();

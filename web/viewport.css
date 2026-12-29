@@ -1,0 +1,127 @@
+/* A short page ends at the viewport edge. Longer pages still scroll normally. */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body > header, .wrap.dataset-credit { flex: none; }
+main.wrap { flex: 1 0 auto; min-width: 0; margin-block: 0; }
+.wrap.dataset-credit { margin-bottom: 0; }
+
+/* Keep the form together. Share spare height above and below on tall screens. */
+main[data-tab=benchmark] { display: flex; flex-direction: column; }
+#batch { width: 100%; }
+@media (min-width: 741px) and (min-height: 900px) {
+  #batch:not([data-arena=running]) {
+    margin-block: auto;
+    padding-block: clamp(28px, 3vh, 72px) clamp(56px, 7vh, 168px);
+  }
+}
+
+/* A running terminal uses available height for its logs, including after a resize. */
+@media (min-width: 960px) {
+  #batch[data-arena=running], #arena:not([hidden], :fullscreen, .theater) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+  }
+  #batch[data-arena=running] { margin-bottom: 12px; }
+  #arena .ar-shell { flex: 1 0 auto; }
+  #arena:not(:fullscreen, .theater) .ar-grid:not([data-cols="1"], [data-fields=true]) .ar-rows { height: 110px; }
+}
+
+/* The desktop pages have a fixed-density grid. Only grow when both axes
+   have room, and keep the table and form readable on very large displays. */
+@media (min-width: 1500px) and (min-height: 950px) {
+  body {
+    --unit: clamp(1px, min(.06667vw, .1053vh), 1.55px);
+    --space: clamp(var(--unit), .106vh, calc(1.4 * var(--unit)));
+  }
+  header .wrap, .wrap.dataset-credit, main.wrap:is([data-tab=benchmark], [data-tab=leaderboard]), #leader {
+    max-width: calc(1280 * var(--unit));
+  }
+  header .wrap { height: calc(66 * var(--unit)); font-size: calc(14 * var(--unit)); }
+  header .brand { font-size: 1.28em; }
+  header .brand svg { width: 1.5em; height: auto; }
+  header nav { gap: 2em; }
+  .served-by, .wrap.dataset-credit { font-size: calc(12 * var(--unit)); }
+  .served-by img { width: 12.83em; height: auto; }
+  .wrap.dataset-credit { padding-block: 1.4em 2em; }
+  #leader, #batch { font-size: calc(14 * var(--unit)); }
+  #leader .intro h1, #batch .batch-heading h1 { font-size: calc(34 * var(--unit)); }
+  #leader .own-actions > *, #batch .batch-heading :is(button, .btn),
+  #batch #batch-pages, #batch .batch-sets button, #batch #batch-choose, #batch-download,
+  #batch .ar-heading button {
+    font-size: calc(13 * var(--unit)); min-height: 2.7em; padding-inline: 1em;
+  }
+  #leader .own-actions svg, #batch .batch-heading svg, #batch-sample svg { width: 1.15em; height: 1.15em; }
+  #batch, #batch[data-arena=review] { max-width: calc(1110 * var(--unit)); --form-gap: calc(54 * var(--unit)); }
+  #batch h2 { font-size: calc(19 * var(--unit)); }
+  #batch p, #batch-math, #batch .extra-endpoint, #batch-choices label,
+  #batch #batch-sample, #batch #batch-none, #batch .batch-doc { font-size: calc(13 * var(--unit)); }
+  #batch .batch-sub, #batch .ar-heading .ar-sub { font-size: inherit; }
+  #batch .batch-sub { margin-block: .5em 1.6em; }
+  #batch .batch-note, #batch .batch-privacy, #batch #batch-drop p { font-size: calc(12 * var(--unit)); }
+  #batch .batch-grid { padding-block: calc(22 * var(--space)); }
+  #batch .batch-row { min-height: calc(35 * var(--unit)); margin-bottom: calc(12 * var(--space)); }
+  #batch-drop { gap: calc(10 * var(--space)); padding-block: calc(25 * var(--space)); }
+  #batch-drop .guide-pic { width: calc(88 * var(--space)); }
+  #batch-drop b, #batch .ar-heading h1 { font-size: calc(29 * var(--unit)); }
+  #batch #batch-choose { min-height: 3em; padding-inline: 1.7em; }
+  #batch-choices { margin-block: 1em .65em; row-gap: calc(4 * var(--space)); }
+  #batch-choices label { min-height: calc(28 * var(--space)); gap: .6em; }
+  #batch-choices input { width: 1.15em; height: 1.15em; font-size: inherit; }
+  #batch .batch-preview { padding: calc(17 * var(--space)) 1.45em; }
+  #batch-count { font-size: calc(26 * var(--unit)); }
+  #batch[data-arena=running] { max-width: 100%; }
+  #arena:not(:fullscreen, .theater) .ar-shell { font-size: calc(13 * var(--unit)); }
+  #batch .ar-heading .ar-close { min-width: 2.7em; }
+  #batch .ar-hints, #batch-exercise summary, #batch .live-batch :is(label, textarea, button, table, select),
+  #batch .live-batch #live-key, #batch .ar-inspect span { font-size: calc(13 * var(--unit)); }
+  #batch .ar-keys, #batch .batch-doc small, #batch .live-auth a,
+  #batch .live-scroll thead th { font-size: calc(12 * var(--unit)); }
+  #batch .live-auth .live-line, #batch .live-task > label { line-height: 1.45; }
+  #batch .live-batch :is(button, select, #live-key) { min-height: 2.8em; }
+  #batch .live-scroll :is(th, td) { padding: calc(10 * var(--space)) 1em; }
+  #batch .live-scroll, #batch .ar-inspect { margin-block: 1em; }
+  #batch .ar-case { margin-block: 2em 1em; }
+  #batch .ar-inspect a { padding: 1.25em; gap: 1em; }
+  #batch .ar-inspect strong { font-size: 1.8em; }
+  #leader .intro { margin-top: calc(30 * var(--space)); }
+  #leader .field-guide { margin-block: calc(24 * var(--space)); padding: 1.35em 1.6em; }
+  #leader .guide-pic { width: 7.35em; }
+  #leader .field-guide b { font-size: 2em; }
+  #leader .field-guide span { font-size: .93em; max-width: 16em; }
+  #leader .lb-grid { --row: calc(57 * var(--space)); --gap: calc(16 * var(--unit)); --pad: calc(18 * var(--unit)); }
+  #leader .lb-line { grid-template-columns: var(--check) 1fr 1.65fr calc(92 * var(--unit)) calc(98 * var(--unit)) 18px; }
+  #leader .handbar { height: calc(27 * var(--unit)); }
+  #leader .lb-scope small, #leader .lb-source { font-size: calc(12 * var(--unit)); }
+  #leader #lb-download span { font-size: inherit; }
+  #leader #lb-kind { width: 16em; font-size: calc(13 * var(--unit)); min-height: 2.7em; }
+  #leader .lb-score b { min-width: 3.3em; }
+  #leader .lb-name, #leader .lb-score b { font-size: calc(14 * var(--unit)); }
+  #leader .lb-metric button, #leader .lb-scope button, #leader .lb-search input,
+  #leader .lb-caption, #leader .lb-foot, #leader .lb-item :is(.lb-cost, .lb-done) { font-size: calc(13 * var(--unit)); }
+  #leader .lb-metric button, #leader .lb-scope button, #leader .lb-search input { min-height: 2.7em; }
+  #leader .lb-search { width: 15em; }
+  #leader .lb-head { min-height: 3em; }
+  #leader .lb-head, #leader .lb-head button { font-size: calc(12 * var(--unit)); }
+}
+
+/* On portrait monitors use the height for the document and model sections.
+   Their controls stay close to the content when files are added. */
+@media (min-width: 741px) and (min-height: 1220px) and (max-aspect-ratio: 11/10) {
+  #batch {
+    --form-columns: minmax(0, 1fr);
+    --form-gap: clamp(20px, 2.4vh, 60px);
+    max-width: min(100%, calc(980 * var(--unit, 1px)));
+  }
+  #batch .batch-models { border-top: 1px solid var(--edge); padding-top: var(--form-gap); }
+  #batch .batch-inputs:not(:has(.batch-doc)) #batch-drop { min-height: clamp(220px, 20vh, 540px); }
+  #batch .batch-inputs:has(.batch-doc) #batch-drop b { font-size: 1.65em; }
+  #batch .ar-inspect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #batch .batch-sets { gap: .7em; }
+  #batch-choices { column-gap: 2em; }
+  #batch-choices label { min-height: clamp(30px, 3vh, 76px); }
+}
