@@ -1,4 +1,6 @@
 import "./live-batch.css";
+import {runRounds} from "./run-rounds";
+import {metrics} from "./arena";
 import {openLocalPdf} from "./source";
 import {infer} from "./inference";
 import sampleAnswers from "./benefits-expected.json";
@@ -48,7 +50,9 @@ function summarize(run) {
     const sent = rows.filter(r => r.latency_ms != null);
     const estimated = sent.length && sent.every(r => r.estimated_usd != null)
       ? sent.reduce((sum,r) => sum + r.estimated_usd, 0) : null;
+    const stats = metrics(rows);
     return {
+      latency_p50_ms: stats.p50, ...(run.graded && {estimated_usd_per_correct_field:stats.perField,estimated_usd_per_perfect_page:stats.perPage}),
       id, label, estimated_usd: estimated, planned: run.pageCount, attempted: sent.length,
       failed: rows.filter(r => r.error).length, processed: rows.length,
       mean_latency_ms: sent.length ? Math.round(sent.reduce((sum,r) => sum + r.latency_ms, 0) / sent.length) : null,
@@ -61,7 +65,7 @@ function summarize(run) {
   });
 }
 
-export function setupLiveBatch({root, esc, formatted, icon, icons}) {
+export function setupLiveBatch({arena, root, esc, formatted, icon, icons}) {
   root.classList.add("live-batch");
   root.innerHTML = `<div class="live-body" hidden>
     <h2>Run on Token Factory</h2>
@@ -93,7 +97,8 @@ export function setupLiveBatch({root, esc, formatted, icon, icons}) {
     <div id="live-status" role="status"></div>
     <div id="live-results" hidden>
       <div class="live-line"><h2>Live results</h2>
-        <button id="live-export" type="button">${icon("download")} Download JSON</button>
+        <div class="live-buttons"><button id="live-replay" type="button">${icon("rotate-ccw")} Replay run</button>
+        <button id="live-export" type="button">${icon("download")} Download JSON</button></div>
       </div>
       <div class="live-scroll"><table aria-label="Live results by endpoint"></table></div>
       <p id="live-notes"></p>
@@ -123,11 +128,12 @@ export function setupLiveBatch({root, esc, formatted, icon, icons}) {
     start.disabled = !!active || !count || loading || !!validation.textContent ||
       !prompt.value.trim() || !key.value.trim() || !consent.checked;
     $("#live-cost").textContent = count
-      ? plural(count, "billable request") + " · Up to 4,096 output tokens each, plus input · No retries"
+      ? plural(count, "billable request") + " · Up to 4,096 output tokens each, plus input · Up to 4 in parallel · No retries"
       : "Select at least one model to run.";
   }
 
   function discard() {
+    if(active) arena.close();
     active?.abort();
     active = report = null;
     consent.checked = false;
@@ -187,6 +193,7 @@ export function setupLiveBatch({root, esc, formatted, icon, icons}) {
     const page = report.pages[index];
     cards.replaceChildren();
     for (const [i,row] of page.rows.entries()) {
+      if (!row) continue;
       const card = document.createElement("div");
       card.className = "live-card";
       card.innerHTML = `<div class="live-line"><b>${esc(report.models[i].label)}</b>
@@ -222,20 +229,22 @@ export function setupLiveBatch({root, esc, formatted, icon, icons}) {
   function display(run) {
     results.hidden = false;
     $("#live-export").disabled = !!active;
+    $("#live-replay").disabled=!!active;
     $("table").innerHTML = `<thead><tr><th>Endpoint</th>${run.graded ? "<th>Fields correct</th><th>Perfect pages</th>" : ""}
-      <th>Sent / planned</th><th>Failed</th><th>Mean time</th><th>Est. cost</th></tr></thead>
+      <th>Sent / planned</th><th>Failed</th><th>p50 latency</th><th>Est. cost</th>${run.graded?"<th>$/correct field</th><th>$/perfect page</th>":""}</tr></thead>
       <tbody>${summarize(run).map(s => `<tr><th scope="row" title="${esc(s.id)}">${esc(s.label)}</th>
         ${run.graded ? `<td>${s.matched} / ${s.fields}</td><td>${s.perfect_pages} / ${s.processed}</td>` : ""}
-        <td>${s.attempted} / ${s.planned}</td><td>${s.failed}</td><td>${seconds(s.mean_latency_ms)}</td><td>${s.estimated_usd == null ? "—" : "$" + s.estimated_usd.toFixed(5)}</td></tr>`).join("")}</tbody>`;
+        <td>${s.attempted} / ${s.planned}</td><td>${s.failed}</td><td>${s.processed === s.failed ? "—" : seconds(s.latency_p50_ms)}</td><td>${s.estimated_usd == null ? "—" : "$" + s.estimated_usd.toFixed(5)}</td>
+        ${run.graded ? `<td>${s.estimated_usd_per_correct_field == null ? "—" : "$"+s.estimated_usd_per_correct_field.toFixed(6)}</td><td>${s.estimated_usd_per_perfect_page == null ? "—" : "$"+s.estimated_usd_per_perfect_page.toFixed(5)}</td>` : ""}</tr>`).join("")}</tbody>`;
     $("#live-notes").textContent = (run.graded
       ? "Failed pages score zero. Only expected fields count. "
       : "No answer key. Compare the replies below. ") +
-      "Mean time includes all sent requests. Estimated cost uses reported tokens at standard rates. A dash means missing data. Downloads include prompts and replies.";
+      "Median latency includes all sent requests. Estimated cost uses reported tokens at standard rates. A dash means missing data or no successful answers. Downloads include prompts and replies.";
     while (select.length < run.pages.length) {
       const {document: number, page} = run.pages[select.length];
       select.add(new Option("PDF " + number + " · Page " + page + " · " + docs[number - 1].name));
     }
-    if (select.selectedIndex === run.pages.length - 1) showPage(select.selectedIndex);
+    if (run.pages.length) showPage(0);
     $("#live-next").disabled = select.selectedIndex >= run.pages.length - 1;
   }
 
@@ -265,60 +274,36 @@ export function setupLiveBatch({root, esc, formatted, icon, icons}) {
     controls();
     const run = report = {started: new Date().toISOString(), models, pageCount: pages, graded: !!expected,
       system, prompt: prompt.value.trim(), max_tokens: limit, temperature: 0, retries: 0, pages: []};
-    let attempted = 0, failed = 0;
     const total = pages * models.length;
-    // Keep one document, one page image and one billable request in flight.
-    outer: for (const [d,doc] of docs.entries()) {
-      if (signal.aborted) break;
-      let pdf;
-      try {
-        status.textContent = "Opening PDF " + (d + 1) + " locally…";
-        try { pdf = await openLocalPdf(doc.file, signal); } catch { /* Report each affected page. */ }
-        for (let n = 1; n <= (first ? 1 : doc.count); n++) {
-          if (signal.aborted) break outer;
-          let url;
-          if (pdf) {
-            try { url = await pdf.render(n, signal); } catch { /* Keep rendering failures in the results. */ }
-          }
-          if (signal.aborted) break outer;
-          const truth = expected?.[run.pages.length];
-          const task = run.prompt + (truth && !sample ? "\nReturn only one JSON object with these field names: " + JSON.stringify(Object.keys(truth)) : "");
-          const page = {document: d + 1, page: n, prompt: task, rows: []};
-          run.pages.push(page);
-          for (const model of models) {
-            if (signal.aborted) break outer;
-            status.textContent = "PDF " + (d + 1) + " · Page " + n + " · " + model.label + " · " + (attempted + 1) + " of " + total;
-            const row = url ? await request({model: model.id, key: token, url, prompt: task, system, limit}, signal)
-              : {error: "Couldn’t render this page locally."};
-            if (report !== run) return;
-            if (url) attempted++;
-            row.model = model.id;
-            if (row.usage && [model.input, model.output].every(Number.isFinite))
-              row.estimated_usd = (row.usage.input * model.input + row.usage.output * model.output) / 1e6;
-            score(row, truth);
-            if (row.error) failed++;
-            page.rows.push(row);
-            display(run);
-            if ([401, 402, 429, 529].includes(row.status)) {
-              run.halt = row.error;
-              break outer;
-            }
-          }
-        }
-      } finally {
-        await pdf?.destroy().catch(() => {});
-      }
-    }
-    if (report !== run) return;
-    active = null;
-    run.incomplete = signal.aborted || !!run.halt;
-    run.summary = summarize(run);
-    if (run.pages.length) display(run);
-    status.textContent = (run.incomplete ? "Stopped. " + (run.halt || "Requests already sent may still be billed.") : "Finished.") +
-      " " + attempted + " of " + total + " sent · " + failed + " failed.";
-    controls();
+    const screen = arena.live(run, stop, () => {
+      if (report !== run) return;
+      if (run.pages.length) display(run);
+      controls();
+      showReport();
+    });
+    const {attempted, failed} = await runRounds({
+      run,docs,first,expected,token,signal,request,score,openLocalPdf,
+      beforePage:screen.beforePage,
+      onUpdate(event) { if (report === run) screen.update(event); },
+    });
+    if(report!==run) return;
+    active=null;
+    run.incomplete=signal.aborted||!!run.halt;
+    run.summary=summarize(run);
+    status.textContent=(run.incomplete?"Stopped. "+(run.halt||"Requests already sent may still be billed."):"Finished.")+
+      " "+attempted+" of "+total+" sent · "+failed+" failed.";
+    screen.finish();
   };
-  stop.onclick = () => { active?.abort(); status.textContent = "Stopping…"; };
+  function showReport() {
+    const dest = results.hidden ? status : results;
+    dest.tabIndex=-1;
+    dest.focus({preventScroll:true});
+    dest.scrollIntoView({block:"start"});
+  }
+  stop.onclick = () => { active?.abort(); arena.release(); status.textContent = "Stopping…"; };
+  $("#live-replay").onclick=()=>{
+    if(report && !active && report.pages.length) arena.replay(report,showReport);
+  };
   $("#live-export").onclick = () => {
     if (active || !report) return;
     const link = document.createElement("a");

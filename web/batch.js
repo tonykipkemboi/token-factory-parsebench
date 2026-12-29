@@ -1,4 +1,6 @@
 import "./batch.css";
+import {setupArena} from "./arena";
+import {archive} from "./arena-data";
 import {openLocalPdf} from "./source.js";
 
 import {setupLiveBatch} from "./live-batch";
@@ -19,6 +21,7 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
   const signal = lifetime.signal;
   const documents = [];
   const routes = [...rows];
+  const replayModels=archive.models.map(m=>rows.find(r=>r.id===m.id)).filter(Boolean);
   // The standard and fast DeepSeek routes serve the same model. Prefer the
   // standard route for a one-per-model plan, irrespective of leaderboard order.
   const unique = routes.filter(r => !r.id.endsWith("-fast") ||
@@ -31,7 +34,10 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
   const $ = sel => root.querySelector(sel);
 
   root.innerHTML = `<div id="batch">
-    <div class="batch-heading"><h1>Benchmark your PDFs</h1><a class="btn" href="#upload">${icon("scan")} Compare one page</a></div>
+    <div role="region" id="arena" aria-label="Benchmark monitor" hidden></div>
+    <div role="region" id="arena-summary" aria-label="Recorded results" class="live-batch" hidden></div>
+    <div class="batch-heading"><h1>Benchmark your PDFs</h1><div class="batch-ar-actions">
+    <button id="batch-replay">${icon("play")} Replay benchmark</button><a class="btn" href="#upload">${icon("scan")} Compare one page</a></div></div>
     <p class="batch-sub">Run the same pages through multiple models. Check the fields you care about against known answers.</p>
     <p class="batch-skipped" role="status"></p>
     <div class="batch-grid">
@@ -63,6 +69,7 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
       <div class="batch-models">
         <div class="batch-row"><h2>Models</h2><button id="batch-none">Clear</button></div>
         <div class="batch-sets">
+          ${replayModels.length === archive.models.length ? '<button id="batch-four">4 from replay</button>' : ""}
           <button id="batch-models">All ${unique.length} models</button>
           <button id="batch-routes">All ${routes.length} endpoints</button>
         </div>
@@ -91,10 +98,13 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
   const custom = $("#batch-custom-label");
   const sampleName = "Synthetic benefits forms";
 
-  const live=setupLiveBatch({root:$("#live-area"),esc,formatted,icon,icons});
+  const arena=setupArena({batch:$("#batch"),esc});
+  const live=setupLiveBatch({arena,root:$("#live-area"),esc,formatted,icon,icons});
   const skipped=[...selected].filter(id => !rows.some(r=>r.id===id));
   if (skipped.length) $(".batch-skipped").textContent="Outside the current vision catalog, skipped: " + skipped.join(", ");
-  const picked=()=>routes.filter(r=>choices.has(r.id));
+  const sameLineup=()=>replayModels.length===archive.models.length &&
+    replayModels.length===choices.size && replayModels.every(r=>choices.has(r.id));
+  const picked=()=>sameLineup()?replayModels:routes.filter(r=>choices.has(r.id));
   function plan() {
     const first = $("#batch-pages").value === "first";
     const docs = documents.map((doc,i) => ({document: i+1, from: 1, to: first ? 1 : doc.count}));
@@ -120,6 +130,7 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
       "Choose pages and models to estimate the run.";
     $("#batch-download").disabled = !calls || loading;
     $("#batch-none").disabled = !choices.size;
+    $("#batch-four")?.setAttribute("aria-pressed", String(sameLineup()));
     $("#batch-models").setAttribute("aria-pressed", String(unique.length === choices.size && unique.every(r=>choices.has(r.id))));
     const hosted = routes.filter(r=>!r.custom);
     $("#batch-routes").setAttribute("aria-pressed", String(hosted.length === choices.size && hosted.every(r=>choices.has(r.id))));
@@ -143,6 +154,7 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
     update();
   }
   $("#batch-models").onclick = () => select(unique);
+  if ($("#batch-four")) $("#batch-four").onclick = () => select(replayModels);
   $("#batch-routes").onclick = () => select(routes.filter(r=>!r.custom));
   $("#batch-none").onclick = () => select([]);
   $("#batch-pages").onchange = update;
@@ -260,7 +272,7 @@ export function renderBatch({root, rows, selected, esc, icon, icons, formatted})
   };
   drawModels();
   icons();
-  const clear=()=>{live.dispose();lifetime.abort();documents.length=0;choices.clear();root.querySelector("#batch")?.remove();};
+  const clear=()=>{arena.dispose();live.dispose();lifetime.abort();documents.length=0;choices.clear();root.querySelector("#batch")?.remove();};
   const restore = event => {if (event.persisted) location.reload();};
   window.addEventListener("pagehide",clear);
   window.addEventListener("pageshow",restore);
