@@ -4,7 +4,11 @@ The explorer compares 11 endpoints serving 10 open-weight models on 65 pages sam
 
 ## Run a benchmark in your browser
 
-Choose **Run benchmark** from the [leaderboard](https://nebius-parsebench.vercel.app/). Start with the [two synthetic forms](https://nebius-parsebench.vercel.app/#benchmark/sample) or select public PDFs up to 20 MB each. Compare all pages or the first page of each file. **Compare one page** lets you zoom in on an individual page before a larger run.
+Choose **Run tests** from the [leaderboard](https://token-factory-parsebench.vercel.app/). Start with the [two synthetic forms](https://token-factory-parsebench.vercel.app/#benchmark/sample) or select public PDFs up to 20 MB each. Compare all pages or the first page of each file. **Compare one page** lets you zoom in on an individual page before a larger run.
+
+For a demo without a key, open [Replay benchmark](https://token-factory-parsebench.vercel.app/#benchmark/replay) or the [Nebius replay](https://nebius-parsebench.vercel.app/#benchmark/replay). Four endpoints replay their recorded scores and latencies on 65 pages at 20×. The running mean gives way to the weighted ParseBench score at the end. Click a model to zoom in or press 1–4. Z restores the comparison, Space pauses playback and N steps through a page. **View results** skips to the summary.
+
+For your own documents, choose **4 from replay** to keep the same lineup or pick your own. Up to four endpoints run in parallel on each page. Pause waits for the current page to finish. Results open automatically. **Replay run** uses the responses in this tab without sending any new requests. Estimated cost per correct field divides total estimated spend by the number of matched fields. A perfect page matches every expected field. Missing usage or prices leave cost unknown.
 
 - Pick endpoints or carry a shortlist over from the study. The runner uses a separate Token Factory vision catalog snapshot from December 24, 2026. A custom ID always routes to Token Factory. Check current availability and rates before running.
 - You can download a plan without a key. The browser reads the files locally. When you consent and run, it sends the page images, prompts and API key directly to Token Factory. Use only public or synthetic data. No original PDF is uploaded.
