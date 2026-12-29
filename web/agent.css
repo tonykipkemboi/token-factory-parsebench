@@ -8,12 +8,11 @@
 .agent-actions [aria-pressed=true] {color:inherit;background:#eee}
 .agent-actions [data-plan]:hover {color:inherit}
 #agent-copy {justify-content:center}
-#agent-copy span,.agent-note a {display:inline-flex;align-items:center;gap:3px}
+#agent-copy span {display:inline-flex;align-items:center;gap:3px}
 #agent-text {font:14px/1.57 Geist,Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap;padding:18px 20px;background:#fafafa;user-select:text}
 #agent-text:focus-visible {outline-offset:-3px}
 .agent-note {font-size:13px;color:var(--gray);gap:4px 10px;margin-top:10px}
 .agent-note a:hover {text-decoration:underline}
-.agent-note svg {width:14px;height:14px}
 [data-palette=nebius] .agent-actions [aria-pressed=true] {background:var(--nb-cyan)}
 [data-palette=nebius] #agent-text {background:var(--nb-surface)}
 @media(max-width:470px) {

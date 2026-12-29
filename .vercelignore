@@ -12,3 +12,5 @@ private/
 *.log
 .ruff_cache/
 .pytest_cache/
+
+scripts/

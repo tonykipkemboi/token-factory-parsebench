@@ -12,7 +12,7 @@ const task = {
 export function agentBox(icon) {
   return `<div role="region" class="agent-box" aria-labelledby="agent-heading">
     <h1 id="agent-heading">Run your own benchmark</h1>
-    <p>Follow the <a href="${recipe}" target="_blank" rel="noopener noreferrer">Token Factory cookbook</a> or choose a starting point and paste the prompt into your coding agent.</p>
+    <p>Follow the <a href="${recipe}" target="_blank" rel="noopener noreferrer">Token Factory cookbook</a> or paste a prompt below into your coding agent. For a smaller comparison, <a href="#benchmark">run your PDFs here →</a></p>
     <div class="agent-panel">
       <div class="agent-actions">
         <div role="group" aria-label="Benchmark to run">
@@ -24,7 +24,7 @@ export function agentBox(icon) {
       <div id="agent-text" aria-live="polite" tabindex="0"></div>
     </div>
     <div class="agent-note"><span>Keep your API key in your local environment.</span>
-      <a href="https://github.com/${repo}/blob/main/${folder}/AGENTS.md" target="_blank" rel="noopener noreferrer">View AGENTS.md on GitHub ${icon("arrow-up-right")}</a>
+      <a href="https://github.com/${repo}/blob/main/${folder}/AGENTS.md" target="_blank" rel="noopener noreferrer">View AGENTS.md on GitHub</a>
     </div>
   </div>`;
 }

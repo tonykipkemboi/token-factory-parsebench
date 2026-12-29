@@ -1,0 +1,14 @@
+{
+  "1": {
+    "request_id": "RQ-00418",
+    "group_id": "001204",
+    "received_date": "2026-12-02",
+    "reference_id": "REF-0708"
+  },
+  "2": {
+    "request_id": "RQ-00419",
+    "group_id": "000731",
+    "received_date": "2026-12-03",
+    "reference_id": null
+  }
+}

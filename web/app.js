@@ -1,3 +1,6 @@
+import { renderBatch, liveCatalog } from "./batch";
+import { uploadView } from "./upload";
+import { infer } from "./inference";
 import {loadPage, showSource, canRender, warmRenderer} from "./source.js";
 import "./style.css";
 import { strokeBar } from "./sketch";
@@ -12,7 +15,6 @@ import rough from "roughjs";
 import {
   createIcons,
   Play,
-  ArrowUpRight,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -29,7 +31,6 @@ import {
   Layers,
   Info,
   X,
-  ExternalLink,
   Columns2,
   KeyRound,
   RotateCcw,
@@ -39,7 +40,6 @@ const icons = () =>
   createIcons({
     icons: {
       Play,
-      ArrowUpRight,
       ChevronDown,
       ChevronLeft,
       ChevronRight,
@@ -56,7 +56,6 @@ const icons = () =>
       Layers,
       Info,
       X,
-      ExternalLink,
       Columns2,
       KeyRound,
       RotateCcw,
@@ -195,12 +194,15 @@ function draw(el, k) {
     for (let i = 0; i < 3; i++) line(25, 28 + 7 * i, 46, 28 + 7 * i, blue);
   }
 }
+let disposeUpload;
 function render() {
+  disposeUpload?.();
+  disposeUpload = null;
   let [tab, id, j, l] = location.hash.slice(1).split("/");
   leaveExperiments();
   const trials = tab === "results" && id === "settings";
   if (dialog.open) dialog.close();
-  if (!["method", "results", "explore","leaderboard"].includes(tab)) tab = "leaderboard";
+  if (!["method", "results", "explore","leaderboard","upload","benchmark"].includes(tab)) tab = "leaderboard";
   $("#run").hidden=tab!=="explore";
   $("#run").disabled=!canRender;
   const audit = tab === "method" && id === "formatting";
@@ -211,11 +213,19 @@ function render() {
   document
     .querySelectorAll("nav a")
     .forEach((a) => {
-      const current=a.hash==="#"+tab;
+      const current=a.hash==="#"+(tab==="upload" ? "benchmark" : tab);
       a.classList.toggle("on",current);
       if(current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
-  if(tab==="leaderboard"){
+  if (tab === "benchmark" || tab === "upload") {
+    const rows = liveCatalog(models, name);
+    const picks = shortlist(models);
+    if (tab === "benchmark") {
+      disposeUpload = renderBatch({root:main, rows, selected:new Set(picks), esc, formatted, icon, icons});
+    } else {
+      disposeUpload = uploadView({main, models: rows.map(r=>r.id), name:i=>rows[i].label, icon, icons, esc, formatted, picks});
+    }
+  } else if(tab==="leaderboard"){
     leaderboard({main,models,esc,icon,icons,name});
   } else if (trials) {
     experimentView({main, models, pages, esc, name, icon, icons, formatted, showSource});
@@ -241,7 +251,7 @@ function explore() {
   const group = by(p.subset),
     idx = group.indexOf(p),
     story = stories.find((x) => x[0] === p.id);
-  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><span>65 pages <b>·</b> 13 subsets</span></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div>${icon("arrow-up-right")}</button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
+  main.innerHTML = `<div class="intro"><h1>Document explorer</h1><a class="btn" href="#upload">${icon("file-text")} Try your PDF</a></div><div class="stories">${stories.map(([id, j, t], i) => `<button data-case="${i}" class="${id === p.id ? "focus" : ""}"><svg viewBox="0 0 64 60"></svg><div><small>${title(find(id).subset)}</small>${t}</div></button>`).join("")}</div><div class="toolbar">${select("subset", 0, opts(sets, p.subset, shortTitle), "Subset")}<div class="pager"><button id="prev" aria-label="Previous page">${icon("chevron-left")}</button> ${select(
     "page",
     0,
     opts(
@@ -250,7 +260,7 @@ function explore() {
       (v) => (group.indexOf(find(v)) + 1) + " of 5",
     ),
     "Page",
-  )}<button id="next" aria-label="Next page">${icon("chevron-right")}</button></div><span class="grow"></span><button id="switch">${icon(left < 0 ? "columns-2" : "file-text")}${left < 0 ? "Compare models" : "Show original"}</button><a class="btn" href="#results/${p.subset}">${icon("layers")} Scores</a></div><div class="panes"><section id="a"></section><section id="b"></section></div><footer><a target="_blank" rel="noreferrer" href="${esc(p.source_url)}">${esc(p.source_id)} ${icon("external-link")}</a><a href="#method">Scoring details ${icon("arrow-right")}</a></footer>`;
+  )}<button id="next" aria-label="Next page">${icon("chevron-right")}</button></div><span class="grow"></span><button id="switch">${icon(left < 0 ? "columns-2" : "file-text")}${left < 0 ? "Compare models" : "Show original"}</button><a class="btn" href="#results/${p.subset}">${icon("layers")} Scores</a></div><div class="panes"><section id="a"></section><section id="b"></section></div><footer><a target="_blank" rel="noreferrer" href="${esc(p.source_url)}">${esc(p.source_id)}</a><a href="#method">Scoring details ${icon("arrow-right")}</a></footer>`;
   document.querySelectorAll("[data-case]").forEach((e, i) => {
     draw(e.querySelector("svg"), i);
     e.setAttribute("aria-pressed",String(stories[i][0]===p.id && stories[i][1]===m));
@@ -484,7 +494,7 @@ function results(overview) {
     </div>
     <div class="result-links"><a href="#results/settings" class="trial-link">Retries &amp; reasoning ${icon("arrow-right")}</a><a href="#leaderboard" class="trial-link">Shortlist models ${icon("arrow-right")}</a></div>
     ${compactOverview()}<div class="scroll plot" id="overview"><a href="${poster}.png" title="Open poster at full resolution" target="_blank" rel="noopener"><img src="${poster}.svg" width="1600" height="1260" alt="65-page sample: Kimi K3.1 Pro led hosted endpoints at 84.5. Muse Spark Open led on text, tables and charts. Download Scores for every value."></a></div>
-    <p><span class="wide-only">Select the poster to enlarge it.</span><span class="narrow-only"> <a href="${poster}.png" target="_blank" rel="noopener">Open poster ↗</a> · </span> <a href="#method">Scoring rules →</a></p>`;
+    <p><span class="wide-only">Select the poster to enlarge it.</span><span class="narrow-only"> <a href="${poster}.png" target="_blank" rel="noopener">Open poster</a> · </span> <a href="#method">Scoring rules →</a></p>`;
     if(location.protocol==="file:"){
       for(const a of main.querySelectorAll("a[download]")){
         const file=a.getAttribute("href");
@@ -681,7 +691,14 @@ function method() {
     </div>
     <h2>How to use these results</h2>
     <p>Shortlist models for your task and run them on the same PDFs from your workflow. Start with pages where you already know the correct output. For invoices, verify totals, currency and signs. Rank by accuracy on those fields, including failed pages, then compare cost and latency.</p>
-    <p>Deploy the best fit if it meets your requirements. If you fine-tune, train on a separate set and retest on unseen PDFs.</p><p><a href="#leaderboard">Shortlist models</a> to download a test sheet. Run your own PDFs separately. The explorer runs individual benchmark pages only.</p>
+    <p>Deploy the best fit if it meets your requirements. If you fine-tune, train on a separate set and retest on unseen PDFs.</p><p><a href="#benchmark/sample">Try two sample forms</a> or <a href="#benchmark">run your own PDFs</a>. For field checks, give one flat JSON object per page in order. We compare values and types exactly. A wrong value, a missing field or a failed reply gets no credit. Without an answer key you can inspect the output, latency and estimated cost.</p>
+    <details><summary>How live benchmarks differ from the leaderboard</summary>
+      <p>The live runner uses one page image per request, temperature 0 and a 4,096-token output limit. It processes requests in order without retries. It sends field names to Token Factory when you supply an answer key. The expected values stay in your browser. Use only public or synthetic files.</p>
+      <p>Live field matches measure your task. The historical study uses ParseBench metrics. Incomplete runs report only attempted pages and include errors. Latency measures time spent waiting for a request. Estimates use reported input and output token counts at standard rates from the <a href="https://tokenfactory.nebius.com/api/public/models_info" target="_blank" rel="noreferrer">December 24 catalog</a>. Actual charges can differ.</p>
+    </details>
+    <details><summary>What’s included in All configurations?</summary>
+      <p>The <a href="#leaderboard/all">wider comparison</a> uses the same 65 page IDs. We rescored published replies from <a href="https://huggingface.co/datasets/llamaindex/ParseBench-2-results" target="_blank" rel="noreferrer">LlamaIndex</a> and ran LiteParse with OCRia-nano locally. Prompts, preprocessing, output budgets and stop information can differ. Compare these as complete parsing setups. Only the Token Factory study used the same prompts and serving settings across all its endpoints.</p>
+    </details>
     <div class="method-list">
       <div><h2>Sample</h2><p>We sampled 65 of 4,317 cases, five per subset, from <a target="_blank" rel="noreferrer" href="https://www.parsebench.ai/">LlamaIndex’s ParseBench 2</a>. Each endpoint saw the same images. One chart page can move the overall score by 3.33 points.</p></div>
       <div><h2>Score</h2><p>We averaged six equally weighted scores for text, formatting, tables, charts, layout and forms.</p></div>
@@ -715,14 +732,18 @@ dialog.onclose = () => {
   dialog.replaceChildren();
 };
 $("#run").onclick = () => {
+  const active = new Set(liveCatalog(models, name).map(r=>r.id));
+  const available = ids.filter(i=>active.has(models[i]));
+  const unavailable = !available.includes(m);
   dialog.innerHTML = `<form autocomplete="off"><div class="line"><h2>Run this page</h2><span class="grow"></span><button type="button" id="close" aria-label="Close">${icon("x")}</button></div><p>${title(p.subset)} · Page ${by(p.subset).indexOf(p) + 1} of 5</p><label for="endpoint">Token Factory endpoint</label>${select(
     "endpoint",
     0,
-    opts(ids, m, (j) => name(j)),
+    (unavailable ? '<option selected disabled value="">Choose an active study endpoint</option>' : "") + opts(available, m, (j) => name(j)),
     "Endpoint",
   )}<label for="key">Nebius API key</label><input id="key" type="password" required autocomplete="off" spellcheck="false" placeholder="Paste your key"><p>One billable request, up to 12,288 completion tokens. Your browser sends the preview and key directly to api.tokenfactory.nebius.com. Browser rendering may differ slightly from the benchmark. Previews are temporary and unscored.</p><div role="alert"></div><button class="black" id="submit">${icon("play")} Run once</button></form>`;
   icons();
   dialog.showModal();
+  $("#endpoint").required = true;
   $("#close").onclick = () => dialog.close();
   $("form").onsubmit = async (e) => {
     e.preventDefault();
@@ -741,58 +762,11 @@ $("#run").onclick = () => {
       const url = await loadPage(page);
       if (!dialog.open || ctrl.signal.aborted || ctrl !== aborter) return;
       const prompt = prompts[+(page.subset === "layout")];
-      err = "Request failed. Check your connection.";
-      const response = await fetch(
-        "https://api.tokenfactory.nebius.com/v1/chat/completions",
-        {
-          method: "POST",
-          redirect: "error",
-          credentials: "omit",
-          cache: "no-store",
-          signal: ctrl.signal,
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + key,
-          },
-          body: JSON.stringify({
-            model: models[id],
-            temperature: 0,
-            max_tokens: 12288,
-            messages: [
-              { role: "system", content: prompt.SYSTEM_PROMPT },
-              {
-                role: "user",
-                content: [
-                  { type: "image_url", image_url: { url } },
-                  { type: "text", text: prompt.USER_PROMPT },
-                ],
-              },
-            ],
-          }),
-        },
-      );
-      if (!response.ok) {
-        err =
-          {
-            401: "Key rejected. Check your Nebius API key.",
-            403: "This key cannot access that endpoint.",
-            429: "Rate limit reached. Try again later.",
-          }[response.status] || "Endpoint returned HTTP " + response.status;
-        throw Error();
-      }
-      const choice = (await response.json()).choices?.[0];
-      if (
-        !choice?.message?.content ||
-        typeof choice.message.content !== "string"
-      ) {
-        err = "No text returned. Check the model’s output budget.";
-        throw Error();
-      }
-      if (!dialog.open || ctrl.signal.aborted) return;
-      const result = {
-        text: choice.message.content,
-        finish: choice.finish_reason,
-      };
+      const result = await infer({
+        model: models[id], key, url, system: prompt.SYSTEM_PROMPT, prompt: prompt.USER_PROMPT,
+        limit: 12288, signal: ctrl.signal,
+      }).catch(error => { err = error.message; throw error; });
+      if (!dialog.open || ctrl.signal.aborted || ctrl !== aborter) return;
       dialog.close();
       history.replaceState(null, "", `#explore/${page.id}/${id+2}/-1`);
       p = page;

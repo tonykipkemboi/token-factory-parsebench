@@ -36,7 +36,7 @@ await build({
   outfile: output + "analytics.js",
   bundle: true,
   minify: true,
-  format: "esm"
+  format: "iife"
 });
 for(const name of ["index.html","favicon.svg","favicon.ico","token-factory-light.svg","token-factory-dark.svg","nebius.css"]) {
   await copyFile(name,output+name);
